@@ -11,7 +11,9 @@ resolved training episodes of the same world:
 then, in test episodes, ASM fuses the reports (update_belief_from_evidence_batch), plans with the belief-state planner
 (0.4.2-0.4.5: branching, probabilistic futures, information gathering, belief-state planning) and acts in the true
 world, re-planning after each observation (receding horizon: a safe first step, such as a probe, is taken even when
-the whole policy misses the planner's thresholds; a risky one only when a policy meets them).
+the whole policy misses the planner's thresholds; a risky one only when a policy meets them). Every arm's planner
+skips actions it predicts change nothing (`belief_planner_prune_noops`) and may expand 1024 nodes (default 256:
+too few for two-step worlds).
 Arms: full; full_no_backoff (full without the closure fix `transition_sparse_backoff`); no_reliability (sources'
 reliability not learned: one supplied prior); no_dependency (redundancy not learned); no_probe (planning without the
 probe); no_planning (act on the most likely door); oracle (true parameters, same planner). Every arm but
@@ -39,14 +41,15 @@ GOAL, AVOID = {"loc": "goal"}, {"loc": "hazard"}
 MAX_UNKNOWN = 0.25  # the belief planner's default max_unknown_probability
 
 
-def safe_step(r: dict) -> bool:
+def safe_step(r: dict, belief: DiscreteBeliefState) -> bool:
     """Receding horizon: the planner's first action may be taken even when its whole policy misses the thresholds, if
-    by the planner's own predictions it cannot reach the hazard and leaves at most MAX_UNKNOWN unaccounted for (a probe:
-    the agent re-plans with what it reveals)."""
-    best, graph = r.get("best") or {}, r.get("policy_graph") or {}
+    by the planner's own predictions it gathers information (some branch changes the belief), cannot reach the hazard,
+    and leaves at most MAX_UNKNOWN unaccounted for. The agent then re-plans with what it learned."""
+    best, graph, now = r.get("best") or {}, r.get("policy_graph") or {}, belief.as_dict()
     branches = best.get("branches") or ()
     states = [graph.get(b["next_node"], {}).get("state", {}) for b in branches]
-    return bool(branches) and sum(b["probability"] for b in branches) >= 1 - MAX_UNKNOWN and \
+    informative = any(abs(b["belief_after"].get(h, 0.0) - p) > 1e-6 for b in branches for h, p in now.items())
+    return informative and sum(b["probability"] for b in branches) >= 1 - MAX_UNKNOWN and \
         not any(all(st.get(k) == v for k, v in AVOID.items()) for st in states)
 
 
@@ -180,7 +183,7 @@ def act(e: ASMEngine, w: dict, h: str, belief: DiscreteBeliefState, arm: str, rn
                                             likelihood_provider=provider, action_costs={"probe": w["probe_cost"]}, horizon=4)
             action = (r.get("best") or {}).get("action")
             accepted = r.get("status") in ("belief_contingent_plan_found", "budget_exhausted_partial_policy")
-            if action is None or not (accepted or safe_step(r)):
+            if action is None or not (accepted or safe_step(r, belief)):
                 return {"outcome": "declined", "probes": probes}  # no policy met the thresholds and no safe step exists
         after = step(w, h, state, action, rnd)
         if "probe" in after:
@@ -198,7 +201,8 @@ def run_world(seed: int, n_train: int, n_test: int, k: int = 2, steps: int = 1) 
     w, out = world(seed, k, steps), {}
     for arm in ARMS:
         rnd = random.Random(seed * 1000 + 7)  # the same training draws for every arm
-        cfg = ASMConfig(snapshot_every_events=10 ** 9, transition_sparse_backoff=arm != "full_no_backoff")
+        cfg = ASMConfig(snapshot_every_events=10 ** 9, transition_sparse_backoff=arm != "full_no_backoff",
+                        belief_planner_prune_noops=True, belief_planner_max_expansions=1024)
         with tempfile.TemporaryDirectory() as td:
             e = ASMEngine(Path(td) / "w.db", config=cfg)
             t0 = time.monotonic()

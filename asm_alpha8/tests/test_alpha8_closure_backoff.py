@@ -48,3 +48,33 @@ def test_exact_evidence_is_unchanged_and_off_by_default(tmp_path):
     assert ASMConfig().transition_sparse_backoff is False
     on.close(save_snapshot=False)
     off.close(save_snapshot=False)
+
+
+def test_backoff_prefers_the_projection_that_explains_the_inputs_own_observations(tmp_path):
+    """The outcome depends on the door, not the hall: dropping `door` (the better supported projection) would predict
+    the goal from hall2's door-A history; the input's own observation selects the door projection."""
+    e = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9, transition_sparse_backoff=True))
+    learn = lambda st, out: e.learn_world_transition("m", entity_id="x", state=st, action="walk", after_state=out)  # noqa: E731
+    for _ in range(30):
+        learn({"loc": "hall2", "door": "A"}, {"loc": "goal"})
+    for _ in range(10):
+        learn({"loc": "hall1", "door": "B"}, {"loc": "hazard"})
+    learn({"loc": "hall2", "door": "B"}, {"loc": "hazard"})
+    d = e.transition_mechanisms.predict_distribution_simulated("m", entity_id="x", state={"loc": "hall2", "door": "B"}, action="walk")
+    assert d["probability_source"] == "empirical_backoff"
+    assert d["outcomes"][0]["predicted_state"] == {"loc": "hazard"} and d["outcomes"][0]["probability"] > 0.9
+    e.close(save_snapshot=False)
+
+
+@pytest.mark.parametrize("prune", [False, True])
+def test_planner_prunes_actions_predicted_to_change_nothing(tmp_path, prune):
+    e = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9, belief_planner_prune_noops=prune))
+    for _ in range(8):
+        e.learn_world_transition("m", entity_id="x", state={"loc": "s"}, action="wait", after_state={"loc": "s"})
+        e.learn_world_transition("m", entity_id="x", state={"loc": "s"}, action="go", after_state={"loc": "goal"})
+    r = e.plan_world_actions_belief("m", entity_id="x", initial_state={"loc": "s"}, actions=("wait", "go"), goal={"loc": "goal"},
+                                    initial_belief={"A": 0.5, "B": 0.5}, horizon=3)
+    assert r["best"]["action"] == "go"
+    assert (r["noops_pruned"] > 0) == prune
+    assert ASMConfig().belief_planner_prune_noops is False
+    e.close(save_snapshot=False)

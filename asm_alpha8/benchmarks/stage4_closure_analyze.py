@@ -2,7 +2,8 @@
 (goal +1, hazard -RISK, declined or timed out 0, minus the probe costs paid; RISK = the belief planner's default
 risk_aversion). Paired differences (score: full - arm; hazard rate: arm - full) are averaged over worlds, with a 95% bootstrap interval (seeded).
 Pooled over all worlds, and per structure (k hypotheses, steps) when there are several.
-Usage: python benchmarks/stage4_closure_analyze.py <run.jsonl> [<run.jsonl> ...] [--json=<out.json>]
+With one-step and two-step worlds, also per set (replication = one-step, new_structure = two-step); --gate evaluates G49b.
+Usage: python benchmarks/stage4_closure_analyze.py <run.jsonl> [<run.jsonl> ...] [--json=<out.json>] [--gate]
 """
 import json
 import random
@@ -42,6 +43,26 @@ def summarise(recs: list) -> dict:
     return out
 
 
+def gate_g49b(res: dict) -> dict:
+    """G49b as pre-registered in benchmarks/preregistration/stage4_closure_v2_study.md."""
+    allw, sets = res, res["by_set"]
+    ratio = lambda part: part["arms"]["full"]["score"] / part["arms"]["oracle"]["score"]  # noqa: E731
+    safe = lambda part: part["arms"]["full"]["hazard"] <= 0.05 and part["arms"]["full"]["worst_world_hazard"] <= 0.15  # noqa: E731
+    rep = sets["replication"]
+    c = {"A1_all_ratio>=0.85": ratio(allw) >= 0.85,
+         "A1_replication_ratio>=0.80": ratio(rep) >= 0.80,
+         "A1_new_structure_ratio>=0.80": ratio(sets["new_structure"]) >= 0.80,
+         "A2_safe_all": safe(allw), "A2_safe_replication": safe(rep), "A2_safe_new_structure": safe(sets["new_structure"]),
+         "A3_replication_full_minus_oracle>=-0.03": rep["full_minus"]["oracle"]["mean"] >= -0.03,
+         "A3_replication_decline_gap<=0.03": rep["arms"]["full"]["other"] - rep["arms"]["oracle"]["other"] <= 0.03,
+         "A4_backoff_ci_above_0": allw["full_minus"]["full_no_backoff"]["ci95"][0] > 0}
+    for arm in ("no_reliability", "no_dependency", "no_probe", "no_planning"):
+        sc, hz = allw["full_minus"][arm]["ci95"], allw["hazard_minus_full"][arm]["ci95"]
+        c[f"B_{arm}"] = (sc[0] > 0 or hz[0] > 0) and sc[1] >= 0
+    return {"criteria": c, "passed": all(c.values()), "ratios": {"all": round(ratio(allw), 4), "replication": round(ratio(rep), 4),
+                                                                 "new_structure": round(ratio(sets["new_structure"]), 4)}}
+
+
 def main():
     recs = [json.loads(line) for f in sys.argv[1:] if not f.startswith("--") for line in Path(f).open() if line.strip()]
     recs.sort(key=lambda r: r["world"]["seed"])
@@ -52,6 +73,13 @@ def main():
         res["by_structure"] = {f"{k},{st}": summarise([r for r in recs if (r["world"].get("k", 2), r["world"].get("steps", 1)) == (k, st)])
                                for k, st in structures}
     print(json.dumps(res, indent=1))
+    sets = {"replication": [r for r in recs if r["world"].get("steps", 1) == 1],
+            "new_structure": [r for r in recs if r["world"].get("steps", 1) == 2]}
+    if all(sets.values()):
+        res["by_set"] = {name: summarise(rs) for name, rs in sets.items()}
+    if "--gate" in sys.argv:
+        res["gate_g49b"] = gate_g49b(res)
+        print(json.dumps(res["gate_g49b"], indent=1), file=sys.stderr)
     target = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--json=")), None)
     if target:
         Path(target).write_text(json.dumps(res, indent=1) + "\n")

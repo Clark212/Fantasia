@@ -1588,6 +1588,7 @@ class BeliefStateInternalPlanner:
         memo_limit: int = 8192,
         max_hypotheses: int = 32,
         belief_key_precision: int = 12,
+        prune_noops: bool = False,
     ) -> None:
         self.distribution_predictor = distribution_predictor
         self.max_horizon = max(1, int(max_horizon))
@@ -1604,6 +1605,9 @@ class BeliefStateInternalPlanner:
         self.memo_limit = max(0, int(memo_limit))
         self.max_hypotheses = max(1, int(max_hypotheses))
         self.belief_key_precision = max(3, int(belief_key_precision))
+        # Opt-in (0.4.9 closure): skip an action whose calibrated prediction is that nothing changes. It reveals nothing and
+        # can only spend a step, but its subtree costs expansions that larger worlds need elsewhere.
+        self.prune_noops = bool(prune_noops)
 
     @staticmethod
     def _state_key(state: dict[str, Any]) -> str:
@@ -1671,6 +1675,7 @@ class BeliefStateInternalPlanner:
         calibrated_calls = 0
         uncalibrated_calls = 0
         memo_hits = 0
+        noops_pruned = 0
         evidence_updates = 0
         max_evidence_count = belief.evidence_count
         unique_beliefs: set[str] = {belief.key(self.belief_key_precision)}
@@ -1703,7 +1708,7 @@ class BeliefStateInternalPlanner:
         def solve(state: dict[str, Any], b: DiscreteBeliefState, simulation_context: Any,
                   simulation_context_key: str, depth_left: int) -> BeliefPolicyEvaluation:
             nonlocal expansions, prediction_failures, invalid_likelihood_models, budget_exhausted_during_search, probability_mass_truncated, calibrated_calls, uncalibrated_calls
-            nonlocal memo_hits, evidence_updates, max_evidence_count
+            nonlocal memo_hits, evidence_updates, max_evidence_count, noops_pruned
             bkey = b.key(self.belief_key_precision)
             unique_beliefs.add(bkey)
             key = (self._state_key(state), bkey, str(simulation_context_key or ""), int(depth_left))
@@ -1742,6 +1747,9 @@ class BeliefStateInternalPlanner:
                 residual = max(0.0, min(1.0, float(pred.get("unknown_probability", 1.0))))
                 if not outcomes:
                     prediction_failures += 1
+                    continue
+                if self.prune_noops and pred.get("calibrated") and all(o.get("predicted_state") == state for o in outcomes):
+                    noops_pruned += 1
                     continue
 
                 # Alpha.5.1 likelihood contract hardening. These are
@@ -1934,7 +1942,7 @@ class BeliefStateInternalPlanner:
             "hypothesis_cap_reached": len(belief.hypothesis_names()) >= self.max_hypotheses,
             "probability_mass_truncated": probability_mass_truncated,
             "calibrated_calls": calibrated_calls, "uncalibrated_calls": uncalibrated_calls,
-            "belief_updates": evidence_updates, "belief_merge_hits": memo_hits,
+            "belief_updates": evidence_updates, "belief_merge_hits": memo_hits, "noops_pruned": noops_pruned,
             "unique_belief_states": len(unique_beliefs), "policy_nodes": len(graph),
             "max_evidence_count": max_evidence_count, "horizon": actual_horizon,
             "top_k_outcomes": self.top_k_outcomes, "risk_aversion": self.risk_aversion,

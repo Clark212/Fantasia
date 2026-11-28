@@ -338,14 +338,22 @@ class LocalRecurrentTransitionMechanism:
     ) -> tuple[list[tuple[int, float, int]], float, int]:
         """Opt-in (sparse_backoff): for an input with too little exact evidence, the outcome frequencies of the most
         specific recorded projection (same action and dt, fewer visible features) that has at least `required`
-        observations, with the same unit pseudo-count for unseen outcomes as the exact path."""
+        observations, with the same unit pseudo-count for unseen outcomes as the exact path. Among equally specific
+        projections, the one under which the input's own few observations are most likely wins (a projection that
+        drops a feature the outcome depends on explains them worst), then the best supported."""
+        own = self.conditional_outcome_support.get(self._input_signature(state, action, neighborhood, dt), {})
         best = None
         for key, dropped in self._abstraction_candidates(state, action, neighborhood, dt):
             counts = {int(k): int(v) for k, v in (self.abstraction_stats.get(key) or {}).get("counts", {}).items()
                       if int(v) > 0 and int(k) in self.slot_to_outcome}
             support = sum(counts.values())
-            if support >= required and (best is None or (-dropped, support) > (-best[0], best[1])):
-                best = (dropped, support, counts)
+            if support < required:
+                continue
+            fit = sum(int(n) * math.log(counts.get(int(slot), 0) + 1.0) for slot, n in own.items()) \
+                - sum(int(n) for n in own.values()) * math.log(support + 1.0)
+            rank = (-dropped, fit, support)
+            if best is None or rank > best[0]:
+                best = (rank, support, counts)
         if best is None:
             return [], 1.0, 0
         _, support, counts = best

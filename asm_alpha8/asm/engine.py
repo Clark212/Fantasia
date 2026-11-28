@@ -350,6 +350,7 @@ class ASMEngine:
             memo_limit=self.cfg.belief_planner_memo_limit,
             max_hypotheses=self.cfg.belief_planner_max_hypotheses,
             belief_key_precision=self.cfg.belief_planner_key_precision,
+            prune_noops=self.cfg.belief_planner_prune_noops,
         ) if (self.cfg.belief_planner_enabled and self.transition_mechanisms is not None) else None
         self.goals = GoalSystem()
         self.actions = ActionSelector()

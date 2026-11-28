@@ -295,6 +295,8 @@ class ASMConfig:
     belief_planner_enabled: bool = True
     belief_planner_max_horizon: int = 8
     belief_planner_max_expansions: int = 256
+    # 0.4.9 closure, opt-in: skip actions predicted (calibrated) to change nothing (BeliefStateInternalPlanner.prune_noops).
+    belief_planner_prune_noops: bool = False
     belief_planner_top_k_outcomes: int = 4
     belief_planner_risk_aversion: float = 2.0
     belief_planner_unknown_risk_weight: float = 0.65
