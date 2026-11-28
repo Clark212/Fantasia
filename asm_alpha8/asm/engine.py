@@ -239,6 +239,7 @@ class ASMEngine:
             abstraction_candidates_per_observation=self.cfg.transition_abstraction_candidates_per_observation,
             abstraction_max_candidates=self.cfg.transition_abstraction_max_candidates,
             abstraction_exception_limit=self.cfg.transition_abstraction_exception_limit,
+            sparse_backoff=self.cfg.transition_sparse_backoff,
             scheduler_max_calls=self.cfg.mechanism_scheduler_max_calls,
             scheduler_medium_calls=self.cfg.mechanism_scheduler_medium_calls,
             scheduler_min_relevance=self.cfg.mechanism_scheduler_min_relevance,

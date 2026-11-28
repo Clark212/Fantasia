@@ -220,6 +220,9 @@ class ASMConfig:
     transition_abstraction_min_precision: float = 0.95
     transition_abstraction_min_diversity: int = 4
     transition_abstraction_max_dropped_features: int = 2
+    # 0.4.9 closure fix, opt-in: sparse inputs back off to the most specific recorded projection with enough support
+    # (TransitionMechanism._backoff_distribution) instead of the capped neural guess.
+    transition_sparse_backoff: bool = False
     # v0.3.0-alpha.12: bounded sparse-retained-feature projection search for
     # rules hidden behind many visible nuisance dimensions.
     transition_abstraction_sparse_enabled: bool = True

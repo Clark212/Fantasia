@@ -95,6 +95,7 @@ class LocalRecurrentTransitionMechanism:
         abstraction_candidates_per_observation: int = 48,
         abstraction_max_candidates: int = 2048,
         abstraction_exception_limit: int = 512,
+        sparse_backoff: bool = False,
     ):
         if torch is None:
             raise RuntimeError("PyTorch is required for recurrent transition mechanisms")
@@ -205,6 +206,7 @@ class LocalRecurrentTransitionMechanism:
         self.abstraction_candidates_per_observation = max(16, min(128, int(abstraction_candidates_per_observation)))
         self.abstraction_max_candidates = max(64, int(abstraction_max_candidates))
         self.abstraction_exception_limit = max(16, int(abstraction_exception_limit))
+        self.sparse_backoff = bool(sparse_backoff)
         self.abstraction_stats: dict[str, dict[str, Any]] = {}
         # Alpha.12 candidate-pressure hardening. Once the validated-candidate
         # table is full, unseen one-off projections enter a tiny FIFO pending
@@ -329,6 +331,28 @@ class LocalRecurrentTransitionMechanism:
         omitted = sum(count for _, count in ranked[take:]) / denom
         unknown = min(1.0, max(0.0, (1.0 / denom) + omitted))
         return outcomes, unknown, support
+
+    def _backoff_distribution(
+        self, state: dict[str, Any], action: str, neighborhood: dict[str, Any] | None, dt: float, *, top_k: int,
+        required: int,
+    ) -> tuple[list[tuple[int, float, int]], float, int]:
+        """Opt-in (sparse_backoff): for an input with too little exact evidence, the outcome frequencies of the most
+        specific recorded projection (same action and dt, fewer visible features) that has at least `required`
+        observations, with the same unit pseudo-count for unseen outcomes as the exact path."""
+        best = None
+        for key, dropped in self._abstraction_candidates(state, action, neighborhood, dt):
+            counts = {int(k): int(v) for k, v in (self.abstraction_stats.get(key) or {}).get("counts", {}).items()
+                      if int(v) > 0 and int(k) in self.slot_to_outcome}
+            support = sum(counts.values())
+            if support >= required and (best is None or (-dropped, support) > (-best[0], best[1])):
+                best = (dropped, support, counts)
+        if best is None:
+            return [], 1.0, 0
+        _, support, counts = best
+        ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+        kept, denom = ranked[:max(1, int(top_k))], float(support + 1)
+        unknown = (1.0 + sum(c for _, c in ranked[len(kept):])) / denom
+        return [(slot, c / denom, c) for slot, c in kept], min(1.0, unknown), support
 
     def _balanced_replay_trim(self) -> None:
         if len(self.replay) <= self.replay_limit:
@@ -1279,6 +1303,11 @@ class LocalRecurrentTransitionMechanism:
         empirical, unknown, support = self._conditional_distribution(
             signature, top_k=top_k, min_support=empirical_min_support,
         )
+        source = "empirical_visible"
+        if not empirical and self.sparse_backoff:
+            required = self.conditional_outcome_min_support if empirical_min_support is None else max(1, int(empirical_min_support))
+            empirical, unknown, support = self._backoff_distribution(state, action, neighborhood, dt, top_k=top_k, required=required)
+            source = "empirical_backoff"
         if empirical:
             outcomes = [
                 {
@@ -1290,7 +1319,6 @@ class LocalRecurrentTransitionMechanism:
                 }
                 for slot, prob, count in empirical
             ]
-            source = "empirical_visible"
         elif modal.get("predicted_state") is not None:
             # A neural confidence is not treated as calibrated probability. Cap
             # the committed mass so the planner remains aware that alternatives
@@ -1809,6 +1837,7 @@ class TransitionMechanismBank:
         abstraction_candidates_per_observation: int = 48,
         abstraction_max_candidates: int = 2048,
         abstraction_exception_limit: int = 512,
+        sparse_backoff: bool = False,
     ):
         self.path = str(db_path)
         self.input_dim = int(input_dim)
@@ -1846,6 +1875,7 @@ class TransitionMechanismBank:
         self.abstraction_candidates_per_observation = max(16, min(128, int(abstraction_candidates_per_observation)))
         self.abstraction_max_candidates = max(64, int(abstraction_max_candidates))
         self.abstraction_exception_limit = max(16, int(abstraction_exception_limit))
+        self.sparse_backoff = bool(sparse_backoff)
         self.scheduler_calls = 0
         self.scheduler_dense_equivalent_calls = 0
         self.scheduler_fallbacks = 0
@@ -2371,6 +2401,7 @@ class TransitionMechanismBank:
             abstraction_candidates_per_observation=self.abstraction_candidates_per_observation,
             abstraction_max_candidates=self.abstraction_max_candidates,
             abstraction_exception_limit=self.abstraction_exception_limit,
+            sparse_backoff=self.sparse_backoff,
         )
 
     def _get(self, mechanism_type: str, *, create: bool) -> LocalRecurrentTransitionMechanism | None:
