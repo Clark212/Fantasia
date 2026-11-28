@@ -10,7 +10,26 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **the 0.4.9 closure check, main roadmap (2026-11-28): gate G49 passed** (`asm_alpha8/ALPHA8_STAGE4_CLOSURE_CHECK.md`;
+- Latest: **the 0.4.9 closure check, second run (G49b, 2026-11-28): not passed (11 of 13 criteria); 0.4.9 not
+  promoted** (`asm_alpha8/ALPHA8_STAGE4_CLOSURE_CHECK_2.md`; pre-registration
+  `benchmarks/preregistration/stage4_closure_v2_study.md`; records `benchmarks/results/stage4_closure/heldout_v2/`).
+  - **The owner's instruction:** "fix the issues first, if it passes promote it". The scope was the oracle gap, new
+    structures and replication. A pass would have promoted milestone 0.4.9 only; the version stays alpha.7.9 either way.
+  - **The fixes, opt-in and default off:**
+    - `ASMConfig.transition_sparse_backoff`: sparse inputs use the most specific well-supported projection;
+    - `ASMConfig.belief_planner_prune_noops`: the belief planner skips actions predicted to change nothing.
+    - Tests: `tests/test_alpha8_closure_backoff.py`. Regression: 640 + 470 tests pass; release gate 56 of 56.
+  - **The battery:** `--structure=k,steps` (k doors; two-step worlds have a hall and `walk`), the arm
+    `full_no_backoff`, informative safe steps, budget 1024, resume.
+  - **The result on 80 fresh worlds:**
+    - one-step worlds (replication): .965 of the oracle, so issue 1 is fixed and replicates;
+    - two-door two-step: .957;
+    - three-door two-step: .40, because the back-off mixes doors when each door has under 6 observations.
+  - **The candidate fix:** reject a projection that the input's own observations contradict, and otherwise use the exact
+    counts. It needs a third pre-registered run, which is the owner's call.
+  - **Running it:** two-step worlds are slow (about 10 min per world per shard). The container restarted twice during
+    runs even with a keep-alive; commit partial records and resume (the battery skips finished worlds).
+- **The 0.4.9 closure check, first run (2026-11-28): gate G49 passed** (`asm_alpha8/ALPHA8_STAGE4_CLOSURE_CHECK.md`;
   pre-registration `benchmarks/preregistration/stage4_closure_study.md`; battery `benchmarks/stage4_closure.py`,
   analysis `benchmarks/stage4_closure_analyze.py`; raw records `benchmarks/results/stage4_closure/`).
   - **The battery:** partially observable two-door worlds. The agent learns transitions, source reliability and source
@@ -93,7 +112,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (634 passed, 3 skipped at DEV34). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (640 passed, 3 skipped, 2026-11-28). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:
@@ -106,9 +125,11 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - whether to keep `phase3_seconds`, `test_copy_guard` and `regression_suite` (all opt-in, free when off), and
       whether `regression_suite` should become the default for real-bug repair (DEV33 G33-A);
     - whether G33-A counts as alpha.8.4 evidence on real data (`alpha8_plan.validated` was not changed).
-    - whether to promote 0.4.9: its closure check (G49) passed, the baseline reproduces, and the refreshed release
-      gate passes 56 of 56 (M4 is not met).
-  - Next (owner, 2026-11-28): the main roadmap. The 0.4.9 closure check is done. Then comes cognitive-architecture
+    - whether to make a third 0.4.9 closure attempt with the back-off fix (the owner: promote 0.4.9 when the check
+      passes; G49 passed, G49b did not);
+    - whether to make `transition_sparse_backoff` and `belief_planner_prune_noops` defaults (opt-in now).
+  - Next (owner, 2026-11-28): the main roadmap. The 0.4.9 closure check's second run failed on one new structure. Then
+    comes cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal
     intervention (DEV35) on real bugs without passing M4's gate.
   - Roadmap: the owner's DEV8–DEV40 list is a long-range map in `ROADMAP.md`, merged so the final DEV is DEV36 (DEV33

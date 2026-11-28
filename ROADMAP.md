@@ -47,8 +47,13 @@ This incorporates the planning and simulation work from the existing alpha devel
 partially observable worlds, an agent that learns transitions, source reliability and source redundancy, then plans with
 the belief-state planner and probes when that pays, reaches .937 of an oracle's score with a .028 hazard rate. Removing
 reliability learning, dependency learning, probing or planning each costs reward or safety (pre-registered gate G49).
-It is a lab battery of one world family. **Promoting 0.4.9 is the project owner's decision**, together with the frozen
-baseline's reproduction (`asm_alpha8/benchmarks/results/mainroute/BASELINE_REPRODUCTION.md`). Related, from
+It is a lab battery of one world family.
+**Second run, G49b (2026-11-28; `asm_alpha8/ALPHA8_STAGE4_CLOSURE_CHECK_2.md`): not passed, so 0.4.9 is not promoted.**
+The owner asked for the first run's issues to be fixed, with promotion on a pass. On 80 fresh worlds:
+- the oracle gap is fixed and replicates (.965 of the oracle on one-step worlds);
+- two-door two-step worlds reach .957;
+- three-door two-step worlds reach only .40, because the new sparse-data back-off mixes doors when data are too few.
+  The candidate fix needs its own pre-registered run. Related, from
 Stage 3: generalization to unseen data (0.3.5) is not yet shown. The alpha 8 coding track (DEV15–DEV20) is the current
 measurement. Learned fix patterns reproduce 2 of 472 fresh real fixes that nothing else in ASM reproduces (DEV18; its
 gate needed 10). With 12.6× the training fixes, that number is 0 of 103 (DEV19). More data alone does not close the gap.

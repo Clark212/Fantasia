@@ -1,0 +1,23 @@
+{
+ "criteria": {
+  "A1_all_ratio>=0.85": false,
+  "A1_replication_ratio>=0.80": true,
+  "A1_new_structure_ratio>=0.80": false,
+  "A2_safe_all": true,
+  "A2_safe_replication": true,
+  "A2_safe_new_structure": true,
+  "A3_replication_full_minus_oracle>=-0.03": true,
+  "A3_replication_decline_gap<=0.03": true,
+  "A4_backoff_ci_above_0": true,
+  "B_no_reliability": true,
+  "B_no_dependency": true,
+  "B_no_probe": true,
+  "B_no_planning": true
+ },
+ "passed": false,
+ "ratios": {
+  "all": 0.8169,
+  "replication": 0.9651,
+  "new_structure": 0.6768
+ }
+}

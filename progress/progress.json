@@ -10,7 +10,7 @@
     "in_progress": [
       "0.4.9"
     ],
-    "in_progress_note": "not promoted; closure check passed, promotion is the owner's call",
+    "in_progress_note": "not promoted; closure check G49b not passed (11 of 13)",
     "next": "0.4.9",
     "next_label": "= alpha 8",
     "promoted_in_progress": []
@@ -262,6 +262,20 @@
       "result": "passed on 30 held-out worlds: .937 of the oracle's score, hazard .028; removing any component costs reward or safety",
       "promoted": false,
       "report": "asm_alpha8/ALPHA8_STAGE4_CLOSURE_CHECK.md"
+    },
+    {
+      "dev": "0.4.9 b",
+      "date": "2026-11-28",
+      "title": "Stage 4 closure check, second run (fixes, new structures)",
+      "gate": "G49b: 13 criteria on 80 held-out worlds; a pass promotes 0.4.9",
+      "kind": "at_least",
+      "needed": 13,
+      "value_reached": 11,
+      "of": 80,
+      "passed": false,
+      "why": "3-door two-step worlds: .40 of the oracle",
+      "promoted": false,
+      "report": "asm_alpha8/ALPHA8_STAGE4_CLOSURE_CHECK_2.md"
     }
   ]
 }
