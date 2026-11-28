@@ -1,0 +1,7 @@
+95dd7c5907d56738091903026ecda9e183b3bccb
+Python 3.13.18
+torch 2.15.0+cpu asm 0.4.0-alpha.7.9
+4
+c0193ee1197c91197f75dcc4b35fc3529e4e43ba3761ecbe7447cf047bc6f4d4  benchmarks/stage4_closure.py
+489ab15e8d8cd7b00753b9d0e6bd7ed4942dedae6542a52d926aa4a222463fee  benchmarks/stage4_closure_analyze.py
+3441d030709657a03d4ab99122866acb424c742ffe6c4dca54dfb07d3bbfadf8  benchmarks/preregistration/stage4_closure_v2_study.md
