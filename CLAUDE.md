@@ -4,6 +4,11 @@ Follow the project owner's master development directive (initialization protocol
 benchmark integrity, release governance, final reporting format): @MASTER_DEVELOPMENT_DIRECTIVE.md
 
 ## Current state (for a fresh session; update at the end of every DEV)
+- **Branches (owner, 2026-11-29):** develop on and push to **`asm`**. **`backup`** is a frozen copy of the old
+  development branch `claude/dev-15-continuation-315ozf` at 811c67a, which was to be renamed. That old branch, and an
+  uppercase `ASM` made by mistake, still await deletion: the assistant's permissions blocked it, so the owner does it
+  on GitHub. Deleting the old branch closes PR #1. `MASTER_DEVELOPMENT_DIRECTIVE.md` still names the old branch, since
+  it is the owner's verbatim text and is not edited without the owner.
 - Code: `asm_alpha8/` (Python package `asm`). `asm.__version__` is `0.4.0-alpha.7.9`, the official frozen baseline
   (its archive: `asm_alpha8/baseline/ASM_v0.4.0-alpha.7.9.zip`); milestone **M3 — Adaptive Research AI**.
 - Versioning (project owner): the last promoted release is **v0.4.0-alpha.7.9**; **alpha 8 = roadmap milestone 0.4.9**,
