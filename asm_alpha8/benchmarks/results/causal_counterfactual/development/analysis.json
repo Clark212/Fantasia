@@ -1,0 +1,112 @@
+{
+ "worlds": 100,
+ "arms": {
+  "asm": {
+   "mae": 0.0348,
+   "mae_changing": 0.26455,
+   "changing_queries": 635
+  },
+  "asm_no_abduction": {
+   "mae": 0.04399,
+   "mae_changing": 0.26292,
+   "changing_queries": 635
+  },
+  "true_mechanisms": {
+   "mae": 0.01231,
+   "mae_changing": 0.09218,
+   "changing_queries": 635
+  },
+  "conditional": {
+   "mae": 0.49304,
+   "mae_changing": 0.20294,
+   "changing_queries": 635
+  },
+  "factual": {
+   "mae": 0.07983,
+   "mae_changing": 0.62614,
+   "changing_queries": 635
+  }
+ },
+ "error_minus_asm": {
+  "asm_no_abduction:mae": {
+   "mean": 0.00919,
+   "ci95": [
+    0.00682,
+    0.01185
+   ],
+   "worlds": 100,
+   "worlds_asm_better": 77,
+   "worlds_asm_worse": 15
+  },
+  "asm_no_abduction:mae_changing": {
+   "mean": -0.00161,
+   "ci95": [
+    -0.0092,
+    0.00568
+   ],
+   "worlds": 96,
+   "worlds_asm_better": 51,
+   "worlds_asm_worse": 38
+  },
+  "true_mechanisms:mae": {
+   "mean": -0.02249,
+   "ci95": [
+    -0.02698,
+    -0.01835
+   ],
+   "worlds": 100,
+   "worlds_asm_better": 4,
+   "worlds_asm_worse": 92
+  },
+  "true_mechanisms:mae_changing": {
+   "mean": -0.17048,
+   "ci95": [
+    -0.20241,
+    -0.14034
+   ],
+   "worlds": 96,
+   "worlds_asm_better": 7,
+   "worlds_asm_worse": 89
+  },
+  "conditional:mae": {
+   "mean": 0.45824,
+   "ci95": [
+    0.44641,
+    0.47021
+   ],
+   "worlds": 100,
+   "worlds_asm_better": 100,
+   "worlds_asm_worse": 0
+  },
+  "conditional:mae_changing": {
+   "mean": -0.06103,
+   "ci95": [
+    -0.09615,
+    -0.0271
+   ],
+   "worlds": 96,
+   "worlds_asm_better": 42,
+   "worlds_asm_worse": 54
+  },
+  "factual:mae": {
+   "mean": 0.04503,
+   "ci95": [
+    0.03764,
+    0.05321
+   ],
+   "worlds": 100,
+   "worlds_asm_better": 87,
+   "worlds_asm_worse": 1
+  },
+  "factual:mae_changing": {
+   "mean": 0.36369,
+   "ci95": [
+    0.31721,
+    0.40938
+   ],
+   "worlds": 96,
+   "worlds_asm_better": 87,
+   "worlds_asm_worse": 1
+  }
+ }
+}

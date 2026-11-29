@@ -100,3 +100,27 @@ def test_engine_exposes_designs(tmp_path):
     assert e.causal_graph(["x", "m", "y"]) == [("x", "m")]
     assert set(e.next_causal_design(["x", "m", "y"])[0]) <= {"x", "m", "y"}
     e.close(save_snapshot=False)
+
+
+def designed(rows):
+    """A layer whose design records say: x randomized, y a target; rows = [(x, y), ...]."""
+    c = CausalLayer()
+    for xv, yv in rows:
+        c.observe_design({"x": xv}, {"y": yv})
+    return c
+
+
+def test_counterfactual_abduction_keeps_the_units_randomness():
+    # P(y=1 | do x=1) ~ .8, P(y=1 | do x=0) ~ .2; a unit with x=1, y=1 had low noise, so had x been 0,
+    # y would have been 1 with probability about .2 / .8 = .25, not the population's .2
+    c = designed([(1, 1)] * 80 + [(1, 0)] * 20 + [(0, 1)] * 20 + [(0, 0)] * 80)
+    assert c.causal_graph(["x", "y"]) == [("x", "y")]
+    unit = {"x": 1, "y": 1}
+    assert abs(c.counterfactual(unit, "x", 0, "y", ["x", "y"]) - 0.2594) < 0.005
+    assert abs(c.counterfactual(unit, "x", 0, "y", ["x", "y"], abduction=False) - 0.2059) < 0.005
+    assert c.counterfactual({"x": 0, "y": 0}, "x", 1, "y", ["x", "y"]) > 0.7  # noise above .2 is below .8 with prob .75
+
+
+def test_counterfactual_of_a_non_descendant_is_its_observed_value():
+    c = designed([(1, 1)] * 80 + [(1, 0)] * 20 + [(0, 1)] * 20 + [(0, 0)] * 80)
+    assert c.counterfactual({"x": 1, "y": 0}, "y", 1, "x", ["x", "y"]) == 1.0

@@ -1037,6 +1037,11 @@ class ASMEngine:
         """Direct causal edges (cause, effect) among `variables` found by randomized designs."""
         return self.causal.causal_graph(list(variables))
 
+    # 0.5.2 Counterfactual Reasoning.
+    def counterfactual(self, unit: dict, cause: str, value, effect: str, variables: list) -> float:
+        """P(effect would have been 1 had cause been value | the unit's observed values)."""
+        return self.causal.counterfactual(dict(unit), str(cause), value, str(effect), list(variables))
+
     def observe_evidence_dependency_trial(
         self,
         trial_id: str,

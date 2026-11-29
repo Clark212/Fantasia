@@ -15,6 +15,13 @@ independent random values. A randomized x that still shifts a target y is a dire
 variables (the randomization cuts every other path into x, hidden common causes included, and every path through
 another randomized variable). `next_design` takes as targets variables that passive data show to be mutually
 unassociated, so one design tests several; `direct_causes` and `causal_graph` report the result.
+
+0.5.2 Counterfactual Reasoning (binary variables): `counterfactual` answers "for this unit, what would y have been had
+x been x'?" by abduction, action and prediction over the discovered graph. Each variable's mechanism
+P(v = 1 | do(parents)) is estimated from the design records in which v was a target (its parents randomized).
+Abduction keeps the unit's own randomness: under the threshold model v = [noise < P(v = 1 | parents)] with uniform
+noise, an observed v = 1 puts the noise below its factual probability and v = 0 above it. The descendants of x are then
+recomputed with that noise; everything else keeps its observed value.
 """
 from __future__ import annotations
 
@@ -36,6 +43,7 @@ class CausalLayer:
         self.experiments: Counter = Counter()  # (x, x_value) -> interventions made
         self.design: dict[tuple, Counter] = defaultdict(Counter)  # (x randomized, its value, y target) -> counts of y
         self.design_n: Counter = Counter()  # y -> design records with y as a target
+        self.design_rows: dict[str, list] = defaultdict(list)  # y -> [(randomized values, y's value)]
 
     def observe(self, values: dict[str, Any]) -> None:
         """A passive record: nothing was set by ASM."""
@@ -56,6 +64,7 @@ class CausalLayer:
         """A randomized-design record: ASM set `randomized` to independent random values; `values` are the targets."""
         for y, vy in values.items():
             self.design_n[y] += 1
+            self.design_rows[y].append((dict(randomized), vy))
             for x, vx in randomized.items():
                 self.design[(x, vx, y)][vy] += 1
 
@@ -141,6 +150,46 @@ class CausalLayer:
             if not targets or all(apart(v, t) for t in targets):
                 targets.append(v)
         return targets, [v for v in variables if v not in targets]
+
+    def mechanism(self, v: str, parents: list[str], config: dict) -> float:
+        """P(v = 1 | do(parents = config)) from the design records where v was a target, smoothed toward v's mean
+        there (2 pseudo-records); v's passive frequency when it was never a target."""
+        rows = self.design_rows[v]
+        if not rows:
+            return self._dist(self.marginal[v])[0].get(1, 0.5)
+        base = (sum(val for _, val in rows) + 1) / (len(rows) + 2)
+        match = [val for setting, val in rows if all(setting.get(p) == config.get(p) for p in parents)]
+        return (sum(match) + 2 * base) / (len(match) + 2)
+
+    def counterfactual(self, unit: dict, x: str, x_value: int, y: str, variables: list[str],
+                       abduction: bool = True) -> float:
+        """P(y would have been 1 had x been x_value | the unit's observed values). Without abduction, the descendants
+        get fresh noise: the model's interventional answer with the unit's non-descendants held fixed."""
+        edges = self.causal_graph(variables)
+        parents = {v: [a for a, b in edges if b == v] for v in variables}
+        desc, stack = set(), [x]
+        while stack:
+            a = stack.pop()
+            for b in [b for s, b in edges if s == a and b != x and b not in desc]:
+                desc.add(b)
+                stack.append(b)
+        if y not in desc:
+            return float(unit[y])
+        order = []
+        while len(order) < len(desc):  # topological within the descendants; a cycle falls back to name order
+            ready = [v for v in sorted(desc - set(order)) if all(p not in desc or p in order for p in parents[v])]
+            order.append((ready or sorted(desc - set(order)))[0])
+        branches = [({**unit, x: x_value}, 1.0)]
+        for v in order:
+            pf = self.mechanism(v, parents[v], unit)
+            lo, hi = (0.0, pf) if unit[v] else (pf, 1.0)
+            grown = []
+            for vals, w in branches:
+                pc = self.mechanism(v, parents[v], vals)
+                q = (max(0.0, min(hi, pc) - lo) / (hi - lo) if hi > lo else float(unit[v])) if abduction else pc
+                grown += [({**vals, v: val}, w * pr) for val, pr in ((1, q), (0, 1 - q)) if pr > 0]
+            branches = grown
+        return sum(w for vals, w in branches if vals[y] == 1)
 
     def next_experiment(self, variables: list[str], values: dict[str, list]) -> tuple[str, Any]:
         """The intervention that resolves the most: the variable with the most associations that are untested or
