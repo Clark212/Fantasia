@@ -1038,6 +1038,11 @@ class ASMEngine:
         """Direct causal edges (cause, effect) among `variables` found by randomized designs."""
         return self.causal.causal_graph(list(variables))
 
+    # 0.5.6 Causal Generalization.
+    def transfer_causal_model(self, source) -> None:
+        """Start this engine's causal model from a related system's (a CausalLayer or an ASMEngine)."""
+        self.causal.transfer_from(getattr(source, "causal", source))
+
     # 0.5.5 Causal World Models.
     def simulate_intervention(self, setting: dict, effect: str, variables: list) -> float:
         """P(effect = 1 | do(setting)) from the causal world model (graph, mechanisms, passive roots)."""

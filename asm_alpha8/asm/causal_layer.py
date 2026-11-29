@@ -40,9 +40,17 @@ so passive data count where the interventions show no confounding and are discou
 one model: the discovered graph, the learned mechanisms of y's ancestors, and the passive joint distribution of the
 ancestors without learned parents (so their shared hidden causes are kept). y's ancestors are computed exactly in
 topological order. Hidden causes shared below those roots are averaged out: the model's approximation.
+
+0.5.6 Causal Generalization (`transfer_from(source)`): a related system starts from the source's causal model. The
+graph is the source's edges, minus those this system's designs confidently reject, plus those they find. Each
+mechanism combines this system's estimate with the source's by precision; the source is discounted by the squared
+bias the two systems show for that variable: target design frequencies against the source mechanism, and target
+passive frequencies against the source's passive ones (a changed mechanism shifts both). Invariant mechanisms thus
+transfer, and changed ones are re-learned from the new system's data.
 """
 from __future__ import annotations
 
+import itertools
 import math
 from collections import Counter, defaultdict
 from statistics import NormalDist
@@ -56,6 +64,7 @@ class CausalLayer:
             raise ValueError("mechanism_model must be 'table', 'logistic', 'select' or 'fused'")
         self.mechanism_model = mechanism_model  # 0.5.4
         self._fits: dict = {}  # (v, parents, records) -> fitted model
+        self.prior: CausalLayer | None = None  # 0.5.6: a related system's causal model, transferred
         self.controlled = bool(controlled)  # 0.5.3: stratify direct-cause tests on the direct causes already found
         self.min_support = max(2, int(min_support))  # records per value before a distribution is used in a test
         self.alpha = float(alpha)  # family-wise error over all pairs tested
@@ -195,8 +204,57 @@ class CausalLayer:
         return [{v: cols[v][i] for v in randomized} for i in range(n)]
 
     def causal_graph(self, variables: list[str]) -> list[tuple[str, str]]:
-        """The direct causal edges (x, y) found so far."""
-        return [(x, y) for y in variables for x, st in self.direct_causes(y, variables).items() if st == "direct"]
+        """The direct causal edges (x, y) found so far; with a transferred prior, its edges that this system's designs do
+        not confidently reject are kept too."""
+        status = {y: self.direct_causes(y, variables) for y in variables}
+        own = {(x, y) for y in variables for x, st in status[y].items() if st == "direct"}
+        if self.prior is not None:
+            own |= {(x, y) for x, y in self.prior.causal_graph(variables) if status[y].get(x) != "not_direct"}
+        return sorted(own)
+
+    def transfer_from(self, source: CausalLayer) -> None:
+        """Start from a related system's causal model (0.5.6)."""
+        self.prior = source
+
+    @staticmethod
+    def _cells(rows: list, parents: list[str]) -> dict:
+        cells: dict[tuple, list] = defaultdict(lambda: [0, 0])
+        for st, val in rows:
+            if all(p in st for p in parents):
+                c = cells[tuple(st[p] for p in parents)]
+                c[0], c[1] = c[0] + 1, c[1] + val
+        return cells
+
+    def _transferred(self, v: str, parents: list[str]):
+        key = ("transfer", v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows))
+        if key not in self._fits:
+            src = self.prior
+            mine_d = self._cells(self.design_rows[v], parents)
+            src_d = self._cells(src.design_rows[v], parents)
+            mine_p = self._cells([(r, r[v]) for r in self.passive_rows if v in r], parents)
+            src_p = self._cells([(r, r[v]) for r in src.passive_rows if v in r], parents)
+            rate = lambda c: ((c[1] + 1) / (c[0] + 2), ((c[1] + 1) / (c[0] + 2)) * (1 - (c[1] + 1) / (c[0] + 2)) / (c[0] + 2))  # noqa: E731
+            gaps = []
+            for cfg in itertools.product((0, 1), repeat=len(parents)):
+                config = dict(zip(parents, cfg))
+                if cfg in mine_d:  # this system's interventions against the source's mechanism
+                    pt, vt = rate(mine_d[cfg])
+                    gaps.append((pt - src.mechanism(v, parents, config)) ** 2 - vt)
+                if cfg in mine_p and cfg in src_p:  # passive frequencies of the two systems
+                    (pa, va), (pb, vb) = rate(mine_p[cfg]), rate(src_p[cfg])
+                    gaps.append((pa - pb) ** 2 - va - vb)
+            bias2 = max(0.0, sum(gaps) / len(gaps)) if gaps else 0.0
+
+            def predict(config):
+                cfg = tuple(config.get(p) for p in parents)
+                own = self._fit(v, parents)(config) if self.design_rows[v] else self._dist(self.marginal[v])[0].get(1, 0.5)
+                ps = src.mechanism(v, parents, config)
+                n_own, n_src = mine_d.get(cfg, [0, 0])[0], src_d.get(cfg, [0, 0])[0]
+                var_own = max(own * (1 - own), 1e-3) / (n_own + 2)
+                var_src = max(ps * (1 - ps), 1e-3) / (n_src + 2) + bias2
+                return (own / var_own + ps / var_src) / (1 / var_own + 1 / var_src)
+            self._fits[key] = predict
+        return self._fits[key]
 
     def next_design(self, variables: list[str]) -> tuple[list[str], list[str]]:
         """(targets, randomized): the least-covered variable first, then every variable that passive data show to be
@@ -307,6 +365,8 @@ class CausalLayer:
     def mechanism(self, v: str, parents: list[str], config: dict) -> float:
         """P(v = 1 | do(parents = config)), learned from the design records where v was a target with the model
         `mechanism_model`; v's passive frequency when it was never a target."""
+        if self.prior is not None:
+            return self._transferred(v, parents)(config)
         if not self.design_rows[v]:
             return self._dist(self.marginal[v])[0].get(1, 0.5)
         return self._fit(v, parents)(config)

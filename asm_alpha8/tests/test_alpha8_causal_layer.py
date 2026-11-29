@@ -198,3 +198,31 @@ def test_world_model_composes_interventions_through_the_graph():
     do = c.simulate_do({"x": 1}, "y", names) - c.simulate_do({"x": 0}, "y", names)
     assert see > do + 0.1  # correlation exaggerates the effect; the model does not
     assert c.simulate_do({"x": 0, "m": 1}, "y", names) > 0.75  # a joint intervention
+
+
+def system(p_y, n_passive, rounds, seed):
+    """x -> y and x -> z; P(y=1 | x) = p_y[x], P(z=1 | x) = .2 + .6x. Passive x is a fair coin."""
+    rnd, coin, c = random.Random(seed), random.Random(seed + 1), CausalLayer(controlled=True, mechanism_model="fused")
+
+    def draw(x):
+        return {"x": x, "y": int(rnd.random() < p_y[x]), "z": int(rnd.random() < 0.2 + 0.6 * x)}
+    for _ in range(n_passive):
+        c.observe(draw(int(rnd.random() < 0.5)))
+    for _ in range(rounds):
+        targets, randomized = c.next_design(["x", "y", "z"])
+        for st in CausalLayer.assignments(randomized, 20, coin):
+            rec = {**draw(st.get("x", int(rnd.random() < 0.5))), **st}
+            c.observe_design(st, {t: rec[t] for t in targets})
+    return c
+
+
+def test_transfer_keeps_invariant_mechanisms_and_relearns_changed_ones():
+    source = system({0: 0.2, 1: 0.8}, 2000, 40, seed=1)
+    target = system({0: 0.8, 1: 0.2}, 300, 3, seed=2)  # y's mechanism flipped; z's unchanged
+    alone = system({0: 0.8, 1: 0.2}, 300, 3, seed=2)
+    target.transfer_from(source)
+    assert ("x", "z") in target.causal_graph(["x", "y", "z"]) and ("x", "y") in target.causal_graph(["x", "y", "z"])
+    z_err = [abs(m.mechanism("z", ["x"], {"x": 1}) - 0.8) for m in (target, alone)]
+    assert z_err[0] < 0.05 and z_err[0] <= z_err[1] + 1e-9  # invariant: the source's sharper estimate carries over
+    assert abs(target.mechanism("y", ["x"], {"x": 1}) - 0.2) < 0.15  # changed: re-learned, not the source's .8
+    assert abs(source.mechanism("y", ["x"], {"x": 1}) - 0.8) < 0.08
