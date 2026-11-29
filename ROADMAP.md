@@ -148,6 +148,13 @@ are**. The list is the long-range map:
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
 
+**0.5.6 reached (2026-11-29; gate G56 passed on 400 held-out pairs; `asm_alpha8/STAGE5_CAUSAL_GENERALIZATION_0_5_6.md`):**
+- ASM carries its causal model to a related system (`transfer_from`): invariant mechanisms transfer, and changed ones
+  are re-learned, the source being discounted by the bias the two systems show.
+- With a quarter of the data it beats starting over, reusing the old model and naive pooling, in additive and
+  interaction worlds.
+- Next: 0.5.7 Causal Planning.
+
 **0.5.5 reached (2026-11-29; gate G55 passed on 400 held-out worlds; `asm_alpha8/STAGE5_CAUSAL_WORLD_MODEL_0_5_5.md`):**
 - One causal world model (graph, fused mechanisms, passive roots; `simulate_do`) answers every intervention query,
   joint ones included.

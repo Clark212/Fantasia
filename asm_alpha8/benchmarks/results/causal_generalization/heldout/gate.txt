@@ -1,0 +1,25 @@
+{
+ "criteria": {
+  "additive:mae_single:beats_target_only": true,
+  "additive:mae_joint:beats_target_only": true,
+  "additive:mae_single:beats_source_only": true,
+  "additive:mae_joint:beats_source_only": true,
+  "additive:mech_changed:beats_source_only": true,
+  "additive:mae_single:beats_pooled": true,
+  "additive:mae_joint:beats_pooled": true,
+  "additive:mech_changed:beats_pooled": true,
+  "additive:mech_changed:not_worse_than_target_only_by_0.02": true,
+  "additive:mech_unchanged:beats_target_only": true,
+  "interaction:mae_single:beats_target_only": true,
+  "interaction:mae_joint:beats_target_only": true,
+  "interaction:mae_single:beats_source_only": true,
+  "interaction:mae_joint:beats_source_only": true,
+  "interaction:mech_changed:beats_source_only": true,
+  "interaction:mae_single:beats_pooled": true,
+  "interaction:mae_joint:beats_pooled": true,
+  "interaction:mech_changed:beats_pooled": true,
+  "interaction:mech_changed:not_worse_than_target_only_by_0.02": true,
+  "interaction:mech_unchanged:beats_target_only": true
+ },
+ "passed": true
+}
