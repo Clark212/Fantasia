@@ -62,3 +62,41 @@ def test_engine_exposes_the_layer(tmp_path):
     assert e.causal_effect("x", "z")["status"] == "causal"
     assert e.predict_intervention("z", "x", 0)["source"] == "intervention"
     e.close(save_snapshot=False)
+
+
+def chain(rnd, setting):
+    """x -> m -> y, with a hidden u driving x and y; `setting` fixes randomized variables."""
+    u = rnd.random() < 0.5
+    v = {}
+    v["x"] = setting.get("x", int(rnd.random() < (0.85 if u else 0.15)))
+    v["m"] = setting.get("m", int(rnd.random() < (0.85 if v["x"] else 0.15)))
+    v["y"] = setting.get("y", int(rnd.random() < (0.3 + 0.5 * v["m"] + (0.15 if u else -0.15))))
+    return v
+
+
+def test_designs_find_direct_edges_not_indirect_or_confounded_ones():
+    rnd, coin, c = random.Random(3), random.Random(4), CausalLayer()
+    for _ in range(1000):
+        c.observe(chain(rnd, {}))
+    names = ["x", "m", "y"]
+    for _ in range(60):
+        targets, randomized = c.next_design(names)
+        assert set(targets) | set(randomized) == set(names) and not set(targets) & set(randomized)
+        for _ in range(20):
+            setting = {v: coin.randint(0, 1) for v in randomized}
+            rec = chain(rnd, setting)
+            c.observe_design(setting, {t: rec[t] for t in targets})
+    assert set(c.causal_graph(names)) == {("x", "m"), ("m", "y")}  # x -> y is indirect and confounded: not direct
+    assert c.direct_causes("y", ["x", "m"])["x"] in ("not_direct", "undetermined")
+
+
+def test_engine_exposes_designs(tmp_path):
+    from asm import ASMConfig, ASMEngine
+    e = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9))
+    rnd, coin = random.Random(5), random.Random(6)
+    for _ in range(400):
+        setting = {"x": coin.randint(0, 1), "y": coin.randint(0, 1)}
+        e.observe_design(setting, {"m": chain(rnd, setting)["m"]})
+    assert e.causal_graph(["x", "m", "y"]) == [("x", "m")]
+    assert set(e.next_causal_design(["x", "m", "y"])[0]) <= {"x", "m", "y"}
+    e.close(save_snapshot=False)

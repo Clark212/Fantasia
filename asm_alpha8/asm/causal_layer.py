@@ -7,7 +7,14 @@ A link X -> Y is called causal only when interventions on X shift Y's distributi
 (Agresti-Caffo, for small samples; family-wise level `alpha`, Bonferroni over the pairs tested); an association without
 interventions is reported as `associated_untested`, never as causal. An established effect is predicted from the
 interventions, shrunk toward the no-effect default P(Y) (`prior_strength` pseudo-observations); every other intervention
-is predicted with the no-effect default, never with the association, which a hidden common cause can create. `next_experiment` spends an intervention budget on the variables whose associations are still unresolved.
+is predicted with the no-effect default, never with the association, which a hidden common cause can create.
+`next_experiment` spends an intervention budget on the variables whose associations are still unresolved.
+
+0.5.1 Causal Relationship Discovery adds randomized designs: ASM sets every observed variable except a few targets to
+independent random values. A randomized x that still shifts a target y is a direct cause of y among the observed
+variables (the randomization cuts every other path into x, hidden common causes included, and every path through
+another randomized variable). `next_design` takes as targets variables that passive data show to be mutually
+unassociated, so one design tests several; `direct_causes` and `causal_graph` report the result.
 """
 from __future__ import annotations
 
@@ -27,6 +34,8 @@ class CausalLayer:
         self.see: dict[tuple, Counter] = defaultdict(Counter)  # (x, x_value, y) -> counts of y's values
         self.do: dict[tuple, Counter] = defaultdict(Counter)  # (x, x_value, y) -> counts under do(x = x_value)
         self.experiments: Counter = Counter()  # (x, x_value) -> interventions made
+        self.design: dict[tuple, Counter] = defaultdict(Counter)  # (x randomized, its value, y target) -> counts of y
+        self.design_n: Counter = Counter()  # y -> design records with y as a target
 
     def observe(self, values: dict[str, Any]) -> None:
         """A passive record: nothing was set by ASM."""
@@ -42,6 +51,13 @@ class CausalLayer:
         for y, vy in values.items():
             if y != target:
                 self.do[(target, value, y)][vy] += 1
+
+    def observe_design(self, randomized: dict[str, Any], values: dict[str, Any]) -> None:
+        """A randomized-design record: ASM set `randomized` to independent random values; `values` are the targets."""
+        for y, vy in values.items():
+            self.design_n[y] += 1
+            for x, vx in randomized.items():
+                self.design[(x, vx, y)][vy] += 1
 
     @staticmethod
     def _dist(c: Counter) -> tuple[dict, int]:
@@ -99,6 +115,32 @@ class CausalLayer:
         diff, half = seen
         status = "associated_untested" if diff - half > 0 else "not_associated" if diff + half < self.negligible else "unknown"
         return {"status": status, "see_difference": round(diff, 4), "interval": round(half, 4)}
+
+    def direct_causes(self, y: str, candidates: list[str]) -> dict[str, str]:
+        """For each candidate x: direct (randomized x shifts y), not_direct (confidently below `negligible`),
+        undetermined, or untested."""
+        out = {}
+        for x in candidates:
+            c = self._contrast(self.design, y, x) if x != y else None
+            out[x] = "untested" if c is None else "direct" if c[0] - c[1] > 0 else \
+                "not_direct" if c[0] + c[1] < self.negligible else "undetermined"
+        return out
+
+    def causal_graph(self, variables: list[str]) -> list[tuple[str, str]]:
+        """The direct causal edges (x, y) found so far."""
+        return [(x, y) for y in variables for x, st in self.direct_causes(y, variables).items() if st == "direct"]
+
+    def next_design(self, variables: list[str]) -> tuple[list[str], list[str]]:
+        """(targets, randomized): the least-covered variable first, then every variable that passive data show to be
+        unassociated with all targets chosen so far (in either direction), least covered first; the rest is randomized."""
+        def apart(a: str, b: str) -> bool:
+            return all((c := self._contrast(self.see, v, u)) is not None and c[0] + c[1] < self.negligible
+                       for u, v in ((a, b), (b, a)))
+        targets = []
+        for v in sorted(variables, key=lambda v: (self.design_n[v], v)):
+            if not targets or all(apart(v, t) for t in targets):
+                targets.append(v)
+        return targets, [v for v in variables if v not in targets]
 
     def next_experiment(self, variables: list[str], values: dict[str, list]) -> tuple[str, Any]:
         """The intervention that resolves the most: the variable with the most associations that are untested or

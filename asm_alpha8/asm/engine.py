@@ -1024,6 +1024,19 @@ class ASMEngine:
     def next_causal_experiment(self, variables: list, values: dict) -> tuple:
         return self.causal.next_experiment(list(variables), dict(values))
 
+    # 0.5.1 Causal Relationship Discovery: randomized designs.
+    def observe_design(self, randomized: dict, values: dict) -> None:
+        """ASM set `randomized` to independent random values and observed the targets `values`."""
+        self.causal.observe_design(dict(randomized), dict(values))
+
+    def next_causal_design(self, variables: list) -> tuple:
+        """(targets, randomized) for the next randomized design."""
+        return self.causal.next_design(list(variables))
+
+    def causal_graph(self, variables: list) -> list:
+        """Direct causal edges (cause, effect) among `variables` found by randomized designs."""
+        return self.causal.causal_graph(list(variables))
+
     def observe_evidence_dependency_trial(
         self,
         trial_id: str,

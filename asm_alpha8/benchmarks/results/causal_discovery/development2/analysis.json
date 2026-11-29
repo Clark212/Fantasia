@@ -1,0 +1,145 @@
+{
+ "worlds": 100,
+ "true_edges": 443,
+ "arms": {
+  "asm": {
+   "precision": 0.9857,
+   "recall": 0.623,
+   "f1": 0.7629,
+   "skel_precision": 0.9857,
+   "skel_recall": 0.623,
+   "skel_f1": 0.7629,
+   "claimed": 280,
+   "tp": 276,
+   "real": 443,
+   "skel_claimed": 280,
+   "skel_tp": 276
+  },
+  "asm_single_target": {
+   "precision": 0.9892,
+   "recall": 0.6185,
+   "f1": 0.7526,
+   "skel_precision": 0.9892,
+   "skel_recall": 0.6185,
+   "skel_f1": 0.7526,
+   "claimed": 277,
+   "tp": 274,
+   "real": 443,
+   "skel_claimed": 277,
+   "skel_tp": 274
+  },
+  "layer_0_5_0": {
+   "precision": 0.9026,
+   "recall": 0.6275,
+   "f1": 0.7287,
+   "skel_precision": 0.9026,
+   "skel_recall": 0.6275,
+   "skel_f1": 0.7287,
+   "claimed": 308,
+   "tp": 278,
+   "real": 443,
+   "skel_claimed": 308,
+   "skel_tp": 278
+  },
+  "pc": {
+   "precision": 0.4215,
+   "recall": 0.4424,
+   "f1": 0.3858,
+   "skel_precision": 0.5828,
+   "skel_recall": 0.842,
+   "skel_f1": 0.6837,
+   "claimed": 465,
+   "tp": 196,
+   "real": 443,
+   "skel_claimed": 640,
+   "skel_tp": 373
+  },
+  "correlation": {
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.02,
+   "skel_precision": 0.4008,
+   "skel_recall": 0.9345,
+   "skel_f1": 0.5671,
+   "claimed": 0,
+   "tp": 0,
+   "real": 443,
+   "skel_claimed": 1033,
+   "skel_tp": 414
+  }
+ },
+ "f1_asm_minus": {
+  "asm_single_target:f1": {
+   "mean": 0.0103,
+   "ci95": [
+    -0.0033,
+    0.034
+   ],
+   "worlds_asm_better": 2,
+   "worlds_asm_worse": 1
+  },
+  "asm_single_target:skel_f1": {
+   "mean": 0.0103,
+   "ci95": [
+    -0.0033,
+    0.034
+   ],
+   "worlds_asm_better": 2,
+   "worlds_asm_worse": 1
+  },
+  "layer_0_5_0:f1": {
+   "mean": 0.0342,
+   "ci95": [
+    -0.0104,
+    0.0809
+   ],
+   "worlds_asm_better": 43,
+   "worlds_asm_worse": 29
+  },
+  "layer_0_5_0:skel_f1": {
+   "mean": 0.0342,
+   "ci95": [
+    -0.0104,
+    0.0809
+   ],
+   "worlds_asm_better": 43,
+   "worlds_asm_worse": 29
+  },
+  "pc:f1": {
+   "mean": 0.3772,
+   "ci95": [
+    0.3023,
+    0.4537
+   ],
+   "worlds_asm_better": 76,
+   "worlds_asm_worse": 17
+  },
+  "pc:skel_f1": {
+   "mean": 0.0792,
+   "ci95": [
+    0.0234,
+    0.1375
+   ],
+   "worlds_asm_better": 57,
+   "worlds_asm_worse": 38
+  },
+  "correlation:f1": {
+   "mean": 0.7429,
+   "ci95": [
+    0.6974,
+    0.7859
+   ],
+   "worlds_asm_better": 96,
+   "worlds_asm_worse": 0
+  },
+  "correlation:skel_f1": {
+   "mean": 0.1958,
+   "ci95": [
+    0.1391,
+    0.2533
+   ],
+   "worlds_asm_better": 73,
+   "worlds_asm_worse": 20
+  }
+ }
+}
