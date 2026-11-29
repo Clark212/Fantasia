@@ -148,6 +148,13 @@ are**. The list is the long-range map:
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
 
+**0.5.1 reached (2026-11-29; gate G51 passed on 200 held-out worlds; `asm_alpha8/STAGE5_CAUSAL_DISCOVERY_0_5_1.md`):**
+- ASM finds the direct causal edges among observed variables, with their direction, by randomized designs: everything
+  but the targets is set at random.
+- Directed F1 .773 against the PC algorithm's .404 on passive data; precision .979, recall .648, with hidden
+  confounders present.
+- Next: 0.5.2 Counterfactual Reasoning.
+
 **0.5.0 reached (2026-11-29; gate G50 passed on 200 held-out worlds; `asm_alpha8/STAGE5_CAUSAL_FOUNDATION_0_5_0.md`):**
 - ASM's causal layer (`asm/causal_layer.py`) keeps seeing and doing apart, so a link is causal only with intervention
   evidence. Its intervention predictions have a third of correlation's error (.036 vs .112), with 2.8% false causal

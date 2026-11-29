@@ -1,0 +1,10 @@
+{
+ "criteria": {
+  "A1_directed_f1_beats_pc": true,
+  "A2_skeleton_f1_beats_pc": true,
+  "A3_skeleton_f1_beats_correlation": true,
+  "B_precision>=0.95": true,
+  "C_recall>=0.50": true
+ },
+ "passed": true
+}
