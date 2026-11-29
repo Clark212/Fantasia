@@ -4,7 +4,9 @@ Follow the project owner's master development directive (initialization protocol
 benchmark integrity, release governance, final reporting format): @MASTER_DEVELOPMENT_DIRECTIVE.md
 
 ## Current state (for a fresh session; update at the end of every DEV)
-- **Branches (owner, 2026-11-29):** develop on and push to **`asm`**. **`backup`** is a frozen copy of the old
+- **Branches (owner, 2026-11-29):** develop on and push to **`asm`**, then fast-forward **`main`** to it after every
+  milestone (owner: "Constantly update main that is the primary branch"; `git push origin origin/asm:refs/heads/main`,
+  never forced). **`backup`** is a frozen copy of the old
   development branch `claude/dev-15-continuation-315ozf` at 811c67a, which was to be renamed. That old branch, and an
   uppercase `ASM` made by mistake, still await deletion: the assistant's permissions blocked it, so the owner does it
   on GitHub. Deleting the old branch closes PR #1. `MASTER_DEVELOPMENT_DIRECTIVE.md` still names the old branch, since
@@ -35,7 +37,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **Held-out result**, in both families: better than 0.5.0's layer, a passive (PC) world model and correlation on
     single and joint queries. On true-effect pairs, correlation is about equal (.072 vs .082).
   - **Next:** 0.5.6 Causal Generalization.
-  - **Branches:** `main` was fast-forwarded to `asm` at the owner's request (last: d94a665, 0.5.5; ask before updating it again).
+  - **Branches:** `main` is fast-forwarded to `asm` after every milestone (standing instruction, see Branches above).
 - **0.5.4 Intervention Learning reached (2026-11-29): gate G54 passed on 400 held-out worlds**
   (`asm_alpha8/STAGE5_INTERVENTION_LEARNING_0_5_4.md`; pre-registration
   `benchmarks/preregistration/causal_intervention_learning_study.md`; battery `benchmarks/causal_intervention_learning.py`
