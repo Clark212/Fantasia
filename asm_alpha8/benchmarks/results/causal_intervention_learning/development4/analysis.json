@@ -1,0 +1,129 @@
+{
+ "additive": {
+  "worlds": 200,
+  "models": {
+   "table": {
+    "mech_error": 0.08631,
+    "mech_error_confounded": 0.09293,
+    "cf_mae": 0.03088,
+    "cf_mae_changing": 0.22819
+   },
+   "logistic": {
+    "mech_error": 0.06743,
+    "mech_error_confounded": 0.07259,
+    "cf_mae": 0.03023,
+    "cf_mae_changing": 0.22333
+   },
+   "select": {
+    "mech_error": 0.06977,
+    "mech_error_confounded": 0.07593,
+    "cf_mae": 0.03026,
+    "cf_mae_changing": 0.22341
+   },
+   "fused": {
+    "mech_error": 0.05018,
+    "mech_error_confounded": 0.07565,
+    "cf_mae": 0.02939,
+    "cf_mae_changing": 0.21695
+   }
+  },
+  "gain_over_table": {
+   "logistic:mech_error": {
+    "mean": 0.01044,
+    "ci95": [
+     0.00796,
+     0.01321
+    ],
+    "worlds": 197
+   },
+   "logistic:mech_error_confounded": {
+    "mean": 0.01075,
+    "ci95": [
+     0.00762,
+     0.0141
+    ],
+    "worlds": 137
+   },
+   "logistic:cf_mae": {
+    "mean": 0.00065,
+    "ci95": [
+     0.00035,
+     0.00101
+    ],
+    "worlds": 200
+   },
+   "logistic:cf_mae_changing": {
+    "mean": 0.00387,
+    "ci95": [
+     0.00159,
+     0.00625
+    ],
+    "worlds": 195
+   },
+   "select:mech_error": {
+    "mean": 0.00814,
+    "ci95": [
+     0.00592,
+     0.0107
+    ],
+    "worlds": 197
+   },
+   "select:mech_error_confounded": {
+    "mean": 0.00779,
+    "ci95": [
+     0.00523,
+     0.01063
+    ],
+    "worlds": 137
+   },
+   "select:cf_mae": {
+    "mean": 0.00062,
+    "ci95": [
+     0.00032,
+     0.00097
+    ],
+    "worlds": 200
+   },
+   "select:cf_mae_changing": {
+    "mean": 0.00382,
+    "ci95": [
+     0.00189,
+     0.00602
+    ],
+    "worlds": 195
+   },
+   "fused:mech_error": {
+    "mean": 0.02789,
+    "ci95": [
+     0.02417,
+     0.03176
+    ],
+    "worlds": 197
+   },
+   "fused:mech_error_confounded": {
+    "mean": 0.00954,
+    "ci95": [
+     0.00524,
+     0.01406
+    ],
+    "worlds": 137
+   },
+   "fused:cf_mae": {
+    "mean": 0.00149,
+    "ci95": [
+     0.00083,
+     0.00216
+    ],
+    "worlds": 200
+   },
+   "fused:cf_mae_changing": {
+    "mean": 0.01151,
+    "ci95": [
+     0.00644,
+     0.01662
+    ],
+    "worlds": 195
+   }
+  }
+ }
+}

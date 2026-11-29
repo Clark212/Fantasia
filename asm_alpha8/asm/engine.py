@@ -307,7 +307,7 @@ class ASMEngine:
         )
         self.causal = CausalLayer(min_support=self.cfg.causal_min_support, alpha=self.cfg.causal_alpha,
                                   negligible=self.cfg.causal_negligible, prior_strength=self.cfg.causal_prior_strength,
-                                  controlled=self.cfg.causal_controlled)
+                                  controlled=self.cfg.causal_controlled, mechanism_model=self.cfg.causal_mechanism)
         self.evidence_lineage = EvidenceLineageGraph(
             max_nodes=self.cfg.evidence_lineage_max_nodes,
             max_roots_per_item=self.cfg.evidence_lineage_max_roots_per_item,

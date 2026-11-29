@@ -41,6 +41,8 @@ def p_one(w: dict, v: str, vals: dict) -> float:
     if v in w["hidden"]:
         return 1 / (1 + math.exp(-w["bias"][v]))
     s = w["bias"][v] + sum(wt * (2 * vals[p] - 1) for p, wt in w["parents"][v].items())
+    for a, b, wt in w.get("interactions", {}).get(v, []):  # 0.5.4's interaction worlds; absent elsewhere
+        s += wt * (2 * vals[a] - 1) * (2 * vals[b] - 1)
     return 1 / (1 + math.exp(-s))
 
 

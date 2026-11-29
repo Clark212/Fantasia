@@ -27,9 +27,18 @@ recomputed with that noise; everything else keeps its observed value.
 causes already found (a pooled Agresti-Caffo difference across their value combinations). Every variable is randomized
 independently, so this stays valid and removes their share of y's variance; it is repeated until no new cause appears.
 `assignments` gives balanced designs: in each batch every randomized variable is 1 in exactly half of the records.
+
+0.5.4 Intervention Learning (`mechanism_model`): a mechanism is learned from the design records as a `table` (one
+smoothed frequency per parent configuration; the default, as before), a `logistic` model (additive in the parents'
+signs, L2-regularised, fitted by Newton's method), or `select`: per variable, the one with the higher 5-fold
+cross-validated log-likelihood on its own records (ties: table). `fused` adds the passive records: per parent
+configuration the design frequency (unbiased) and the passive one (precise, biased if v and its parents are
+confounded) are combined by precision, the passive variance inflated by the bias the two show across configurations,
+so passive data count where the interventions show no confounding and are discounted where they do.
 """
 from __future__ import annotations
 
+import math
 from collections import Counter, defaultdict
 from statistics import NormalDist
 from typing import Any
@@ -37,7 +46,11 @@ from typing import Any
 
 class CausalLayer:
     def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
-                 prior_strength: float = 20.0, controlled: bool = False) -> None:
+                 prior_strength: float = 20.0, controlled: bool = False, mechanism_model: str = "table") -> None:
+        if mechanism_model not in ("table", "logistic", "select", "fused"):
+            raise ValueError("mechanism_model must be 'table', 'logistic', 'select' or 'fused'")
+        self.mechanism_model = mechanism_model  # 0.5.4
+        self._fits: dict = {}  # (v, parents, records) -> fitted model
         self.controlled = bool(controlled)  # 0.5.3: stratify direct-cause tests on the direct causes already found
         self.min_support = max(2, int(min_support))  # records per value before a distribution is used in a test
         self.alpha = float(alpha)  # family-wise error over all pairs tested
@@ -47,12 +60,14 @@ class CausalLayer:
         self.see: dict[tuple, Counter] = defaultdict(Counter)  # (x, x_value, y) -> counts of y's values
         self.do: dict[tuple, Counter] = defaultdict(Counter)  # (x, x_value, y) -> counts under do(x = x_value)
         self.experiments: Counter = Counter()  # (x, x_value) -> interventions made
+        self.passive_rows: list[dict] = []  # 0.5.4 fused mechanisms: the passive records themselves
         self.design: dict[tuple, Counter] = defaultdict(Counter)  # (x randomized, its value, y target) -> counts of y
         self.design_n: Counter = Counter()  # y -> design records with y as a target
         self.design_rows: dict[str, list] = defaultdict(list)  # y -> [(randomized values, y's value)]
 
     def observe(self, values: dict[str, Any]) -> None:
         """A passive record: nothing was set by ASM."""
+        self.passive_rows.append(dict(values))
         for y, vy in values.items():
             self.marginal[y][vy] += 1
             for x, vx in values.items():
@@ -190,15 +205,106 @@ class CausalLayer:
                 targets.append(v)
         return targets, [v for v in variables if v not in targets]
 
-    def mechanism(self, v: str, parents: list[str], config: dict) -> float:
-        """P(v = 1 | do(parents = config)) from the design records where v was a target, smoothed toward v's mean
-        there (2 pseudo-records); v's passive frequency when it was never a target."""
-        rows = self.design_rows[v]
-        if not rows:
-            return self._dist(self.marginal[v])[0].get(1, 0.5)
+    @staticmethod
+    def _table(rows: list, parents: list[str]):
+        """One frequency per parent configuration, smoothed toward the records' mean (2 pseudo-records)."""
         base = (sum(val for _, val in rows) + 1) / (len(rows) + 2)
-        match = [val for setting, val in rows if all(setting.get(p) == config.get(p) for p in parents)]
-        return (sum(match) + 2 * base) / (len(match) + 2)
+        cells: dict[tuple, list] = defaultdict(lambda: [0, 0])
+        for setting, val in rows:
+            cell = cells[tuple(setting.get(p) for p in parents)]
+            cell[0], cell[1] = cell[0] + val, cell[1] + 1
+        return lambda config: (lambda c: (c[0] + 2 * base) / (c[1] + 2))(cells.get(tuple(config.get(p) for p in parents), [0, 0]))
+
+    @staticmethod
+    def _logistic(rows: list, parents: list[str], l2: float = 1.0):
+        """P(v = 1) = sigmoid(w0 + sum w_p * (2 * parent - 1)), L2 on the w_p, Newton's method."""
+        xs = [[1.0] + [2.0 * setting[p] - 1 for p in parents] for setting, _ in rows]
+        d, w = len(parents) + 1, [0.0] * (len(parents) + 1)
+        sig = lambda z: 1 / (1 + math.exp(-max(-30.0, min(30.0, z))))  # noqa: E731
+        for _ in range(30):
+            g, h = [0.0] * d, [[1e-9 * (a == b) for b in range(d)] for a in range(d)]
+            for xi, (_, yi) in zip(xs, rows):
+                pr = sig(sum(a * b for a, b in zip(w, xi)))
+                for a in range(d):
+                    g[a] += (yi - pr) * xi[a]
+                    for b in range(d):
+                        h[a][b] += pr * (1 - pr) * xi[a] * xi[b]
+            for a in range(1, d):
+                g[a] -= l2 * w[a]
+                h[a][a] += l2
+            m = [row[:] + [gi] for row, gi in zip(h, g)]  # solve h * step = g (Gaussian elimination)
+            for c in range(d):
+                piv = max(range(c, d), key=lambda r: abs(m[r][c]))
+                m[c], m[piv] = m[piv], m[c]
+                for r in range(d):
+                    if r != c and m[c][c]:
+                        f = m[r][c] / m[c][c]
+                        m[r] = [a - f * b for a, b in zip(m[r], m[c])]
+            step = [m[c][d] / m[c][c] if m[c][c] else 0.0 for c in range(d)]
+            w = [a + b for a, b in zip(w, step)]
+            if max(abs(x) for x in step) < 1e-9:
+                break
+        return lambda config: sig(w[0] + sum(wp * (2.0 * config[p] - 1) for wp, p in zip(w[1:], parents)))
+
+    def _fused(self, design: list, passive: list, parents: list[str]):
+        """Per parent configuration: the design frequency (unbiased; smoothed as by `_table`) and the passive one
+        (precise, but biased when v and its parents are confounded), combined by precision, with the passive variance
+        inflated by the bias the two show across configurations (mean squared difference beyond sampling noise)."""
+        base = (sum(val for _, val in design) + 1) / (len(design) + 2)
+        cells: dict[tuple, list] = defaultdict(lambda: [0, 0, 0, 0])  # design n, k; passive n, k
+        for i, rows in enumerate((design, passive)):
+            for st, val in rows:
+                c = cells[tuple(st[p] for p in parents)]
+                c[2 * i] += 1
+                c[2 * i + 1] += val
+
+        def parts(c):
+            pd, pp = (c[1] + 2 * base) / (c[0] + 2), (c[3] + 1) / (c[2] + 2)
+            return pd, pd * (1 - pd) / (c[0] + 2), pp, pp * (1 - pp) / (c[2] + 2)
+        gaps = [(pd - pp) ** 2 - vd - vp for pd, vd, pp, vp in (parts(c) for c in cells.values() if c[0] and c[2])]
+        bias2 = max(0.0, sum(gaps) / len(gaps)) if gaps else 0.25
+
+        def predict(config):
+            c = cells.get(tuple(config.get(p) for p in parents), [0, 0, 0, 0])
+            pd, vd, pp, vp = parts(c)
+            if not c[2]:
+                return pd
+            wd, wp = 1 / max(vd, 1e-9), 1 / (vp + bias2)
+            return (wd * pd + wp * pp) / (wd + wp)
+        return predict
+
+    def _fit(self, v: str, parents: list[str]):
+        key = (v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows) if self.mechanism_model == "fused" else 0)
+        if key not in self._fits:
+            rows = self.design_rows[v]
+            kind = self.mechanism_model
+            full = [(st, val) for st, val in rows if all(p in st for p in parents)]
+            if kind == "fused":
+                passive = [(r, r[v]) for r in self.passive_rows if v in r and all(p in r for p in parents)]
+                self._fits[key] = self._fused(full, passive, parents) if full else self._table(rows, parents)
+                return self._fits[key]
+            if kind == "select" and len(full) >= 10:
+                def cv(k):
+                    ll = 0.0
+                    for f in range(5):
+                        train = [r for i, r in enumerate(full) if i % 5 != f]
+                        model = self._table(train, parents) if k == "table" else self._logistic(train, parents)
+                        for st, val in (r for i, r in enumerate(full) if i % 5 == f):
+                            pr = min(1 - 1e-3, max(1e-3, model(st)))
+                            ll += math.log(pr if val else 1 - pr)
+                    return ll
+                kind = max(("table", "logistic"), key=lambda k: (cv(k), k == "table"))
+            elif kind == "select":
+                kind = "table"
+            self._fits[key] = self._table(rows, parents) if kind == "table" or not full else self._logistic(full, parents)
+        return self._fits[key]
+
+    def mechanism(self, v: str, parents: list[str], config: dict) -> float:
+        """P(v = 1 | do(parents = config)), learned from the design records where v was a target with the model
+        `mechanism_model`; v's passive frequency when it was never a target."""
+        if not self.design_rows[v]:
+            return self._dist(self.marginal[v])[0].get(1, 0.5)
+        return self._fit(v, parents)(config)
 
     def counterfactual(self, unit: dict, x: str, x_value: int, y: str, variables: list[str],
                        abduction: bool = True) -> float:

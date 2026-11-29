@@ -142,3 +142,35 @@ def test_controlled_test_finds_a_weak_cause_hidden_by_a_strong_one():
     assert controlled._stratified("y", "b", ["a"])[1] < 0.7 * plain._contrast(plain.design, "y", "b")[1]
     assert plain.direct_causes("y", ["a", "b"]) == {"a": "direct", "b": "undetermined"}
     assert controlled.direct_causes("y", ["a", "b"]) == {"a": "direct", "b": "direct"}
+
+
+def mech_layer(model, rule, n=200, seed=0):
+    """Design records for v with parents a, b randomized; v = 1 with probability rule(a, b)."""
+    rnd, c = random.Random(seed), CausalLayer(mechanism_model=model)
+    for st in CausalLayer.assignments(["a", "b"], n, random.Random(seed + 1)):
+        c.observe_design(st, {"v": int(rnd.random() < rule(st["a"], st["b"]))})
+    return c
+
+
+def test_logistic_and_select_models():
+    additive = lambda a, b: 1 / (1 + 2.718281828 ** -(-1 + 2 * a + 1 * b))  # noqa: E731
+    lg = mech_layer("logistic", additive)
+    assert all(abs(lg.mechanism("v", ["a", "b"], {"a": a, "b": b}) - additive(a, b)) < 0.1 for a in (0, 1) for b in (0, 1))
+    xor = lambda a, b: 0.9 if a != b else 0.1  # noqa: E731  an interaction no additive model can represent
+    sel, tab = mech_layer("select", xor), mech_layer("table", xor)
+    assert all(sel.mechanism("v", ["a", "b"], cfg) == tab.mechanism("v", ["a", "b"], cfg)
+               for cfg in ({"a": 0, "b": 1}, {"a": 1, "b": 1}))  # select chose the table
+
+
+def test_fused_mechanisms_use_unconfounded_passive_data_and_discount_confounded_data():
+    rule = lambda a, b: 0.2 + 0.6 * a  # noqa: E731
+    rnd = random.Random(5)
+    clean, biased = mech_layer("fused", rule, n=40), mech_layer("fused", rule, n=40)
+    for _ in range(4000):
+        a, b = int(rnd.random() < 0.5), int(rnd.random() < 0.5)
+        clean.observe({"a": a, "b": b, "v": int(rnd.random() < rule(a, b))})
+        biased.observe({"a": a, "b": b, "v": int(rnd.random() < (0.95 if a else 0.05))})  # confounded: far stronger
+    cfg = {"a": 1, "b": 0}
+    assert abs(clean.mechanism("v", ["a", "b"], cfg) - 0.8) < 0.05  # pooled: the passive data sharpen the estimate
+    table = mech_layer("table", rule, n=40)
+    assert abs(biased.mechanism("v", ["a", "b"], cfg) - table.mechanism("v", ["a", "b"], cfg)) < 0.06  # discounted
