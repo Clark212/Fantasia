@@ -148,7 +148,15 @@ are**. The list is the long-range map:
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
 
-**In development (owner, 2026-11-29): 0.5.0.** 0.4.9 stays open and unpromoted. Its closure check G49 passed, but
+**0.5.0 reached (2026-11-29; gate G50 passed on 200 held-out worlds; `asm_alpha8/STAGE5_CAUSAL_FOUNDATION_0_5_0.md`):**
+- ASM's causal layer (`asm/causal_layer.py`) keeps seeing and doing apart, so a link is causal only with intervention
+  evidence. Its intervention predictions have a third of correlation's error (.036 vs .112), with 2.8% false causal
+  claims against correlation's 72%.
+- On pairs with a true effect, correlation still predicts better (untested pairs fall back to "no effect"); adjustment
+  from passive data is 0.5.1's job.
+- Next: 0.5.1.
+
+**Started (owner, 2026-11-29): 0.5.0.** 0.4.9 stays open and unpromoted. Its closure check G49 passed, but
 G49b failed on three-door two-step worlds; the owner deferred that fix until after 0.5. The first 0.5.0 step is
 **do versus see**: ASM learns a causal layer over its world model, which tells P(effect | seeing X) from
 P(effect | doing X). It marks a link causal only when its own interventions support it. The test: fresh lab worlds with

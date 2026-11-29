@@ -3,17 +3,19 @@
   "roadmap": {
     "current": "v0.4.0-alpha.7.9 (promoted)",
     "reached_through": "0.4.8",
-    "reached_rule": "up to the last promoted release, v0.4.0-alpha.7.9 (alpha 7.8 delivered 0.4.7 and 0.4.8); alpha 8 = 0.4.9 (project owner); except those listed as open",
+    "reached_rule": "up to the last promoted release, v0.4.0-alpha.7.9 (alpha 7.8 delivered 0.4.7 and 0.4.8); alpha 8 = 0.4.9 (project owner); except those listed as open; 0.5.0 by gate G50 (2026-11-29)",
     "open": {
       "0.3.5": "generalization to unseen data is not yet shown (ROADMAP.md)",
       "0.4.9": "not promoted: closure check G49 passed, G49b failed on three-door two-step worlds; deferred by the owner until after 0.5 (2026-11-29)"
     },
     "in_progress": [
-      "0.5.0"
+      "0.5.1"
     ],
-    "in_progress_note": "Causal Reasoning Foundation; not promoted",
-    "next": "0.5.0",
-    "promoted_in_progress": []
+    "in_progress_note": "Causal Relationship Discovery; next, not started",
+    "next": "0.5.1",
+    "promoted_in_progress": [
+      "0.5.0"
+    ]
   },
   "alpha8_plan": {
     "target": "M4 — Generalizing Research AI",
@@ -276,6 +278,16 @@
       "why": "3-door two-step worlds: .40 of the oracle",
       "promoted": false,
       "report": "asm_alpha8/ALPHA8_STAGE4_CLOSURE_CHECK_2.md"
+    },
+    {
+      "dev": "0.5.0",
+      "date": "2026-11-29",
+      "title": "Causal foundation: seeing versus doing",
+      "gate": "G50: beat correlation and passive-only, no passive claims, ≤5% false claims, recall ≥ .40",
+      "kind": "passed",
+      "result": "passed on 200 held-out worlds: error .036 vs correlation .112; false claims 2.8% vs 72%; recall .52",
+      "promoted": true,
+      "report": "asm_alpha8/STAGE5_CAUSAL_FOUNDATION_0_5_0.md"
     }
   ]
 }

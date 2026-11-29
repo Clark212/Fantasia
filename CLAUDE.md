@@ -10,7 +10,24 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- **Now (owner, 2026-11-29): Stage 5, 0.5.0 Causal Reasoning Foundation, starting with "do versus see".**
+- Latest: **0.5.0 Causal Reasoning Foundation reached (2026-11-29): gate G50 passed on 200 held-out worlds**
+  (`asm_alpha8/STAGE5_CAUSAL_FOUNDATION_0_5_0.md`; pre-registration `benchmarks/preregistration/causal_foundation_study.md`;
+  battery `benchmarks/causal_foundation.py` and `_analyze.py --gate`; records `benchmarks/results/causal_foundation/`).
+  - **The layer:** `asm/causal_layer.py` `CausalLayer`, with engine methods `observe_variables`,
+    `observe_intervention`, `predict_intervention`, `causal_effect`, `next_causal_experiment` and config `causal_*`.
+    - A link is causal only with intervention evidence (Agresti-Caffo, family-wise α .05, Bonferroni).
+    - Effects are predicted only where established, else the no-effect default.
+    - Experiments go to unresolved associations. Tests: `tests/test_alpha8_causal_layer.py`.
+  - **Held-out result:**
+    - error .036 vs correlation .112 and passive-only .050;
+    - false claims 2.8% vs 72%; recall .52;
+    - own experiment choice beats random (not gated).
+  - **Recording:** the milestone is in `progress.json` `promoted_in_progress` (0.4.9 is open). The version is unchanged.
+  - **Limits:** lab worlds of binary variables; on true-effect pairs correlation predicts better (no adjustment from
+    passive data yet); the layer is in-memory, not in the snapshot.
+  - **Next:** 0.5.1 Causal Relationship Discovery.
+  - **Runtime:** pure Python, seconds per 200 worlds.
+- **Started (owner, 2026-11-29): Stage 5, 0.5.0 Causal Reasoning Foundation, with "do versus see".**
   - **0.4.9:** left open and unpromoted (`progress.json` `open`); its three-door two-step fix waits until after 0.5.
   - **The plan:** a causal layer over the world model that tells P(effect | seeing X) from P(effect | doing X), learning
     from passive data and from ASM's own interventions, and calling a link causal only with intervention support.
@@ -117,7 +134,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (640 passed, 3 skipped, 2026-11-28). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (645 passed, 3 skipped, 2026-11-29). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:
@@ -132,8 +149,8 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - whether G33-A counts as alpha.8.4 evidence on real data (`alpha8_plan.validated` was not changed).
     - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff` and `belief_planner_prune_noops` defaults (opt-in now).
-  - Next (owner, 2026-11-28): the main roadmap. The 0.4.9 closure check's second run failed on one new structure. Then
-    comes cognitive-architecture
+  - Next (owner, 2026-11-29): Stage 5, 0.5.1 Causal Relationship Discovery (0.5.0 reached); 0.4.9's fix after 0.5.
+    Also on the map: cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal
     intervention (DEV35) on real bugs without passing M4's gate.
   - Roadmap: the owner's DEV8–DEV40 list is a long-range map in `ROADMAP.md`, merged so the final DEV is DEV36 (DEV33

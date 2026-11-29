@@ -1,0 +1,118 @@
+{
+ "worlds": 200,
+ "true_effects": 1218,
+ "no_effects": 5015,
+ "pairs": 6280,
+ "arms": {
+  "asm": {
+   "mae": 0.03563,
+   "mae_effects": 0.13184,
+   "claims": 648,
+   "false_claims": 18,
+   "false_claim_rate": 0.0278,
+   "found": 629,
+   "recall": 0.5164
+  },
+  "random_experiments": {
+   "mae": 0.03735,
+   "mae_effects": 0.14405,
+   "claims": 474,
+   "false_claims": 6,
+   "false_claim_rate": 0.0127,
+   "found": 468,
+   "recall": 0.3842
+  },
+  "passive_only": {
+   "mae": 0.05048,
+   "mae_effects": 0.20961,
+   "claims": 0,
+   "false_claims": 0,
+   "false_claim_rate": 0.0,
+   "found": 0,
+   "recall": 0.0
+  },
+  "see": {
+   "mae": 0.11197,
+   "mae_effects": 0.07243,
+   "claims": 4070,
+   "false_claims": 2940,
+   "false_claim_rate": 0.7224,
+   "found": 1102,
+   "recall": 0.9048
+  }
+ },
+ "error_minus_asm": {
+  "random_experiments": {
+   "mean": 0.00172,
+   "ci95": [
+    0.00059,
+    0.00286
+   ],
+   "worlds": 200,
+   "worlds_asm_better": 117,
+   "worlds_asm_worse": 79
+  },
+  "passive_only": {
+   "mean": 0.01485,
+   "ci95": [
+    0.01377,
+    0.01595
+   ],
+   "worlds": 200,
+   "worlds_asm_better": 194,
+   "worlds_asm_worse": 1
+  },
+  "see": {
+   "mean": 0.07634,
+   "ci95": [
+    0.07086,
+    0.08193
+   ],
+   "worlds": 200,
+   "worlds_asm_better": 200,
+   "worlds_asm_worse": 0
+  }
+ },
+ "effect_error_minus_asm": {
+  "random_experiments": {
+   "mean": 0.01298,
+   "ci95": [
+    0.00608,
+    0.02011
+   ],
+   "worlds": 198,
+   "worlds_asm_better": 119,
+   "worlds_asm_worse": 76
+  },
+  "passive_only": {
+   "mean": 0.08497,
+   "ci95": [
+    0.07973,
+    0.09018
+   ],
+   "worlds": 198,
+   "worlds_asm_better": 194,
+   "worlds_asm_worse": 0
+  },
+  "see": {
+   "mean": -0.06209,
+   "ci95": [
+    -0.07046,
+    -0.05375
+   ],
+   "worlds": 198,
+   "worlds_asm_better": 26,
+   "worlds_asm_worse": 172
+  }
+ },
+ "gate_g50": {
+  "criteria": {
+   "A1_beats_correlation": true,
+   "A2_interventions_help": true,
+   "B1_no_claims_from_passive_data": true,
+   "B2_false_claim_rate<=0.05": true,
+   "C_recall>=0.40": true
+  },
+  "passed": true
+ }
+}
