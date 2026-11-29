@@ -10,6 +10,11 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
+- **Now (owner, 2026-11-29): Stage 5, 0.5.0 Causal Reasoning Foundation, starting with "do versus see".**
+  - **0.4.9:** left open and unpromoted (`progress.json` `open`); its three-door two-step fix waits until after 0.5.
+  - **The plan:** a causal layer over the world model that tells P(effect | seeing X) from P(effect | doing X), learning
+    from passive data and from ASM's own interventions, and calling a link causal only with intervention support.
+  - **The gate:** fresh lab worlds with hidden confounders. It is pre-registered before those worlds exist.
 - Latest: **the 0.4.9 closure check, second run (G49b, 2026-11-28): not passed (11 of 13 criteria); 0.4.9 not
   promoted** (`asm_alpha8/ALPHA8_STAGE4_CLOSURE_CHECK_2.md`; pre-registration
   `benchmarks/preregistration/stage4_closure_v2_study.md`; records `benchmarks/results/stage4_closure/heldout_v2/`).
@@ -125,8 +130,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - whether to keep `phase3_seconds`, `test_copy_guard` and `regression_suite` (all opt-in, free when off), and
       whether `regression_suite` should become the default for real-bug repair (DEV33 G33-A);
     - whether G33-A counts as alpha.8.4 evidence on real data (`alpha8_plan.validated` was not changed).
-    - whether to make a third 0.4.9 closure attempt with the back-off fix (the owner: promote 0.4.9 when the check
-      passes; G49 passed, G49b did not);
+    - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff` and `belief_planner_prune_noops` defaults (opt-in now).
   - Next (owner, 2026-11-28): the main roadmap. The 0.4.9 closure check's second run failed on one new structure. Then
     comes cognitive-architecture

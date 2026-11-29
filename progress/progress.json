@@ -5,14 +5,14 @@
     "reached_through": "0.4.8",
     "reached_rule": "up to the last promoted release, v0.4.0-alpha.7.9 (alpha 7.8 delivered 0.4.7 and 0.4.8); alpha 8 = 0.4.9 (project owner); except those listed as open",
     "open": {
-      "0.3.5": "generalization to unseen data is not yet shown (ROADMAP.md)"
+      "0.3.5": "generalization to unseen data is not yet shown (ROADMAP.md)",
+      "0.4.9": "not promoted: closure check G49 passed, G49b failed on three-door two-step worlds; deferred by the owner until after 0.5 (2026-11-29)"
     },
     "in_progress": [
-      "0.4.9"
+      "0.5.0"
     ],
-    "in_progress_note": "not promoted; closure check G49b not passed (11 of 13)",
-    "next": "0.4.9",
-    "next_label": "= alpha 8",
+    "in_progress_note": "Causal Reasoning Foundation; not promoted",
+    "next": "0.5.0",
     "promoted_in_progress": []
   },
   "alpha8_plan": {

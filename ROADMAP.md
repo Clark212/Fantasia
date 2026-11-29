@@ -147,6 +147,13 @@ are**. The list is the long-range map:
 
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
+
+**In development (owner, 2026-11-29): 0.5.0.** 0.4.9 stays open and unpromoted. Its closure check G49 passed, but
+G49b failed on three-door two-step worlds; the owner deferred that fix until after 0.5. The first 0.5.0 step is
+**do versus see**: ASM learns a causal layer over its world model, which tells P(effect | seeing X) from
+P(effect | doing X). It marks a link causal only when its own interventions support it. The test: fresh lab worlds with
+hidden confounders, where correlation misleads.
+
 0.5.0 Causal Reasoning Foundation · 0.5.1 Causal Relationship Discovery · 0.5.2 Counterfactual Reasoning · 0.5.3
 Controlled Experimentation · 0.5.4 Intervention Learning · 0.5.5 Causal World Models · 0.5.6 Causal Generalization ·
 0.5.7 Causal Planning · 0.5.8 Causal Knowledge Revision · 0.5.9 Causal Stage Closure

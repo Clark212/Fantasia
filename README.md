@@ -11,9 +11,10 @@
 ![Progress to v1.0.0](progress/progress_to_1.0.0.svg)
 
 - Reached: 47 (0.0.1–0.4.8: up to the last promoted release, v0.4.0-alpha.7.9 (alpha 7.8 delivered 0.4.7 and 0.4.8); alpha 8 = 0.4.9 (project owner); except those listed as open).
-- In development: 0.4.9 (not promoted; closure check G49b not passed (11 of 13)). Next to promote: **0.4.9 = alpha 8**.
+- In development: 0.5.0 (Causal Reasoning Foundation; not promoted). Next to promote: **0.5.0 Causal Reasoning Foundation**.
 - Open: 0.3.5, generalization to unseen data is not yet shown (ROADMAP.md).
-- Not started: 51 (everything after 0.4.9).
+- Open: 0.4.9, not promoted: closure check G49 passed, G49b failed on three-door two-step worlds; deferred by the owner until after 0.5 (2026-11-29).
+- Not started: 50 (everything after 0.5.0).
 - Alpha 8 plan toward M4 — Generalizing Research AI: 0 of 9 targets validated (DEV21–DEV28 each passed held-out gates in a lab (DEV24 and DEV28 also with wrong labels), and DEV30 all of them together; on real bugs, learned knowledge repaired 1 of the 2 needed (DEV29), 0 on 75 fresh bugs once given its own time (DEV31), and 2 of 143 fresh bugs with 2 extra wrong patches (DEV32); the project's own tests as an acceptance check halved the wrong patches on 48 fresh bugs (DEV33 G33-A passed), with 1 learned-only repair; with the check fixed, 0 on 59 fresh bugs (DEV34), and a project's own earlier fixes add none; three family mechanisms are defaults); what exists for each: [ROADMAP.md](ROADMAP.md#release-governance-and-the-alpha-8-plan).
 
 ![Each DEV and its pre-registered gate](progress/dev_history.svg)
