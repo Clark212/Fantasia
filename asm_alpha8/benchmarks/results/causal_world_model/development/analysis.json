@@ -1,0 +1,119 @@
+{
+ "additive": {
+  "worlds": 200,
+  "arms": {
+   "world_model": {
+    "mae_single": 0.02597,
+    "mae_effects": 0.07504,
+    "mae_joint": 0.03336
+   },
+   "layer_0_5_0": {
+    "mae_single": 0.0339,
+    "mae_effects": 0.13291,
+    "mae_joint": 0.05311
+   },
+   "passive_model": {
+    "mae_single": 0.0592,
+    "mae_effects": 0.12224,
+    "mae_joint": 0.09309
+   },
+   "correlation": {
+    "mae_single": 0.10637,
+    "mae_effects": 0.06586,
+    "mae_joint": 0.14939
+   }
+  },
+  "error_minus_world_model": {
+   "layer_0_5_0:mae_single": {
+    "mean": 0.00793,
+    "ci95": [
+     0.00617,
+     0.00967
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 147,
+    "worlds_wm_worse": 50
+   },
+   "layer_0_5_0:mae_effects": {
+    "mean": 0.06631,
+    "ci95": [
+     0.05782,
+     0.07509
+    ],
+    "worlds": 197,
+    "worlds_wm_better": 178,
+    "worlds_wm_worse": 18
+   },
+   "layer_0_5_0:mae_joint": {
+    "mean": 0.01976,
+    "ci95": [
+     0.01602,
+     0.02362
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 159,
+    "worlds_wm_worse": 37
+   },
+   "passive_model:mae_single": {
+    "mean": 0.03322,
+    "ci95": [
+     0.0293,
+     0.03724
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 184,
+    "worlds_wm_worse": 16
+   },
+   "passive_model:mae_effects": {
+    "mean": 0.05653,
+    "ci95": [
+     0.04427,
+     0.06922
+    ],
+    "worlds": 197,
+    "worlds_wm_better": 144,
+    "worlds_wm_worse": 53
+   },
+   "passive_model:mae_joint": {
+    "mean": 0.05974,
+    "ci95": [
+     0.05272,
+     0.06694
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 178,
+    "worlds_wm_worse": 22
+   },
+   "correlation:mae_single": {
+    "mean": 0.08039,
+    "ci95": [
+     0.07459,
+     0.08649
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 200,
+    "worlds_wm_worse": 0
+   },
+   "correlation:mae_effects": {
+    "mean": -0.00685,
+    "ci95": [
+     -0.01343,
+     -0.00022
+    ],
+    "worlds": 197,
+    "worlds_wm_better": 92,
+    "worlds_wm_worse": 105
+   },
+   "correlation:mae_joint": {
+    "mean": 0.11604,
+    "ci95": [
+     0.10929,
+     0.12281
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 198,
+    "worlds_wm_worse": 2
+   }
+  }
+ }
+}

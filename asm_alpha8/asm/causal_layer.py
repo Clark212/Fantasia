@@ -35,6 +35,11 @@ cross-validated log-likelihood on its own records (ties: table). `fused` adds th
 configuration the design frequency (unbiased) and the passive one (precise, biased if v and its parents are
 confounded) are combined by precision, the passive variance inflated by the bias the two show across configurations,
 so passive data count where the interventions show no confounding and are discounted where they do.
+
+0.5.5 Causal World Models: `simulate_do` answers P(y = 1 | do(setting)) for any variables and any joint setting from
+one model: the discovered graph, the learned mechanisms of y's ancestors, and the passive joint distribution of the
+ancestors without learned parents (so their shared hidden causes are kept). y's ancestors are computed exactly in
+topological order. Hidden causes shared below those roots are averaged out: the model's approximation.
 """
 from __future__ import annotations
 
@@ -335,6 +340,36 @@ class CausalLayer:
                 grown += [({**vals, v: val}, w * pr) for val, pr in ((1, q), (0, 1 - q)) if pr > 0]
             branches = grown
         return sum(w for vals, w in branches if vals[y] == 1)
+
+    def simulate_do(self, setting: dict, y: str, variables: list[str]) -> float:
+        """P(y = 1 | do(setting)) from the causal world model (binary variables)."""
+        if y in setting:
+            return float(setting[y] == 1)
+        edges = self.causal_graph(variables)
+        parents = {v: [a for a, b in edges if b == v] for v in variables}
+        anc, stack = set(), [y]
+        while stack:  # y and its ancestors, stopping at the intervened variables
+            v = stack.pop()
+            if v not in anc and v not in setting:
+                anc.add(v)
+                stack += parents[v]
+        roots = sorted(v for v in anc if not parents[v])  # no learned causes: drawn jointly from the passive records
+        rest, order = anc - set(roots), []
+        while len(order) < len(rest):  # topological; a cycle falls back to name order
+            ready = [v for v in sorted(rest - set(order)) if all(p in setting or p in roots or p in order for p in parents[v])]
+            order.append((ready or sorted(rest - set(order)))[0])
+        configs = Counter(tuple(r[v] for v in roots) for r in self.passive_rows if all(v in r for v in roots)) if roots else Counter({(): 1})
+        total, out = sum(configs.values()), 0.0
+        for cfg, n in configs.items():
+            branches = [({**dict(zip(roots, cfg)), **setting}, 1.0)]
+            for v in order:
+                grown = []
+                for vals, w in branches:
+                    pr = self.mechanism(v, parents[v], vals)
+                    grown += [({**vals, v: 1}, w * pr), ({**vals, v: 0}, w * (1 - pr))]
+                branches = grown
+            out += n / (total or 1) * sum(w for vals, w in branches if vals.get(y) == 1)
+        return out
 
     def next_experiment(self, variables: list[str], values: dict[str, list]) -> tuple[str, Any]:
         """The intervention that resolves the most: the variable with the most associations that are untested or

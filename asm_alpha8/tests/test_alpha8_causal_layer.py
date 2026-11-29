@@ -174,3 +174,27 @@ def test_fused_mechanisms_use_unconfounded_passive_data_and_discount_confounded_
     assert abs(clean.mechanism("v", ["a", "b"], cfg) - 0.8) < 0.05  # pooled: the passive data sharpen the estimate
     table = mech_layer("table", rule, n=40)
     assert abs(biased.mechanism("v", ["a", "b"], cfg) - table.mechanism("v", ["a", "b"], cfg)) < 0.06  # discounted
+
+
+def test_world_model_composes_interventions_through_the_graph():
+    """x -> m -> y with a hidden u driving x and y. Designs give the graph and P(m | do x), P(y | do m); the world model
+    then answers P(y | do x) = sum_m P(m | do x) P(y | do m), which no single experiment measured, without the
+    confounding that makes P(y | x) wrong."""
+    rnd, coin, c = random.Random(11), random.Random(12), CausalLayer(controlled=True, mechanism_model="fused")
+    for _ in range(3000):
+        c.observe(chain(rnd, {}))
+    names = ["x", "m", "y"]
+    for _ in range(80):
+        targets, randomized = c.next_design(names)
+        for setting in CausalLayer.assignments(randomized, 20, coin):
+            rec = chain(rnd, setting)
+            c.observe_design(setting, {t: rec[t] for t in targets})
+    assert set(c.causal_graph(names)) == {("x", "m"), ("m", "y")}
+    for xv in (0, 1):  # truth: P(m=1 | do x) = .85 or .15; P(y=1 | do m) = .3 + .5 m (u averages out)
+        pm = 0.85 if xv else 0.15
+        truth = pm * 0.8 + (1 - pm) * 0.3
+        assert abs(c.simulate_do({"x": xv}, "y", names) - truth) < 0.05
+    see = c.p_see("y", "x", 1)[0][1] - c.p_see("y", "x", 0)[0][1]
+    do = c.simulate_do({"x": 1}, "y", names) - c.simulate_do({"x": 0}, "y", names)
+    assert see > do + 0.1  # correlation exaggerates the effect; the model does not
+    assert c.simulate_do({"x": 0, "m": 1}, "y", names) > 0.75  # a joint intervention

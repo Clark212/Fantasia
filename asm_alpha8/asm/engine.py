@@ -1038,6 +1038,11 @@ class ASMEngine:
         """Direct causal edges (cause, effect) among `variables` found by randomized designs."""
         return self.causal.causal_graph(list(variables))
 
+    # 0.5.5 Causal World Models.
+    def simulate_intervention(self, setting: dict, effect: str, variables: list) -> float:
+        """P(effect = 1 | do(setting)) from the causal world model (graph, mechanisms, passive roots)."""
+        return self.causal.simulate_do(dict(setting), str(effect), list(variables))
+
     # 0.5.2 Counterfactual Reasoning.
     def counterfactual(self, unit: dict, cause: str, value, effect: str, variables: list) -> float:
         """P(effect would have been 1 had cause been value | the unit's observed values)."""
