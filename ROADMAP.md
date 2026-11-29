@@ -148,6 +148,11 @@ are**. The list is the long-range map:
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
 
+**0.5.3 reached (2026-11-29; gate G53 passed on 400 held-out worlds; `asm_alpha8/STAGE5_CONTROLLED_EXPERIMENTATION_0_5_3.md`):**
+- Balanced designs and tests stratified on known causes (`causal_controlled`, opt-in) find more structure from the same
+  budget: recall .620 → .702 at precision .980, edge F1 +.051, counterfactual error −.035 on changing queries.
+- Next: 0.5.4 Intervention Learning.
+
 **0.5.2 reached (2026-11-29; gate G52 passed on 200 held-out worlds; `asm_alpha8/STAGE5_COUNTERFACTUAL_0_5_2.md`):**
 - ASM answers "what would Y have been for this case, had X been different?" by abduction, action and prediction over
   its discovered graph.

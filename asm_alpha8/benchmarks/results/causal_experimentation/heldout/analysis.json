@@ -1,0 +1,140 @@
+{
+ "worlds": 400,
+ "arms": {
+  "designs_0_5_1": {
+   "precision": 0.9741,
+   "recall": 0.6203,
+   "f1": 0.762,
+   "cf_mae": 0.03527,
+   "cf_mae_changing": 0.26231
+  },
+  "controlled": {
+   "precision": 0.98,
+   "recall": 0.7017,
+   "f1": 0.8126,
+   "cf_mae": 0.03008,
+   "cf_mae_changing": 0.22549
+  },
+  "stratified_only": {
+   "precision": 0.9757,
+   "recall": 0.6632,
+   "f1": 0.7883,
+   "cf_mae": 0.03315,
+   "cf_mae_changing": 0.24511
+  },
+  "balanced_only": {
+   "precision": 0.9786,
+   "recall": 0.6544,
+   "f1": 0.784,
+   "cf_mae": 0.03264,
+   "cf_mae_changing": 0.24462
+  }
+ },
+ "gain_over_0_5_1": {
+  "controlled:f1": {
+   "mean": 0.05059,
+   "ci95": [
+    0.03272,
+    0.06855
+   ],
+   "worlds": 400
+  },
+  "controlled:recall": {
+   "mean": 0.06453,
+   "ci95": [
+    0.04372,
+    0.08563
+   ],
+   "worlds": 400
+  },
+  "controlled:cf_mae": {
+   "mean": 0.00519,
+   "ci95": [
+    0.00329,
+    0.00713
+   ],
+   "worlds": 400
+  },
+  "controlled:cf_mae_changing": {
+   "mean": 0.0349,
+   "ci95": [
+    0.01989,
+    0.04974
+   ],
+   "worlds": 390
+  },
+  "stratified_only:f1": {
+   "mean": 0.02624,
+   "ci95": [
+    0.02041,
+    0.03237
+   ],
+   "worlds": 400
+  },
+  "stratified_only:recall": {
+   "mean": 0.03679,
+   "ci95": [
+    0.02842,
+    0.04573
+   ],
+   "worlds": 400
+  },
+  "stratified_only:cf_mae": {
+   "mean": 0.00211,
+   "ci95": [
+    0.00147,
+    0.00282
+   ],
+   "worlds": 400
+  },
+  "stratified_only:cf_mae_changing": {
+   "mean": 0.01442,
+   "ci95": [
+    0.0098,
+    0.01983
+   ],
+   "worlds": 390
+  },
+  "balanced_only:f1": {
+   "mean": 0.02197,
+   "ci95": [
+    0.00411,
+    0.04021
+   ],
+   "worlds": 400
+  },
+  "balanced_only:recall": {
+   "mean": 0.02287,
+   "ci95": [
+    0.00206,
+    0.04445
+   ],
+   "worlds": 400
+  },
+  "balanced_only:cf_mae": {
+   "mean": 0.00263,
+   "ci95": [
+    0.00074,
+    0.00451
+   ],
+   "worlds": 400
+  },
+  "balanced_only:cf_mae_changing": {
+   "mean": 0.01717,
+   "ci95": [
+    0.00188,
+    0.03267
+   ],
+   "worlds": 390
+  }
+ },
+ "gate_g53": {
+  "criteria": {
+   "A1_f1_gain": true,
+   "A2_counterfactual_gain_all": true,
+   "A3_counterfactual_gain_changing": true,
+   "B_precision>=0.95": true
+  },
+  "passed": true
+ }
+}

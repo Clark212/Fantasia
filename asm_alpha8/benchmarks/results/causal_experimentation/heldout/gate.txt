@@ -1,0 +1,9 @@
+{
+ "criteria": {
+  "A1_f1_gain": true,
+  "A2_counterfactual_gain_all": true,
+  "A3_counterfactual_gain_changing": true,
+  "B_precision>=0.95": true
+ },
+ "passed": true
+}
