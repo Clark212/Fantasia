@@ -1,0 +1,111 @@
+{
+ "additive": {
+  "worlds": 200,
+  "arms": {
+   "causal": {
+    "regret_single": 0.01858,
+    "regret_single_best_chosen": "532/600",
+    "regret_joint": 0.02836,
+    "regret_joint_best_chosen": "510/600"
+   },
+   "layer_0_5_0": {
+    "regret_single": 0.02444,
+    "regret_single_best_chosen": "509/600",
+    "regret_joint": 0.04987,
+    "regret_joint_best_chosen": "439/600"
+   },
+   "passive_model": {
+    "regret_single": 0.0655,
+    "regret_single_best_chosen": "441/600",
+    "regret_joint": 0.07314,
+    "regret_joint_best_chosen": "432/600"
+   },
+   "correlation": {
+    "regret_single": 0.02724,
+    "regret_single_best_chosen": "511/600",
+    "regret_joint": 0.02554,
+    "regret_joint_best_chosen": "524/600"
+   },
+   "random": {
+    "regret_single": 0.13049,
+    "regret_single_best_chosen": "334/600",
+    "regret_joint": 0.16646,
+    "regret_joint_best_chosen": "335/600"
+   }
+  },
+  "minus_causal": {
+   "layer_0_5_0:regret_single": {
+    "mean": 0.00586,
+    "ci95": [
+     -0.00042,
+     0.01201
+    ],
+    "worlds_causal_better": 42,
+    "worlds_causal_worse": 22
+   },
+   "layer_0_5_0:regret_joint": {
+    "mean": 0.02151,
+    "ci95": [
+     0.014,
+     0.02888
+    ],
+    "worlds_causal_better": 74,
+    "worlds_causal_worse": 17
+   },
+   "passive_model:regret_single": {
+    "mean": 0.04692,
+    "ci95": [
+     0.03635,
+     0.0577
+    ],
+    "worlds_causal_better": 100,
+    "worlds_causal_worse": 20
+   },
+   "passive_model:regret_joint": {
+    "mean": 0.04478,
+    "ci95": [
+     0.0331,
+     0.0564
+    ],
+    "worlds_causal_better": 102,
+    "worlds_causal_worse": 32
+   },
+   "correlation:regret_single": {
+    "mean": 0.00866,
+    "ci95": [
+     0.00135,
+     0.01619
+    ],
+    "worlds_causal_better": 52,
+    "worlds_causal_worse": 37
+   },
+   "correlation:regret_joint": {
+    "mean": -0.00283,
+    "ci95": [
+     -0.01089,
+     0.00513
+    ],
+    "worlds_causal_better": 35,
+    "worlds_causal_worse": 54
+   },
+   "random:regret_single": {
+    "mean": 0.11191,
+    "ci95": [
+     0.09909,
+     0.12467
+    ],
+    "worlds_causal_better": 161,
+    "worlds_causal_worse": 3
+   },
+   "random:regret_joint": {
+    "mean": 0.1381,
+    "ci95": [
+     0.12121,
+     0.15539
+    ],
+    "worlds_causal_better": 153,
+    "worlds_causal_worse": 7
+   }
+  }
+ }
+}

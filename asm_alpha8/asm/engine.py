@@ -1038,6 +1038,11 @@ class ASMEngine:
         """Direct causal edges (cause, effect) among `variables` found by randomized designs."""
         return self.causal.causal_graph(list(variables))
 
+    # 0.5.7 Causal Planning.
+    def plan_causal_intervention(self, effect: str, variables: list, max_vars: int = 1, desired: int = 1) -> tuple:
+        """(the intervention on at most max_vars variables predicted to make effect most likely desired, that probability)."""
+        return self.causal.plan(str(effect), list(variables), max_vars=max_vars, desired=desired)
+
     # 0.5.6 Causal Generalization.
     def transfer_causal_model(self, source) -> None:
         """Start this engine's causal model from a related system's (a CausalLayer or an ASMEngine)."""

@@ -47,6 +47,9 @@ mechanism combines this system's estimate with the source's by precision; the so
 bias the two systems show for that variable: target design frequencies against the source mechanism, and target
 passive frequencies against the source's passive ones (a changed mechanism shifts both). Invariant mechanisms thus
 transfer, and changed ones are re-learned from the new system's data.
+
+0.5.7 Causal Planning: `plan` chooses the intervention on at most `max_vars` other variables that the world model
+predicts makes y most likely to take the desired value (ties: fewer variables, then name order).
 """
 from __future__ import annotations
 
@@ -430,6 +433,20 @@ class CausalLayer:
                 branches = grown
             out += n / (total or 1) * sum(w for vals, w in branches if vals.get(y) == 1)
         return out
+
+    def plan(self, y: str, variables: list[str], max_vars: int = 1, desired: int = 1) -> tuple[dict, float]:
+        """(the best setting of at most max_vars variables other than y, its predicted P(y = desired))."""
+        best = ({}, -1.0)
+        others = [v for v in variables if v != y]
+        for k in range(1, max_vars + 1):
+            for xs in itertools.combinations(others, k):
+                for vals in itertools.product((0, 1), repeat=k):
+                    setting = dict(zip(xs, vals))
+                    p1 = self.simulate_do(setting, y, variables)
+                    score = p1 if desired == 1 else 1 - p1
+                    if score > best[1] + 1e-12:
+                        best = (setting, score)
+        return best
 
     def next_experiment(self, variables: list[str], values: dict[str, list]) -> tuple[str, Any]:
         """The intervention that resolves the most: the variable with the most associations that are untested or

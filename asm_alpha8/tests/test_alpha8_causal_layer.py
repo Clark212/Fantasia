@@ -226,3 +226,20 @@ def test_transfer_keeps_invariant_mechanisms_and_relearns_changed_ones():
     assert z_err[0] < 0.05 and z_err[0] <= z_err[1] + 1e-9  # invariant: the source's sharper estimate carries over
     assert abs(target.mechanism("y", ["x"], {"x": 1}) - 0.2) < 0.15  # changed: re-learned, not the source's .8
     assert abs(source.mechanism("y", ["x"], {"x": 1}) - 0.8) < 0.08
+
+
+def test_planning_picks_the_causal_lever_not_the_correlated_one():
+    """y is driven by m (x -> m -> y) and shares a hidden cause u with x. Setting m directly is the best lever; the
+    planner finds it from the world model, while correlation alone would favour x (its association is inflated by u)."""
+    rnd, coin, c = random.Random(21), random.Random(22), CausalLayer(controlled=True, mechanism_model="fused")
+    for _ in range(3000):
+        c.observe(chain(rnd, {}))
+    names = ["x", "m", "y"]
+    for _ in range(80):
+        targets, randomized = c.next_design(names)
+        for setting in CausalLayer.assignments(randomized, 20, coin):
+            rec = chain(rnd, setting)
+            c.observe_design(setting, {t: rec[t] for t in targets})
+    setting, p = c.plan("y", names, max_vars=1)
+    assert setting == {"m": 1} and abs(p - 0.8) < 0.06  # truth: P(y=1 | do m=1) = .3 + .5 = .8
+    assert c.p_see("y", "x", 1)[0][1] > c.p_see("y", "m", 1)[0][1] - 0.05  # x looks about as good to correlation
