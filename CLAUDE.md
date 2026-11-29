@@ -10,7 +10,17 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.5.1 Causal Relationship Discovery reached (2026-11-29): gate G51 passed on 200 held-out worlds**
+- Latest: **0.5.2 Counterfactual Reasoning reached (2026-11-29): gate G52 passed on 200 held-out worlds**
+  (`asm_alpha8/STAGE5_COUNTERFACTUAL_0_5_2.md`; pre-registration `benchmarks/preregistration/causal_counterfactual_study.md`;
+  battery `benchmarks/causal_counterfactual.py` and `_analyze.py --gate`; records `benchmarks/results/causal_counterfactual/`).
+  - **The method:** `CausalLayer.mechanism` (P(v | do(parents)) from design records) and `counterfactual` (abduction
+    under a uniform-noise threshold model, action, prediction over the 0.5.1 graph); engine `counterfactual`.
+  - **Held-out result:** error .033 vs factual .079, no-abduction .041, correlation .494.
+  - **The weak spot:** on changing queries ASM (.246) is behind correlation (.198) and the true-model ceiling (.083).
+    The cause is mostly edges 0.5.1 missed.
+  - **Recording:** `promoted_in_progress`.
+  - **Next:** 0.5.3 Controlled Experimentation, which targets 0.5.1's recall and the mechanism estimates.
+- **0.5.1 Causal Relationship Discovery reached (2026-11-29): gate G51 passed on 200 held-out worlds**
   (`asm_alpha8/STAGE5_CAUSAL_DISCOVERY_0_5_1.md`; pre-registration `benchmarks/preregistration/causal_discovery_study.md`;
   battery `benchmarks/causal_discovery.py` and `_analyze.py --gate`; records `benchmarks/results/causal_discovery/`).
   - **The method:** randomized designs in `CausalLayer`: `observe_design`, `direct_causes`, `causal_graph`,
@@ -145,7 +155,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (647 passed, 3 skipped, 2026-11-29). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (649 passed, 3 skipped, 2026-11-29). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:
@@ -160,7 +170,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - whether G33-A counts as alpha.8.4 evidence on real data (`alpha8_plan.validated` was not changed).
     - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff` and `belief_planner_prune_noops` defaults (opt-in now).
-  - Next (owner, 2026-11-29): Stage 5, 0.5.2 Counterfactual Reasoning (0.5.0 and 0.5.1 reached); 0.4.9's fix after 0.5.
+  - Next (owner, 2026-11-29): Stage 5, 0.5.3 Controlled Experimentation (0.5.0-0.5.2 reached); 0.4.9's fix after 0.5.
     Also on the map: cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal
     intervention (DEV35) on real bugs without passing M4's gate.

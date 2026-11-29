@@ -148,6 +148,14 @@ are**. The list is the long-range map:
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
 
+**0.5.2 reached (2026-11-29; gate G52 passed on 200 held-out worlds; `asm_alpha8/STAGE5_COUNTERFACTUAL_0_5_2.md`):**
+- ASM answers "what would Y have been for this case, had X been different?" by abduction, action and prediction over
+  its discovered graph.
+- Error .033 against "nothing would change" .079, its own model without abduction .041, and correlation .494.
+- On the questions whose answer changes, correlation (.198) and the true-model ceiling (.083) are still better than
+  ASM (.246): edges 0.5.1 missed cause most of that gap.
+- Next: 0.5.3 Controlled Experimentation.
+
 **0.5.1 reached (2026-11-29; gate G51 passed on 200 held-out worlds; `asm_alpha8/STAGE5_CAUSAL_DISCOVERY_0_5_1.md`):**
 - ASM finds the direct causal edges among observed variables, with their direction, by randomized designs: everything
   but the targets is set at random.

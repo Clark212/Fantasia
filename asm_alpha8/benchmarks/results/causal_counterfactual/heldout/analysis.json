@@ -1,0 +1,121 @@
+{
+ "worlds": 200,
+ "arms": {
+  "asm": {
+   "mae": 0.03265,
+   "mae_changing": 0.24616,
+   "changing_queries": 1255
+  },
+  "asm_no_abduction": {
+   "mae": 0.04061,
+   "mae_changing": 0.244,
+   "changing_queries": 1255
+  },
+  "true_mechanisms": {
+   "mae": 0.01124,
+   "mae_changing": 0.08313,
+   "changing_queries": 1255
+  },
+  "conditional": {
+   "mae": 0.49365,
+   "mae_changing": 0.19757,
+   "changing_queries": 1255
+  },
+  "factual": {
+   "mae": 0.07915,
+   "mae_changing": 0.62751,
+   "changing_queries": 1255
+  }
+ },
+ "error_minus_asm": {
+  "asm_no_abduction:mae": {
+   "mean": 0.00797,
+   "ci95": [
+    0.00628,
+    0.00978
+   ],
+   "worlds": 200,
+   "worlds_asm_better": 156,
+   "worlds_asm_worse": 38
+  },
+  "asm_no_abduction:mae_changing": {
+   "mean": -0.00301,
+   "ci95": [
+    -0.00855,
+    0.00251
+   ],
+   "worlds": 197,
+   "worlds_asm_better": 91,
+   "worlds_asm_worse": 100
+  },
+  "true_mechanisms:mae": {
+   "mean": -0.0214,
+   "ci95": [
+    -0.02438,
+    -0.01857
+   ],
+   "worlds": 200,
+   "worlds_asm_better": 14,
+   "worlds_asm_worse": 182
+  },
+  "true_mechanisms:mae_changing": {
+   "mean": -0.16012,
+   "ci95": [
+    -0.18053,
+    -0.14063
+   ],
+   "worlds": 197,
+   "worlds_asm_better": 13,
+   "worlds_asm_worse": 183
+  },
+  "conditional:mae": {
+   "mean": 0.461,
+   "ci95": [
+    0.45333,
+    0.46868
+   ],
+   "worlds": 200,
+   "worlds_asm_better": 200,
+   "worlds_asm_worse": 0
+  },
+  "conditional:mae_changing": {
+   "mean": -0.0585,
+   "ci95": [
+    -0.08106,
+    -0.03609
+   ],
+   "worlds": 197,
+   "worlds_asm_better": 66,
+   "worlds_asm_worse": 130
+  },
+  "factual:mae": {
+   "mean": 0.04651,
+   "ci95": [
+    0.04117,
+    0.05215
+   ],
+   "worlds": 200,
+   "worlds_asm_better": 188,
+   "worlds_asm_worse": 4
+  },
+  "factual:mae_changing": {
+   "mean": 0.39713,
+   "ci95": [
+    0.36725,
+    0.42702
+   ],
+   "worlds": 197,
+   "worlds_asm_better": 189,
+   "worlds_asm_worse": 2
+  }
+ },
+ "gate_g52": {
+  "criteria": {
+   "A1_beats_factual": true,
+   "A2_beats_no_abduction": true,
+   "A3_beats_conditional": true,
+   "B_beats_factual_on_changing_queries": true
+  },
+  "passed": true
+ }
+}

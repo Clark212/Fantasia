@@ -1,0 +1,9 @@
+{
+ "criteria": {
+  "A1_beats_factual": true,
+  "A2_beats_no_abduction": true,
+  "A3_beats_conditional": true,
+  "B_beats_factual_on_changing_queries": true
+ },
+ "passed": true
+}
