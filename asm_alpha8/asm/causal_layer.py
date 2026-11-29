@@ -1,0 +1,109 @@
+"""0.5.0 Causal Reasoning Foundation: seeing versus doing over discrete variables.
+
+ASM keeps two kinds of evidence apart:
+  - seeing: passive records of variable values, which give P(Y | X = x) (association);
+  - doing: records of its own interventions do(X = x), which give P(Y | do(X = x)) (effect).
+A link X -> Y is called causal only when interventions on X shift Y's distribution beyond a confidence interval
+(Agresti-Caffo, for small samples; family-wise level `alpha`, Bonferroni over the pairs tested); an association without
+interventions is reported as `associated_untested`, never as causal. An established effect is predicted from the
+interventions, shrunk toward the no-effect default P(Y) (`prior_strength` pseudo-observations); every other intervention
+is predicted with the no-effect default, never with the association, which a hidden common cause can create. `next_experiment` spends an intervention budget on the variables whose associations are still unresolved.
+"""
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from statistics import NormalDist
+from typing import Any
+
+
+class CausalLayer:
+    def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
+                 prior_strength: float = 20.0) -> None:
+        self.min_support = max(2, int(min_support))  # records per value before a distribution is used in a test
+        self.alpha = float(alpha)  # family-wise error over all pairs tested
+        self.prior_strength = max(0.0, float(prior_strength))  # pseudo-observations of the no-effect default
+        self.negligible = float(negligible)  # an effect smaller than this, confidently, is "no effect"
+        self.marginal: dict[str, Counter] = defaultdict(Counter)  # passive P(Y)
+        self.see: dict[tuple, Counter] = defaultdict(Counter)  # (x, x_value, y) -> counts of y's values
+        self.do: dict[tuple, Counter] = defaultdict(Counter)  # (x, x_value, y) -> counts under do(x = x_value)
+        self.experiments: Counter = Counter()  # (x, x_value) -> interventions made
+
+    def observe(self, values: dict[str, Any]) -> None:
+        """A passive record: nothing was set by ASM."""
+        for y, vy in values.items():
+            self.marginal[y][vy] += 1
+            for x, vx in values.items():
+                if x != y:
+                    self.see[(x, vx, y)][vy] += 1
+
+    def observe_intervention(self, target: str, value: Any, values: dict[str, Any]) -> None:
+        """ASM set `target` to `value`; `values` is what it then observed (other variables)."""
+        self.experiments[(target, value)] += 1
+        for y, vy in values.items():
+            if y != target:
+                self.do[(target, value, y)][vy] += 1
+
+    @staticmethod
+    def _dist(c: Counter) -> tuple[dict, int]:
+        n = sum(c.values())
+        return ({k: v / n for k, v in c.items()} if n else {}), n
+
+    def p_see(self, y: str, x: str, x_value: Any) -> tuple[dict, int]:
+        return self._dist(self.see[(x, x_value, y)])
+
+    def p_do(self, y: str, x: str, x_value: Any) -> tuple[dict, int]:
+        return self._dist(self.do[(x, x_value, y)])
+
+    def predict_do(self, y: str, x: str, x_value: Any) -> dict:
+        """P(y | do(x = x_value)). Where interventions establish x -> y as causal: their frequencies, shrunk toward the
+        no-effect default P(y). Everywhere else: the no-effect default itself, the prediction consistent with no
+        established effect (untested, inconclusive or no effect)."""
+        c, base = self.do[(x, x_value, y)], self._dist(self.marginal[y])[0]
+        n, k = sum(c.values()), self.prior_strength
+        if not n or self.effect(x, y)["status"] != "causal":
+            return {"p": base, "n": n, "source": "no_effect_default"}
+        return {"p": {v: (c.get(v, 0) + k * base.get(v, 0.0)) / (n + k) for v in set(c) | set(base)}, "n": n,
+                "source": "intervention"}
+
+    def _z(self, table: dict) -> float:
+        """The two-sided critical value with Bonferroni over the (x, y) pairs this table can test."""
+        m = max(1, len({(x, y) for (x, _, y) in table}))
+        return NormalDist().inv_cdf(1 - self.alpha / (2 * m))
+
+    def _contrast(self, table: dict, y: str, x: str) -> tuple[float, float] | None:
+        """(largest |P(y=v | x=a) - P(y=v | x=b)|, its Agresti-Caffo half-width) over x's values with enough support."""
+        arms = [c for (xx, _, yy), c in table.items() if xx == x and yy == y and sum(c.values()) >= self.min_support]
+        z, best = self._z(table), None
+        for i in range(len(arms)):
+            for j in range(i + 1, len(arms)):
+                c1, c2 = arms[i], arms[j]
+                n1, n2 = sum(c1.values()), sum(c2.values())
+                for v in set(c1) | set(c2):
+                    p1, p2 = (c1.get(v, 0) + 1) / (n1 + 2), (c2.get(v, 0) + 1) / (n2 + 2)
+                    diff, half = abs(p1 - p2), z * (p1 * (1 - p1) / (n1 + 2) + p2 * (1 - p2) / (n2 + 2)) ** 0.5
+                    if best is None or diff - half > best[0] - best[1]:
+                        best = (diff, half)
+        return best
+
+    def effect(self, x: str, y: str) -> dict:
+        """The causal status of x -> y: causal, no_effect, undetermined (interventions inconclusive),
+        associated_untested, not_associated (passive data only, no association), or unknown."""
+        done = self._contrast(self.do, y, x)
+        if done is not None:
+            diff, half = done
+            status = "causal" if diff - half > 0 else "no_effect" if diff + half < self.negligible else "undetermined"
+            return {"status": status, "do_difference": round(diff, 4), "interval": round(half, 4)}
+        seen = self._contrast(self.see, y, x)
+        if seen is None:
+            return {"status": "unknown"}
+        diff, half = seen
+        status = "associated_untested" if diff - half > 0 else "not_associated" if diff + half < self.negligible else "unknown"
+        return {"status": status, "see_difference": round(diff, 4), "interval": round(half, 4)}
+
+    def next_experiment(self, variables: list[str], values: dict[str, list]) -> tuple[str, Any]:
+        """The intervention that resolves the most: the variable with the most associations that are untested or
+        inconclusive, set to its least-tested value. Ties go to the variable intervened on least."""
+        def need(x: str) -> int:
+            return sum(self.effect(x, y)["status"] in ("associated_untested", "undetermined", "unknown") for y in variables if y != x)
+        x = max(variables, key=lambda v: (need(v), -sum(self.experiments[(v, a)] for a in values[v]), v))
+        return x, min(values[x], key=lambda a: (self.experiments[(x, a)], str(a)))

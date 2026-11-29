@@ -338,6 +338,13 @@ class ASMConfig:
     # resolved trial groups. Positive within-source and cross-source correlation
     # reduces effective evidence count; no latent-cause invention is performed.
     evidence_dependency_enabled: bool = True
+    # 0.5.0: seeing versus doing (asm/causal_layer.py). Records per value before a distribution is tested;
+    # family-wise alpha; an effect confidently below `negligible` is no effect;
+    # do-predictions are shrunk toward P(y) by `prior_strength` pseudo-observations.
+    causal_min_support: int = 20
+    causal_alpha: float = 0.05
+    causal_negligible: float = 0.1
+    causal_prior_strength: float = 20.0
     # Honesty guard for ProcedureCortex predictions outside the evidence range: 'abstain' (default since DEV3.3) | 'discount' | 'off' (pre-DEV3.2 behaviour).
     procedure_extrapolation_guard: str = "abstain"
     procedure_extrapolation_confidence_cap: float = 0.5

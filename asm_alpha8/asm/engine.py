@@ -44,6 +44,7 @@ from .evidence_lineage import EvidenceLineageGraph, EvidenceLedger
 from .procedure_cortex import ProcedureCortex
 from .proposal_contract import validate_proposal
 from .evidence_dependency import EvidenceDependencyModel
+from .causal_layer import CausalLayer
 
 
 class ASMEngine:
@@ -304,6 +305,8 @@ class ASMEngine:
             drift_min_log_bayes_factor=self.cfg.adaptive_evidence_drift_min_log_bayes_factor,
             max_regimes_per_source=self.cfg.adaptive_evidence_max_regimes_per_source,
         )
+        self.causal = CausalLayer(min_support=self.cfg.causal_min_support, alpha=self.cfg.causal_alpha,
+                                  negligible=self.cfg.causal_negligible, prior_strength=self.cfg.causal_prior_strength)
         self.evidence_lineage = EvidenceLineageGraph(
             max_nodes=self.cfg.evidence_lineage_max_nodes,
             max_roots_per_item=self.cfg.evidence_lineage_max_roots_per_item,
@@ -1001,6 +1004,25 @@ class ASMEngine:
             hypotheses=hypotheses,
             supplied_reliability=supplied_reliability,
         )
+
+    # 0.5.0 Causal Reasoning Foundation: seeing versus doing (asm/causal_layer.py).
+    def observe_variables(self, values: dict) -> None:
+        """A passive record of variable values (seeing)."""
+        self.causal.observe(dict(values))
+
+    def observe_intervention(self, target: str, value, values: dict) -> None:
+        """ASM set `target` to `value` and then observed `values` (doing)."""
+        self.causal.observe_intervention(str(target), value, dict(values))
+
+    def predict_intervention(self, effect: str, cause: str, value) -> dict:
+        """P(effect | do(cause = value)): from interventions, or the no-effect default P(effect) until tested."""
+        return self.causal.predict_do(str(effect), str(cause), value)
+
+    def causal_effect(self, cause: str, effect: str) -> dict:
+        return self.causal.effect(str(cause), str(effect))
+
+    def next_causal_experiment(self, variables: list, values: dict) -> tuple:
+        return self.causal.next_experiment(list(variables), dict(values))
 
     def observe_evidence_dependency_trial(
         self,
