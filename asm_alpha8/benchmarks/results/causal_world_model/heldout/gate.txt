@@ -1,0 +1,19 @@
+{
+ "criteria": {
+  "additive:mae_single:beats_layer_0_5_0": true,
+  "additive:mae_joint:beats_layer_0_5_0": true,
+  "additive:mae_single:beats_passive_model": true,
+  "additive:mae_joint:beats_passive_model": true,
+  "additive:mae_single:beats_correlation": true,
+  "additive:mae_joint:beats_correlation": true,
+  "additive:mae_effects:beats_layer_0_5_0": true,
+  "interaction:mae_single:beats_layer_0_5_0": true,
+  "interaction:mae_joint:beats_layer_0_5_0": true,
+  "interaction:mae_single:beats_passive_model": true,
+  "interaction:mae_joint:beats_passive_model": true,
+  "interaction:mae_single:beats_correlation": true,
+  "interaction:mae_joint:beats_correlation": true,
+  "interaction:mae_effects:beats_layer_0_5_0": true
+ },
+ "passed": true
+}

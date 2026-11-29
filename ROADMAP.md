@@ -148,6 +148,13 @@ are**. The list is the long-range map:
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
 
+**0.5.5 reached (2026-11-29; gate G55 passed on 400 held-out worlds; `asm_alpha8/STAGE5_CAUSAL_WORLD_MODEL_0_5_5.md`):**
+- One causal world model (graph, fused mechanisms, passive roots; `simulate_do`) answers every intervention query,
+  joint ones included.
+- Error .028 single and .036 joint, against 0.5.0's layer (.035/.054), a world model learned without interventions
+  (.061/.095) and correlation (.107/.148), in additive and interaction worlds.
+- Next: 0.5.6 Causal Generalization.
+
 **0.5.4 reached (2026-11-29; gate G54 passed on 400 held-out worlds; `asm_alpha8/STAGE5_INTERVENTION_LEARNING_0_5_4.md`):**
 - Fused mechanisms (`causal_mechanism='fused'`, opt-in) combine design and passive frequencies by precision, discounting
   passive data by the confounding bias the interventions reveal.

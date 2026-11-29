@@ -1,0 +1,255 @@
+{
+ "additive": {
+  "worlds": 200,
+  "arms": {
+   "world_model": {
+    "mae_single": 0.02837,
+    "mae_effects": 0.08171,
+    "mae_joint": 0.03605
+   },
+   "layer_0_5_0": {
+    "mae_single": 0.03521,
+    "mae_effects": 0.13285,
+    "mae_joint": 0.05423
+   },
+   "passive_model": {
+    "mae_single": 0.06115,
+    "mae_effects": 0.12435,
+    "mae_joint": 0.09459
+   },
+   "correlation": {
+    "mae_single": 0.10733,
+    "mae_effects": 0.07165,
+    "mae_joint": 0.14773
+   }
+  },
+  "error_minus_world_model": {
+   "layer_0_5_0:mae_single": {
+    "mean": 0.00684,
+    "ci95": [
+     0.00528,
+     0.00843
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 141,
+    "worlds_wm_worse": 55
+   },
+   "layer_0_5_0:mae_effects": {
+    "mean": 0.05666,
+    "ci95": [
+     0.04894,
+     0.06453
+    ],
+    "worlds": 197,
+    "worlds_wm_better": 170,
+    "worlds_wm_worse": 26
+   },
+   "layer_0_5_0:mae_joint": {
+    "mean": 0.01818,
+    "ci95": [
+     0.01516,
+     0.02131
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 162,
+    "worlds_wm_worse": 33
+   },
+   "passive_model:mae_single": {
+    "mean": 0.03279,
+    "ci95": [
+     0.02915,
+     0.03655
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 184,
+    "worlds_wm_worse": 16
+   },
+   "passive_model:mae_effects": {
+    "mean": 0.0472,
+    "ci95": [
+     0.03665,
+     0.05775
+    ],
+    "worlds": 197,
+    "worlds_wm_better": 145,
+    "worlds_wm_worse": 52
+   },
+   "passive_model:mae_joint": {
+    "mean": 0.05854,
+    "ci95": [
+     0.05219,
+     0.06509
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 184,
+    "worlds_wm_worse": 16
+   },
+   "correlation:mae_single": {
+    "mean": 0.07896,
+    "ci95": [
+     0.07341,
+     0.08448
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 200,
+    "worlds_wm_worse": 0
+   },
+   "correlation:mae_effects": {
+    "mean": -0.00715,
+    "ci95": [
+     -0.01455,
+     0.00029
+    ],
+    "worlds": 197,
+    "worlds_wm_better": 92,
+    "worlds_wm_worse": 105
+   },
+   "correlation:mae_joint": {
+    "mean": 0.11168,
+    "ci95": [
+     0.10457,
+     0.11882
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 199,
+    "worlds_wm_worse": 1
+   }
+  }
+ },
+ "interaction": {
+  "worlds": 200,
+  "arms": {
+   "world_model": {
+    "mae_single": 0.02843,
+    "mae_effects": 0.07711,
+    "mae_joint": 0.03814
+   },
+   "layer_0_5_0": {
+    "mae_single": 0.03539,
+    "mae_effects": 0.12964,
+    "mae_joint": 0.05771
+   },
+   "passive_model": {
+    "mae_single": 0.059,
+    "mae_effects": 0.11689,
+    "mae_joint": 0.09532
+   },
+   "correlation": {
+    "mae_single": 0.10596,
+    "mae_effects": 0.06782,
+    "mae_joint": 0.15269
+   }
+  },
+  "error_minus_world_model": {
+   "layer_0_5_0:mae_single": {
+    "mean": 0.00696,
+    "ci95": [
+     0.00521,
+     0.00877
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 145,
+    "worlds_wm_worse": 51
+   },
+   "layer_0_5_0:mae_effects": {
+    "mean": 0.05805,
+    "ci95": [
+     0.05072,
+     0.06544
+    ],
+    "worlds": 198,
+    "worlds_wm_better": 173,
+    "worlds_wm_worse": 23
+   },
+   "layer_0_5_0:mae_joint": {
+    "mean": 0.01957,
+    "ci95": [
+     0.01601,
+     0.02323
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 149,
+    "worlds_wm_worse": 46
+   },
+   "passive_model:mae_single": {
+    "mean": 0.03057,
+    "ci95": [
+     0.02708,
+     0.03422
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 178,
+    "worlds_wm_worse": 22
+   },
+   "passive_model:mae_effects": {
+    "mean": 0.04326,
+    "ci95": [
+     0.03353,
+     0.0534
+    ],
+    "worlds": 198,
+    "worlds_wm_better": 139,
+    "worlds_wm_worse": 59
+   },
+   "passive_model:mae_joint": {
+    "mean": 0.05719,
+    "ci95": [
+     0.05034,
+     0.06445
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 178,
+    "worlds_wm_worse": 22
+   },
+   "correlation:mae_single": {
+    "mean": 0.07753,
+    "ci95": [
+     0.07189,
+     0.08344
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 200,
+    "worlds_wm_worse": 0
+   },
+   "correlation:mae_effects": {
+    "mean": -0.00576,
+    "ci95": [
+     -0.01238,
+     0.0008
+    ],
+    "worlds": 198,
+    "worlds_wm_better": 89,
+    "worlds_wm_worse": 109
+   },
+   "correlation:mae_joint": {
+    "mean": 0.11456,
+    "ci95": [
+     0.10755,
+     0.12198
+    ],
+    "worlds": 200,
+    "worlds_wm_better": 200,
+    "worlds_wm_worse": 0
+   }
+  }
+ },
+ "gate_g55": {
+  "criteria": {
+   "additive:mae_single:beats_layer_0_5_0": true,
+   "additive:mae_joint:beats_layer_0_5_0": true,
+   "additive:mae_single:beats_passive_model": true,
+   "additive:mae_joint:beats_passive_model": true,
+   "additive:mae_single:beats_correlation": true,
+   "additive:mae_joint:beats_correlation": true,
+   "additive:mae_effects:beats_layer_0_5_0": true,
+   "interaction:mae_single:beats_layer_0_5_0": true,
+   "interaction:mae_joint:beats_layer_0_5_0": true,
+   "interaction:mae_single:beats_passive_model": true,
+   "interaction:mae_joint:beats_passive_model": true,
+   "interaction:mae_single:beats_correlation": true,
+   "interaction:mae_joint:beats_correlation": true,
+   "interaction:mae_effects:beats_layer_0_5_0": true
+  },
+  "passed": true
+ }
+}
