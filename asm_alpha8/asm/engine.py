@@ -306,7 +306,8 @@ class ASMEngine:
             max_regimes_per_source=self.cfg.adaptive_evidence_max_regimes_per_source,
         )
         self.causal = CausalLayer(min_support=self.cfg.causal_min_support, alpha=self.cfg.causal_alpha,
-                                  negligible=self.cfg.causal_negligible, prior_strength=self.cfg.causal_prior_strength)
+                                  negligible=self.cfg.causal_negligible, prior_strength=self.cfg.causal_prior_strength,
+                                  controlled=self.cfg.causal_controlled)
         self.evidence_lineage = EvidenceLineageGraph(
             max_nodes=self.cfg.evidence_lineage_max_nodes,
             max_roots_per_item=self.cfg.evidence_lineage_max_roots_per_item,

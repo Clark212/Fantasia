@@ -124,3 +124,21 @@ def test_counterfactual_abduction_keeps_the_units_randomness():
 def test_counterfactual_of_a_non_descendant_is_its_observed_value():
     c = designed([(1, 1)] * 80 + [(1, 0)] * 20 + [(0, 1)] * 20 + [(0, 0)] * 80)
     assert c.counterfactual({"x": 1, "y": 0}, "y", 1, "x", ["x", "y"]) == 1.0
+
+
+def test_balanced_assignments_split_every_variable_in_half():
+    rows = CausalLayer.assignments(["a", "b", "c"], 20, random.Random(0))
+    assert len(rows) == 20 and all(sum(r[v] for r in rows) == 10 for v in "abc")
+
+
+def test_controlled_test_finds_a_weak_cause_hidden_by_a_strong_one():
+    """y depends strongly on a and weakly on b; stratifying on a (found first) narrows b's interval and reveals it."""
+    rnd, coin = random.Random(2), random.Random(3)
+    plain, controlled = CausalLayer(), CausalLayer(controlled=True)
+    for setting in CausalLayer.assignments(["a", "b"], 240, coin):
+        y = int(rnd.random() < 0.08 + 0.8 * setting["a"] + 0.12 * setting["b"])
+        for c in (plain, controlled):
+            c.observe_design(setting, {"y": y})
+    assert controlled._stratified("y", "b", ["a"])[1] < 0.7 * plain._contrast(plain.design, "y", "b")[1]
+    assert plain.direct_causes("y", ["a", "b"]) == {"a": "direct", "b": "undetermined"}
+    assert controlled.direct_causes("y", ["a", "b"]) == {"a": "direct", "b": "direct"}

@@ -22,6 +22,11 @@ P(v = 1 | do(parents)) is estimated from the design records in which v was a tar
 Abduction keeps the unit's own randomness: under the threshold model v = [noise < P(v = 1 | parents)] with uniform
 noise, an observed v = 1 puts the noise below its factual probability and v = 0 above it. The descendants of x are then
 recomputed with that noise; everything else keeps its observed value.
+
+0.5.3 Controlled Experimentation (`controlled=True`, binary variables): the test of x -> y is stratified on y's direct
+causes already found (a pooled Agresti-Caffo difference across their value combinations). Every variable is randomized
+independently, so this stays valid and removes their share of y's variance; it is repeated until no new cause appears.
+`assignments` gives balanced designs: in each batch every randomized variable is 1 in exactly half of the records.
 """
 from __future__ import annotations
 
@@ -32,7 +37,8 @@ from typing import Any
 
 class CausalLayer:
     def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
-                 prior_strength: float = 20.0) -> None:
+                 prior_strength: float = 20.0, controlled: bool = False) -> None:
+        self.controlled = bool(controlled)  # 0.5.3: stratify direct-cause tests on the direct causes already found
         self.min_support = max(2, int(min_support))  # records per value before a distribution is used in a test
         self.alpha = float(alpha)  # family-wise error over all pairs tested
         self.prior_strength = max(0.0, float(prior_strength))  # pseudo-observations of the no-effect default
@@ -125,15 +131,48 @@ class CausalLayer:
         status = "associated_untested" if diff - half > 0 else "not_associated" if diff + half < self.negligible else "unknown"
         return {"status": status, "see_difference": round(diff, 4), "interval": round(half, 4)}
 
+    def _stratified(self, y: str, x: str, given: list[str]) -> tuple[float, float] | None:
+        """(|pooled P(y=1 | x=1) - P(y=1 | x=0)| within strata of `given`, its half-width) from y's design records."""
+        strata: dict[tuple, list] = defaultdict(lambda: [0, 0, 0, 0])  # n1, k1, n0, k0
+        for setting, val in self.design_rows[y]:
+            if x in setting and all(g in setting for g in given):
+                cell = strata[tuple(setting[g] for g in given)]
+                cell[0 if setting[x] else 2] += 1
+                cell[1 if setting[x] else 3] += int(val == 1)
+        if sum(c[0] for c in strata.values()) < self.min_support or sum(c[2] for c in strata.values()) < self.min_support:
+            return None
+        num = den = var = 0.0
+        for n1, k1, n0, k0 in strata.values():
+            if n1 and n0:
+                p1, p0, w = (k1 + 1) / (n1 + 2), (k0 + 1) / (n0 + 2), n1 * n0 / (n1 + n0)
+                num, den = num + w * (p1 - p0), den + w
+                var += w * w * (p1 * (1 - p1) / (n1 + 2) + p0 * (1 - p0) / (n0 + 2))
+        return (abs(num / den), self._z(self.design) * var ** 0.5 / den) if den else None
+
     def direct_causes(self, y: str, candidates: list[str]) -> dict[str, str]:
         """For each candidate x: direct (randomized x shifts y), not_direct (confidently below `negligible`),
-        undetermined, or untested."""
-        out = {}
-        for x in candidates:
-            c = self._contrast(self.design, y, x) if x != y else None
-            out[x] = "untested" if c is None else "direct" if c[0] - c[1] > 0 else \
+        undetermined, or untested. Controlled: re-tested within strata of y's direct causes until none is added."""
+        def status(c):
+            return "untested" if c is None else "direct" if c[0] - c[1] > 0 else \
                 "not_direct" if c[0] + c[1] < self.negligible else "undetermined"
+        out = {x: status(self._contrast(self.design, y, x) if x != y else None) for x in candidates}
+        while self.controlled:
+            known = sorted(x for x, st in out.items() if st == "direct")
+            redo = {x: status(self._stratified(y, x, known)) for x, st in out.items() if st != "direct" and known and x != y}
+            out.update({x: st for x, st in redo.items() if st != "untested"})  # too sparse to stratify: keep the status
+            if not any(st == "direct" for st in redo.values()):
+                break
         return out
+
+    @staticmethod
+    def assignments(randomized: list[str], n: int, rnd) -> list[dict]:
+        """n balanced design records: each randomized variable is 1 in exactly half (odd n: a coin decides the extra)."""
+        cols = {}
+        for v in randomized:
+            col = [1] * (n // 2) + [0] * (n // 2) + ([rnd.randint(0, 1)] if n % 2 else [])
+            rnd.shuffle(col)
+            cols[v] = col
+        return [{v: cols[v][i] for v in randomized} for i in range(n)]
 
     def causal_graph(self, variables: list[str]) -> list[tuple[str, str]]:
         """The direct causal edges (x, y) found so far."""
