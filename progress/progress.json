@@ -11,7 +11,7 @@
     "in_progress": [
       "0.5.7"
     ],
-    "in_progress_note": "Causal Planning; next, not started",
+    "in_progress_note": "Causal Planning; G57 not passed (18 of 20), stopped for the owner's decision",
     "next": "0.5.7",
     "promoted_in_progress": [
       "0.5.0",
@@ -354,6 +354,20 @@
       "result": "passed on 400 held-out pairs (2 families): single error .040 vs .059 target-only, .082 source-only, .064 pooled",
       "promoted": true,
       "report": "asm_alpha8/STAGE5_CAUSAL_GENERALIZATION_0_5_6.md"
+    },
+    {
+      "dev": "0.5.7",
+      "date": "2026-11-29",
+      "title": "Causal planning: interventions for a goal",
+      "gate": "G57: 20 criteria in 2 families (beat passive/random/0.5.0; ≈ correlation; regret limits)",
+      "kind": "at_least",
+      "needed": 20,
+      "value_reached": 18,
+      "of": 400,
+      "passed": false,
+      "why": "joint plans in interaction worlds",
+      "promoted": false,
+      "report": "asm_alpha8/STAGE5_CAUSAL_PLANNING_0_5_7.md"
     }
   ]
 }

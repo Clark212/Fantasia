@@ -1,0 +1,25 @@
+{
+ "criteria": {
+  "additive:regret_single:beats_passive_model": true,
+  "additive:regret_single:beats_random": true,
+  "additive:regret_single:not_worse_than_correlation_by_0.02": true,
+  "additive:regret_joint:beats_passive_model": true,
+  "additive:regret_joint:beats_random": true,
+  "additive:regret_joint:not_worse_than_correlation_by_0.02": true,
+  "additive:regret_joint:beats_layer_0_5_0": true,
+  "additive:regret_single:not_worse_than_layer_0_5_0_by_0.01": true,
+  "additive:regret_single<=0.03": true,
+  "additive:regret_joint<=0.045": true,
+  "interaction:regret_single:beats_passive_model": true,
+  "interaction:regret_single:beats_random": true,
+  "interaction:regret_single:not_worse_than_correlation_by_0.02": true,
+  "interaction:regret_joint:beats_passive_model": true,
+  "interaction:regret_joint:beats_random": true,
+  "interaction:regret_joint:not_worse_than_correlation_by_0.02": false,
+  "interaction:regret_joint:beats_layer_0_5_0": true,
+  "interaction:regret_single:not_worse_than_layer_0_5_0_by_0.01": true,
+  "interaction:regret_single<=0.03": true,
+  "interaction:regret_joint<=0.045": false
+ },
+ "passed": false
+}

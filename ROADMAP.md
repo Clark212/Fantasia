@@ -148,6 +148,12 @@ are**. The list is the long-range map:
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
 
+**0.5.7 not passed (2026-11-29; gate G57, 18 of 20 criteria; `asm_alpha8/STAGE5_CAUSAL_PLANNING_0_5_7.md`):**
+- Planning with the causal world model works for single interventions in both families.
+- On joint plans in interaction worlds it trails correlation (−.031) and exceeds the regret limit (.058 > .045). The
+  direct-cause tests average effects across conditions, so they miss interacting causes (43% found against 71%).
+- A non-cancelling interaction test is the candidate fix. The 0.5.7-0.6.0 run stopped here for the owner's decision.
+
 **0.5.6 reached (2026-11-29; gate G56 passed on 400 held-out pairs; `asm_alpha8/STAGE5_CAUSAL_GENERALIZATION_0_5_6.md`):**
 - ASM carries its causal model to a related system (`transfer_from`): invariant mechanisms transfer, and changed ones
   are re-learned, the source being discounted by the bias the two systems show.

@@ -17,7 +17,20 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.5.6 Causal Generalization reached (2026-11-29): gate G56 passed on 400 held-out source/target pairs**
+- Latest: **0.5.7 Causal Planning NOT passed (2026-11-29): G57 18 of 20; the owner's 0.5.7-0.6.0 run stopped here**
+  (`asm_alpha8/STAGE5_CAUSAL_PLANNING_0_5_7.md`; pre-registration `benchmarks/preregistration/causal_planning_study.md`;
+  battery `benchmarks/causal_planning.py` and `_analyze.py --gate`; records `benchmarks/results/causal_planning/`).
+  - **The owner's run plan (2026-11-29):** 0.5.7 → 0.5.8 → 0.5.9 → the third 0.4.9 attempt → 0.6.0. A failed gate stops
+    the run for the owner's decision. `main` is fast-forwarded after every milestone.
+  - **The method:** `CausalLayer.plan` / engine `plan_causal_intervention` (argmax of `simulate_do` over settings of
+    one or two variables).
+  - **Held-out result:** single plans are good in both families (beats passive, random, 0.5.0; ties or beats
+    correlation). Joint plans in interaction worlds fail: regret .058 > .045, and correlation is better by .031.
+  - **The diagnosis (exploratory):** the direct-cause tests average effects across conditions, so interacting parents
+    are found 43% of the time against 71%.
+  - **The candidate fix:** a non-cancelling, interaction-sensitive test (sum of squared standardized within-stratum
+    differences), then G57 again on fresh worlds.
+- **0.5.6 Causal Generalization reached (2026-11-29): gate G56 passed on 400 held-out source/target pairs**
   (`asm_alpha8/STAGE5_CAUSAL_GENERALIZATION_0_5_6.md`; pre-registration
   `benchmarks/preregistration/causal_generalization_study.md`; battery `benchmarks/causal_generalization.py` and
   `_analyze.py --gate`; records `benchmarks/results/causal_generalization/`).
@@ -208,7 +221,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (655 passed, 3 skipped, 2026-11-29; one DEV10 timing test is load-sensitive). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (656 passed, 3 skipped, 2026-11-29; one DEV10 timing test is load-sensitive). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:
@@ -223,7 +236,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - whether G33-A counts as alpha.8.4 evidence on real data (`alpha8_plan.validated` was not changed).
     - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff` and `belief_planner_prune_noops` defaults (opt-in now).
-  - Next (owner, 2026-11-29): Stage 5, 0.5.7 Causal Planning (0.5.0-0.5.6 reached); 0.4.9's fix after 0.5.
+  - Next: the owner's decision on 0.5.7 (G57 not passed; candidate fix: an interaction-sensitive direct-cause test). 0.5.0-0.5.6 reached; 0.4.9's fix after 0.5.9.
     Also on the map: cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal
     intervention (DEV35) on real bugs without passing M4's gate.
