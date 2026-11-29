@@ -1,0 +1,266 @@
+{
+ "additive": {
+  "worlds": 200,
+  "models": {
+   "table": {
+    "mech_error": 0.08216,
+    "mech_error_confounded": 0.08846,
+    "cf_mae": 0.03176,
+    "cf_mae_changing": 0.22615
+   },
+   "logistic": {
+    "mech_error": 0.06796,
+    "mech_error_confounded": 0.073,
+    "cf_mae": 0.03132,
+    "cf_mae_changing": 0.22262
+   },
+   "select": {
+    "mech_error": 0.07093,
+    "mech_error_confounded": 0.07751,
+    "cf_mae": 0.03153,
+    "cf_mae_changing": 0.22436
+   },
+   "fused": {
+    "mech_error": 0.05192,
+    "mech_error_confounded": 0.07515,
+    "cf_mae": 0.03015,
+    "cf_mae_changing": 0.21412
+   }
+  },
+  "gain_over_table": {
+   "logistic:mech_error": {
+    "mean": 0.00879,
+    "ci95": [
+     0.00682,
+     0.01085
+    ],
+    "worlds": 197
+   },
+   "logistic:mech_error_confounded": {
+    "mean": 0.00799,
+    "ci95": [
+     0.00561,
+     0.01068
+    ],
+    "worlds": 146
+   },
+   "logistic:cf_mae": {
+    "mean": 0.00044,
+    "ci95": [
+     9e-05,
+     0.00083
+    ],
+    "worlds": 200
+   },
+   "logistic:cf_mae_changing": {
+    "mean": 0.00389,
+    "ci95": [
+     0.00125,
+     0.00718
+    ],
+    "worlds": 191
+   },
+   "select:mech_error": {
+    "mean": 0.00668,
+    "ci95": [
+     0.00494,
+     0.00854
+    ],
+    "worlds": 197
+   },
+   "select:mech_error_confounded": {
+    "mean": 0.00583,
+    "ci95": [
+     0.00378,
+     0.00821
+    ],
+    "worlds": 146
+   },
+   "select:cf_mae": {
+    "mean": 0.00022,
+    "ci95": [
+     3e-05,
+     0.00044
+    ],
+    "worlds": 200
+   },
+   "select:cf_mae_changing": {
+    "mean": 0.00192,
+    "ci95": [
+     0.00036,
+     0.00384
+    ],
+    "worlds": 191
+   },
+   "fused:mech_error": {
+    "mean": 0.02439,
+    "ci95": [
+     0.0209,
+     0.0279
+    ],
+    "worlds": 197
+   },
+   "fused:mech_error_confounded": {
+    "mean": 0.00725,
+    "ci95": [
+     0.00307,
+     0.0115
+    ],
+    "worlds": 146
+   },
+   "fused:cf_mae": {
+    "mean": 0.0016,
+    "ci95": [
+     0.00099,
+     0.00223
+    ],
+    "worlds": 200
+   },
+   "fused:cf_mae_changing": {
+    "mean": 0.01148,
+    "ci95": [
+     0.00684,
+     0.01608
+    ],
+    "worlds": 191
+   }
+  }
+ },
+ "interaction": {
+  "worlds": 200,
+  "models": {
+   "table": {
+    "mech_error": 0.08037,
+    "mech_error_confounded": 0.08398,
+    "cf_mae": 0.04432,
+    "cf_mae_changing": 0.32125
+   },
+   "logistic": {
+    "mech_error": 0.14511,
+    "mech_error_confounded": 0.15678,
+    "cf_mae": 0.04768,
+    "cf_mae_changing": 0.34125
+   },
+   "select": {
+    "mech_error": 0.08159,
+    "mech_error_confounded": 0.08599,
+    "cf_mae": 0.04445,
+    "cf_mae_changing": 0.32188
+   },
+   "fused": {
+    "mech_error": 0.04825,
+    "mech_error_confounded": 0.07144,
+    "cf_mae": 0.04291,
+    "cf_mae_changing": 0.31264
+   }
+  },
+  "gain_over_table": {
+   "logistic:mech_error": {
+    "mean": -0.05652,
+    "ci95": [
+     -0.06354,
+     -0.04953
+    ],
+    "worlds": 198
+   },
+   "logistic:mech_error_confounded": {
+    "mean": -0.05802,
+    "ci95": [
+     -0.06745,
+     -0.04841
+    ],
+    "worlds": 151
+   },
+   "logistic:cf_mae": {
+    "mean": -0.00336,
+    "ci95": [
+     -0.00484,
+     -0.00203
+    ],
+    "worlds": 200
+   },
+   "logistic:cf_mae_changing": {
+    "mean": -0.01873,
+    "ci95": [
+     -0.02624,
+     -0.01197
+    ],
+    "worlds": 197
+   },
+   "select:mech_error": {
+    "mean": -0.00105,
+    "ci95": [
+     -0.00205,
+     -0.00019
+    ],
+    "worlds": 198
+   },
+   "select:mech_error_confounded": {
+    "mean": -0.00106,
+    "ci95": [
+     -0.00237,
+     -5e-05
+    ],
+    "worlds": 151
+   },
+   "select:cf_mae": {
+    "mean": -0.00013,
+    "ci95": [
+     -0.00023,
+     -4e-05
+    ],
+    "worlds": 200
+   },
+   "select:cf_mae_changing": {
+    "mean": -0.0005,
+    "ci95": [
+     -0.00138,
+     0.00029
+    ],
+    "worlds": 197
+   },
+   "fused:mech_error": {
+    "mean": 0.02467,
+    "ci95": [
+     0.02129,
+     0.02816
+    ],
+    "worlds": 198
+   },
+   "fused:mech_error_confounded": {
+    "mean": 0.00605,
+    "ci95": [
+     0.00189,
+     0.01018
+    ],
+    "worlds": 151
+   },
+   "fused:cf_mae": {
+    "mean": 0.00141,
+    "ci95": [
+     0.00087,
+     0.00196
+    ],
+    "worlds": 200
+   },
+   "fused:cf_mae_changing": {
+    "mean": 0.00818,
+    "ci95": [
+     0.00422,
+     0.01205
+    ],
+    "worlds": 197
+   }
+  }
+ },
+ "gate_g54": {
+  "criteria": {
+   "A1_additive_mechanism_gain": true,
+   "A2_additive_confounded_mechanism_gain": true,
+   "A3_additive_counterfactual_changing_gain": true,
+   "B1_interaction_mechanism_gain": true,
+   "B2_interaction_counterfactual_not_worse_by_0.01": true
+  },
+  "passed": true
+ }
+}

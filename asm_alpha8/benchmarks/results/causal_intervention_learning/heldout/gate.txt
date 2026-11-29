@@ -1,0 +1,10 @@
+{
+ "criteria": {
+  "A1_additive_mechanism_gain": true,
+  "A2_additive_confounded_mechanism_gain": true,
+  "A3_additive_counterfactual_changing_gain": true,
+  "B1_interaction_mechanism_gain": true,
+  "B2_interaction_counterfactual_not_worse_by_0.01": true
+ },
+ "passed": true
+}

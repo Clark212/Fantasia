@@ -15,7 +15,21 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.5.3 Controlled Experimentation reached (2026-11-29): gate G53 passed on 400 held-out worlds**
+- Latest: **0.5.4 Intervention Learning reached (2026-11-29): gate G54 passed on 400 held-out worlds**
+  (`asm_alpha8/STAGE5_INTERVENTION_LEARNING_0_5_4.md`; pre-registration
+  `benchmarks/preregistration/causal_intervention_learning_study.md`; battery `benchmarks/causal_intervention_learning.py`
+  and `_analyze.py --gate`; records `benchmarks/results/causal_intervention_learning/`).
+  - **The method:** `CausalLayer(mechanism_model=...)` / `ASMConfig.causal_mechanism`: 'table' (the default),
+    'logistic', 'select', 'fused'. Fused combines design and passive frequencies by precision, discounting the passive
+    data by the bias the two show.
+  - **Held-out result:** mechanism error .082 → .052 additive and .080 → .048 interaction (a new family, unseen before
+    the run); counterfactuals better in both.
+  - **Not gated:** logistic fails on interactions, as predicted, and select does not rescue it.
+  - **The generator:** `causal_foundation.p_one` honours optional `interactions`; existing worlds are unchanged.
+  - **A flaky test:** `test_alpha8_coding_dev10.py::test_report_is_deterministic_and_serialisable` is load-sensitive.
+    It failed once while the historical suite ran in parallel and passes alone.
+  - **Next:** 0.5.5 Causal World Models.
+- **0.5.3 Controlled Experimentation reached (2026-11-29): gate G53 passed on 400 held-out worlds**
   (`asm_alpha8/STAGE5_CONTROLLED_EXPERIMENTATION_0_5_3.md`; pre-registration
   `benchmarks/preregistration/causal_experimentation_study.md`; battery `benchmarks/causal_experimentation.py` and
   `_analyze.py --gate`; records `benchmarks/results/causal_experimentation/`).
@@ -171,7 +185,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (651 passed, 3 skipped, 2026-11-29). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (653 tests, 3 skipped, 2026-11-29; one DEV10 timing test is load-sensitive). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:
@@ -186,7 +200,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - whether G33-A counts as alpha.8.4 evidence on real data (`alpha8_plan.validated` was not changed).
     - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff` and `belief_planner_prune_noops` defaults (opt-in now).
-  - Next (owner, 2026-11-29): Stage 5, 0.5.4 Intervention Learning (0.5.0-0.5.3 reached); 0.4.9's fix after 0.5.
+  - Next (owner, 2026-11-29): Stage 5, 0.5.5 Causal World Models (0.5.0-0.5.4 reached); 0.4.9's fix after 0.5.
     Also on the map: cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal
     intervention (DEV35) on real bugs without passing M4's gate.

@@ -148,6 +148,13 @@ are**. The list is the long-range map:
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
 
+**0.5.4 reached (2026-11-29; gate G54 passed on 400 held-out worlds; `asm_alpha8/STAGE5_INTERVENTION_LEARNING_0_5_4.md`):**
+- Fused mechanisms (`causal_mechanism='fused'`, opt-in) combine design and passive frequencies by precision, discounting
+  passive data by the confounding bias the interventions reveal.
+- Mechanism error drops 38% in additive worlds and 40% in a new family with interactions; counterfactuals improve in
+  both.
+- Next: 0.5.5 Causal World Models.
+
 **0.5.3 reached (2026-11-29; gate G53 passed on 400 held-out worlds; `asm_alpha8/STAGE5_CONTROLLED_EXPERIMENTATION_0_5_3.md`):**
 - Balanced designs and tests stratified on known causes (`causal_controlled`, opt-in) find more structure from the same
   budget: recall .620 → .702 at precision .980, edge F1 +.051, counterfactual error −.035 on changing queries.
