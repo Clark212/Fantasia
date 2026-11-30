@@ -148,6 +148,14 @@ are**. The list is the long-range map:
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
 
+**0.5.9 reached; Stage 5 closed in the lab (2026-11-30; gate G59 passed on 600 held-out worlds, 71 of 71 criteria;
+`asm_alpha8/STAGE5_CAUSAL_CLOSURE_0_5_9.md`):**
+- One agent, one stream, its own experiments, an unannounced change; then intervention queries, counterfactuals and
+  plans. The full stack has about half a passive model's error and a quarter of its regret.
+- Revision, fused mechanisms and interaction tests each help. 0.5.3's controlled designs are neutral once the
+  interaction tests are present. Counterfactuals remain the weakest part (.17-.19 on changing queries).
+- Next in the owner's run: the third 0.4.9 attempt, then 0.6.0.
+
 **0.5.8 reached (2026-11-30; gate G58 passed on 600 held-out streams; `asm_alpha8/STAGE5_CAUSAL_REVISION_0_5_8.md`):**
 - ASM detects that its world changed (per-variable change points) and revises by turning its older records into a
   discounted prior.

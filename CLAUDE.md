@@ -17,14 +17,23 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.5.8 Causal Knowledge Revision reached (2026-11-30): gate G58 passed on 600 held-out streams**
+- Latest: **0.5.9 Causal Stage Closure reached (2026-11-30): gate G59 passed on 600 held-out worlds (71 of 71)**
+  (`asm_alpha8/STAGE5_CAUSAL_CLOSURE_0_5_9.md`; pre-registration `benchmarks/preregistration/causal_closure_study.md`;
+  battery `benchmarks/causal_closure.py` and `_analyze.py --gate`; records `benchmarks/results/causal_closure/`).
+  - **The check:** the whole Stage 5 stack on one stream (own designs, a possible unannounced change), answering
+    intervention queries, counterfactuals and plans, against one-component ablations and a passive model. No library
+    change.
+  - **Held-out result:** half the passive model's error, a quarter of its regret. Revision, fused mechanisms and
+    interaction tests help; 0.5.3's controlled designs are neutral (the interaction tests do their work).
+    Counterfactuals remain weakest (.17-.19).
+  - **The run continues:** the third 0.4.9 attempt (the back-off fix, see the G49b entry below), then 0.6.0.
+- **0.5.8 Causal Knowledge Revision reached (2026-11-30): gate G58 passed on 600 held-out streams**
   (`asm_alpha8/STAGE5_CAUSAL_REVISION_0_5_8.md`; pre-registration `benchmarks/preregistration/causal_revision_study.md`;
   battery `benchmarks/causal_revision.py` and `_analyze.py --gate`; records `benchmarks/results/causal_revision/`).
   - **The method:** timestamped records; `CausalLayer.revise(variables)` finds per-variable change points (BIC). The
     median of their times is the world's change time, and the earlier records become a transferred prior (0.5.6).
   - **Held-out result** (2 families): beats no revision and a fixed 25% window over all streams; within .004 of the
     oracle in changed ones; 1 false alarm in 210 unchanged streams. About a fifth of the changes go undetected.
-  - **The run continues:** 0.5.9 Causal Stage Closure, then the third 0.4.9 attempt, then 0.6.0.
 - **0.5.7 Causal Planning reached (2026-11-30): second attempt, G57b passed (all 20 criteria, fresh worlds)**
   - **The owner's decision on G57's failure:** fix and re-run, then continue the run.
   - **The fix:** `CausalLayer(interactions=True)` / `ASMConfig.causal_interactions`, a non-cancelling within-stratum
@@ -252,7 +261,8 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - whether G33-A counts as alpha.8.4 evidence on real data (`alpha8_plan.validated` was not changed).
     - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff` and `belief_planner_prune_noops` defaults (opt-in now).
-  - Next (the owner's run, 2026-11-30): 0.5.9 Causal Stage Closure → the third 0.4.9 attempt → 0.6.0; a failed gate stops the run. 0.5.0-0.5.8 reached.
+  - Next (the owner's run, 2026-11-30): the third 0.4.9 attempt → 0.6.0; a failed gate stops the run. 0.5.0-0.5.9 reached
+    (Stage 5 closed in the lab).
     Also on the map: cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal
     intervention (DEV35) on real bugs without passing M4's gate.
