@@ -55,6 +55,15 @@ predicts makes y most likely to take the desired value (ties: fewer variables, t
 is also tested within the two strata of every other randomized variable z, with the sum of the two squared
 standardized differences (chi-square, 2 degrees of freedom, so the p-value is exp(-stat/2)), Bonferroni over the z
 and the pairs. An effect that changes sign across z (an interaction) cancels in the pooled tests but not here.
+
+0.5.8 Causal Knowledge Revision: every record is timestamped. `revise(variables)` looks, per variable, for a time at
+which its records split into two regimes: over parent configurations (current parents) and streams (design;
+passive), the gain in Bernoulli log-likelihood from two segments over one, at candidate splits on a time grid. A change
+is accepted when the best gain exceeds a BIC penalty (half a log record count per extra parameter, plus the log of the
+number of candidate splits). If any variable changed, the world's change time is the median of their change times,
+and the records before it form a transferred prior (0.5.6): each
+variable's own estimate uses the records after the change, and the old knowledge counts where the two periods agree
+and is discounted where they do not. The world model's passive roots use the records after the change.
 """
 from __future__ import annotations
 
@@ -86,6 +95,10 @@ class CausalLayer:
         self.do: dict[tuple, Counter] = defaultdict(Counter)  # (x, x_value, y) -> counts under do(x = x_value)
         self.experiments: Counter = Counter()  # (x, x_value) -> interventions made
         self.passive_rows: list[dict] = []  # 0.5.4 fused mechanisms: the passive records themselves
+        self.clock = 0  # 0.5.8: record timestamps
+        self.passive_times: list[int] = []
+        self.design_times: dict[str, list] = defaultdict(list)
+        self.since: dict[str, int] = {}  # 0.5.8: v -> time of its detected change (records before it are retired)
         self.design: dict[tuple, Counter] = defaultdict(Counter)  # (x randomized, its value, y target) -> counts of y
         self.design_n: Counter = Counter()  # y -> design records with y as a target
         self.design_rows: dict[str, list] = defaultdict(list)  # y -> [(randomized values, y's value)]
@@ -93,6 +106,8 @@ class CausalLayer:
     def observe(self, values: dict[str, Any]) -> None:
         """A passive record: nothing was set by ASM."""
         self.passive_rows.append(dict(values))
+        self.passive_times.append(self.clock)
+        self.clock += 1
         for y, vy in values.items():
             self.marginal[y][vy] += 1
             for x, vx in values.items():
@@ -111,8 +126,72 @@ class CausalLayer:
         for y, vy in values.items():
             self.design_n[y] += 1
             self.design_rows[y].append((dict(randomized), vy))
+            self.design_times[y].append(self.clock)
             for x, vx in randomized.items():
                 self.design[(x, vx, y)][vy] += 1
+        self.clock += 1
+
+    def _rows(self, v: str) -> list:
+        """v's design records since its detected change (all of them when none)."""
+        t0 = self.since.get(v)
+        if t0 is None:
+            return self.design_rows[v]
+        return [r for r, t in zip(self.design_rows[v], self.design_times[v]) if t >= t0]
+
+    def _passive_since(self, t0: int | None) -> list:
+        return self.passive_rows if t0 is None else [r for r, t in zip(self.passive_rows, self.passive_times) if t >= t0]
+
+    def revise(self, variables: list[str], grid: int = 10, min_segment: int = 30) -> dict:
+        """Detect changes per variable (see the module docstring). When any is found, the world's change time is the
+        median of their times; the records before it become a transferred prior (0.5.6), and every variable's own
+        estimate uses the records after it. Returns {variable: its change time} for the variables flagged."""
+        edges = self.causal_graph(variables)
+
+        def ll(k: int, n: int) -> float:
+            q = (k + 0.5) / (n + 1)
+            return k * math.log(q) + (n - k) * math.log(1 - q)
+        flagged = {}
+        for v in variables:
+            parents = [a for a, b in edges if b == v]
+            streams = [[(t, tuple(st.get(p) for p in parents), val) for (st, val), t in zip(self.design_rows[v], self.design_times[v])],
+                       [(t, tuple(r.get(p) for p in parents), r[v]) for r, t in zip(self.passive_rows, self.passive_times) if v in r]]
+            times = sorted(t for stream in streams for t, _, _ in stream)
+            if len(times) < 2 * min_segment:
+                continue
+            splits = sorted({times[len(times) * i // grid] for i in range(1, grid)})
+            best, best_t, best_params = 0.0, None, 0
+            for t in splits:
+                gain, params = 0.0, 0
+                for stream in streams:
+                    before, after = [x for x in stream if x[0] < t], [x for x in stream if x[0] >= t]
+                    if len(before) < min_segment or len(after) < min_segment:
+                        continue
+                    for cfg in {c for _, c, _ in stream}:
+                        b = [val for _, c, val in before if c == cfg]
+                        a = [val for _, c, val in after if c == cfg]
+                        if b and a:
+                            gain += ll(sum(b), len(b)) + ll(sum(a), len(a)) - ll(sum(b) + sum(a), len(b) + len(a))
+                            params += 1
+                if gain > best:
+                    best, best_t, best_params = gain, t, params
+            if best_t is not None and best > 0.5 * best_params * math.log(len(times)) + math.log(len(splits)):
+                flagged[v] = best_t
+        if not flagged:
+            return {}
+        t = sorted(flagged.values())[len(flagged) // 2]
+        past = CausalLayer(min_support=self.min_support, alpha=self.alpha, negligible=self.negligible,
+                           prior_strength=self.prior_strength, controlled=self.controlled,
+                           mechanism_model=self.mechanism_model, interactions=self.interactions)
+        for r, tr in zip(self.passive_rows, self.passive_times):
+            if tr < t:
+                past.observe(r)
+        for v in variables:
+            for (st, val), tr in zip(self.design_rows[v], self.design_times[v]):
+                if tr < t:
+                    past.observe_design(st, {v: val})
+        self.prior, self.since = past, {v: t for v in variables}
+        self._fits, self._graphs = {}, {}
+        return flagged
 
     @staticmethod
     def _dist(c: Counter) -> tuple[dict, int]:
@@ -265,12 +344,12 @@ class CausalLayer:
         return cells
 
     def _transferred(self, v: str, parents: list[str]):
-        key = ("transfer", v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows))
+        key = ("transfer", v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows), self.since.get(v))
         if key not in self._fits:
             src = self.prior
-            mine_d = self._cells(self.design_rows[v], parents)
+            mine_d = self._cells(self._rows(v), parents)
             src_d = self._cells(src.design_rows[v], parents)
-            mine_p = self._cells([(r, r[v]) for r in self.passive_rows if v in r], parents)
+            mine_p = self._cells([(r, r[v]) for r in self._passive_since(self.since.get(v)) if v in r], parents)
             src_p = self._cells([(r, r[v]) for r in src.passive_rows if v in r], parents)
             rate = lambda c: ((c[1] + 1) / (c[0] + 2), ((c[1] + 1) / (c[0] + 2)) * (1 - (c[1] + 1) / (c[0] + 2)) / (c[0] + 2))  # noqa: E731
             gaps = []
@@ -286,7 +365,7 @@ class CausalLayer:
 
             def predict(config):
                 cfg = tuple(config.get(p) for p in parents)
-                own = self._fit(v, parents)(config) if self.design_rows[v] else self._dist(self.marginal[v])[0].get(1, 0.5)
+                own = self._fit(v, parents)(config) if self._rows(v) else self._dist(self.marginal[v])[0].get(1, 0.5)
                 ps = src.mechanism(v, parents, config)
                 n_own, n_src = mine_d.get(cfg, [0, 0])[0], src_d.get(cfg, [0, 0])[0]
                 var_own = max(own * (1 - own), 1e-3) / (n_own + 2)
@@ -376,13 +455,14 @@ class CausalLayer:
         return predict
 
     def _fit(self, v: str, parents: list[str]):
-        key = (v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows) if self.mechanism_model == "fused" else 0)
+        key = (v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows) if self.mechanism_model == "fused" else 0,
+               self.since.get(v))
         if key not in self._fits:
-            rows = self.design_rows[v]
+            rows = self._rows(v)
             kind = self.mechanism_model
             full = [(st, val) for st, val in rows if all(p in st for p in parents)]
             if kind == "fused":
-                passive = [(r, r[v]) for r in self.passive_rows if v in r and all(p in r for p in parents)]
+                passive = [(r, r[v]) for r in self._passive_since(self.since.get(v)) if v in r and all(p in r for p in parents)]
                 self._fits[key] = self._fused(full, passive, parents) if full else self._table(rows, parents)
                 return self._fits[key]
             if kind == "select" and len(full) >= 10:
@@ -406,7 +486,7 @@ class CausalLayer:
         `mechanism_model`; v's passive frequency when it was never a target."""
         if self.prior is not None:
             return self._transferred(v, parents)(config)
-        if not self.design_rows[v]:
+        if not self._rows(v):
             return self._dist(self.marginal[v])[0].get(1, 0.5)
         return self._fit(v, parents)(config)
 
@@ -457,7 +537,8 @@ class CausalLayer:
         while len(order) < len(rest):  # topological; a cycle falls back to name order
             ready = [v for v in sorted(rest - set(order)) if all(p in setting or p in roots or p in order for p in parents[v])]
             order.append((ready or sorted(rest - set(order)))[0])
-        configs = Counter(tuple(r[v] for v in roots) for r in self.passive_rows if all(v in r for v in roots)) if roots else Counter({(): 1})
+        rows = self._passive_since(max((self.since[r] for r in roots if r in self.since), default=None))
+        configs = Counter(tuple(r[v] for v in roots) for r in rows if all(v in r for v in roots)) if roots else Counter({(): 1})
         total, out = sum(configs.values()), 0.0
         for cfg, n in configs.items():
             branches = [({**dict(zip(roots, cfg)), **setting}, 1.0)]

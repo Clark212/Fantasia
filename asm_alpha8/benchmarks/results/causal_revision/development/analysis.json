@@ -1,0 +1,364 @@
+{
+ "additive": {
+  "change": {
+   "worlds": 134,
+   "flagged_worlds": 95,
+   "arms": {
+    "revision": {
+     "mae_single": 0.049,
+     "mae_joint": 0.05443,
+     "mech_changed": 0.12208,
+     "mech_unchanged": 0.05605
+    },
+    "no_revision": {
+     "mae_single": 0.06421,
+     "mae_joint": 0.06999,
+     "mech_changed": 0.24565,
+     "mech_unchanged": 0.05408
+    },
+    "recent_only": {
+     "mae_single": 0.0412,
+     "mae_joint": 0.05022,
+     "mech_changed": 0.09986,
+     "mech_unchanged": 0.0794
+    },
+    "oracle_time": {
+     "mae_single": 0.04254,
+     "mae_joint": 0.0529,
+     "mech_changed": 0.08602,
+     "mech_unchanged": 0.09806
+    }
+   },
+   "minus_revision": {
+    "no_revision:mae_single": {
+     "mean": 0.01521,
+     "ci95": [
+      0.01209,
+      0.01857
+     ],
+     "worlds": 134
+    },
+    "no_revision:mae_joint": {
+     "mean": 0.01555,
+     "ci95": [
+      0.01151,
+      0.02023
+     ],
+     "worlds": 134
+    },
+    "no_revision:mech_changed": {
+     "mean": 0.12356,
+     "ci95": [
+      0.0891,
+      0.16089
+     ],
+     "worlds": 81
+    },
+    "no_revision:mech_unchanged": {
+     "mean": -0.00198,
+     "ci95": [
+      -0.00469,
+      0.00024
+     ],
+     "worlds": 126
+    },
+    "recent_only:mae_single": {
+     "mean": -0.0078,
+     "ci95": [
+      -0.01111,
+      -0.00453
+     ],
+     "worlds": 134
+    },
+    "recent_only:mae_joint": {
+     "mean": -0.00422,
+     "ci95": [
+      -0.00796,
+      -0.00052
+     ],
+     "worlds": 134
+    },
+    "recent_only:mech_changed": {
+     "mean": -0.02222,
+     "ci95": [
+      -0.04681,
+      0.00032
+     ],
+     "worlds": 81
+    },
+    "recent_only:mech_unchanged": {
+     "mean": 0.02335,
+     "ci95": [
+      0.01675,
+      0.03027
+     ],
+     "worlds": 126
+    },
+    "oracle_time:mae_single": {
+     "mean": -0.00646,
+     "ci95": [
+      -0.00982,
+      -0.00316
+     ],
+     "worlds": 134
+    },
+    "oracle_time:mae_joint": {
+     "mean": -0.00154,
+     "ci95": [
+      -0.00557,
+      0.00254
+     ],
+     "worlds": 134
+    },
+    "oracle_time:mech_changed": {
+     "mean": -0.03607,
+     "ci95": [
+      -0.06027,
+      -0.0142
+     ],
+     "worlds": 81
+    },
+    "oracle_time:mech_unchanged": {
+     "mean": 0.04201,
+     "ci95": [
+      0.0321,
+      0.05232
+     ],
+     "worlds": 126
+    }
+   }
+  },
+  "no_change": {
+   "worlds": 66,
+   "flagged_worlds": 0,
+   "arms": {
+    "revision": {
+     "mae_single": 0.02316,
+     "mae_joint": 0.02908,
+     "mech_changed": 0.0,
+     "mech_unchanged": 0.03964
+    },
+    "no_revision": {
+     "mae_single": 0.02316,
+     "mae_joint": 0.02908,
+     "mech_changed": 0.0,
+     "mech_unchanged": 0.03964
+    },
+    "recent_only": {
+     "mae_single": 0.03548,
+     "mae_joint": 0.04177,
+     "mech_changed": 0.0,
+     "mech_unchanged": 0.07514
+    },
+    "oracle_time": {
+     "mae_single": 0.02316,
+     "mae_joint": 0.02908,
+     "mech_changed": 0.0,
+     "mech_unchanged": 0.03964
+    }
+   },
+   "minus_revision": {
+    "no_revision:mae_single": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 66
+    },
+    "no_revision:mae_joint": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 66
+    },
+    "no_revision:mech_unchanged": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 65
+    },
+    "recent_only:mae_single": {
+     "mean": 0.01232,
+     "ci95": [
+      0.0099,
+      0.01477
+     ],
+     "worlds": 66
+    },
+    "recent_only:mae_joint": {
+     "mean": 0.01269,
+     "ci95": [
+      0.00978,
+      0.01551
+     ],
+     "worlds": 66
+    },
+    "recent_only:mech_unchanged": {
+     "mean": 0.0355,
+     "ci95": [
+      0.02682,
+      0.04472
+     ],
+     "worlds": 65
+    },
+    "oracle_time:mae_single": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 66
+    },
+    "oracle_time:mae_joint": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 66
+    },
+    "oracle_time:mech_unchanged": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 65
+    }
+   }
+  },
+  "all": {
+   "worlds": 200,
+   "flagged_worlds": 95,
+   "arms": {
+    "revision": {
+     "mae_single": 0.04047,
+     "mae_joint": 0.04607,
+     "mech_changed": 0.12208,
+     "mech_unchanged": 0.05047
+    },
+    "no_revision": {
+     "mae_single": 0.05066,
+     "mae_joint": 0.05649,
+     "mech_changed": 0.24565,
+     "mech_unchanged": 0.04916
+    },
+    "recent_only": {
+     "mae_single": 0.03931,
+     "mae_joint": 0.04743,
+     "mech_changed": 0.09986,
+     "mech_unchanged": 0.07795
+    },
+    "oracle_time": {
+     "mae_single": 0.03614,
+     "mae_joint": 0.04504,
+     "mech_changed": 0.08602,
+     "mech_unchanged": 0.07818
+    }
+   },
+   "minus_revision": {
+    "no_revision:mae_single": {
+     "mean": 0.01019,
+     "ci95": [
+      0.00793,
+      0.01263
+     ],
+     "worlds": 200
+    },
+    "no_revision:mae_joint": {
+     "mean": 0.01042,
+     "ci95": [
+      0.0076,
+      0.01376
+     ],
+     "worlds": 200
+    },
+    "no_revision:mech_changed": {
+     "mean": 0.12356,
+     "ci95": [
+      0.0891,
+      0.16089
+     ],
+     "worlds": 81
+    },
+    "no_revision:mech_unchanged": {
+     "mean": -0.0013,
+     "ci95": [
+      -0.00306,
+      0.00014
+     ],
+     "worlds": 191
+    },
+    "recent_only:mae_single": {
+     "mean": -0.00116,
+     "ci95": [
+      -0.00387,
+      0.00154
+     ],
+     "worlds": 200
+    },
+    "recent_only:mae_joint": {
+     "mean": 0.00136,
+     "ci95": [
+      -0.00155,
+      0.00429
+     ],
+     "worlds": 200
+    },
+    "recent_only:mech_changed": {
+     "mean": -0.02222,
+     "ci95": [
+      -0.04681,
+      0.00032
+     ],
+     "worlds": 81
+    },
+    "recent_only:mech_unchanged": {
+     "mean": 0.02749,
+     "ci95": [
+      0.02215,
+      0.03301
+     ],
+     "worlds": 191
+    },
+    "oracle_time:mae_single": {
+     "mean": -0.00433,
+     "ci95": [
+      -0.0066,
+      -0.00208
+     ],
+     "worlds": 200
+    },
+    "oracle_time:mae_joint": {
+     "mean": -0.00103,
+     "ci95": [
+      -0.00367,
+      0.00171
+     ],
+     "worlds": 200
+    },
+    "oracle_time:mech_changed": {
+     "mean": -0.03607,
+     "ci95": [
+      -0.06027,
+      -0.0142
+     ],
+     "worlds": 81
+    },
+    "oracle_time:mech_unchanged": {
+     "mean": 0.02771,
+     "ci95": [
+      0.02079,
+      0.03517
+     ],
+     "worlds": 191
+    }
+   }
+  }
+ }
+}

@@ -256,3 +256,31 @@ def test_interaction_tests_find_causes_whose_average_effect_cancels():
             c.observe_design(st, {"y": y})
     assert plain.direct_causes("y", ["a", "b", "c"])["a"] != "direct"
     assert {k for k, v in inter.direct_causes("y", ["a", "b", "c"]).items() if v == "direct"} == {"a", "b"}
+
+
+def drifting(change: bool, seed=41):
+    """A stream on x -> y and x -> z; with change=True, y's mechanism flips after the first 1500 rounds."""
+    rnd, coin, c = random.Random(seed), random.Random(seed + 1), CausalLayer(controlled=True, mechanism_model="fused")
+    for i in range(2000):
+        flipped = change and i >= 1500
+        py = {0: 0.8, 1: 0.2} if flipped else {0: 0.2, 1: 0.8}
+        x = int(rnd.random() < 0.5)
+        c.observe({"x": x, "y": int(rnd.random() < py[x]), "z": int(rnd.random() < 0.2 + 0.6 * x)})
+        if i % 10 == 0:
+            st = {"x": coin.randint(0, 1)}
+            c.observe_design(st, {"y": int(rnd.random() < py[st["x"]]), "z": int(rnd.random() < 0.2 + 0.6 * st["x"])})
+    return c
+
+
+def test_revision_detects_a_changed_mechanism_and_keeps_the_rest():
+    c = drifting(change=True)
+    before = c.mechanism("y", ["x"], {"x": 1})
+    flagged = c.revise(["x", "y", "z"])
+    assert "y" in flagged and "z" not in flagged
+    assert before > 0.5 and c.mechanism("y", ["x"], {"x": 1}) < 0.35  # revised toward the new .2
+    assert abs(c.mechanism("z", ["x"], {"x": 1}) - 0.8) < 0.06  # unchanged knowledge kept
+
+
+def test_revision_raises_no_alarm_without_a_change():
+    c = drifting(change=False)
+    assert c.revise(["x", "y", "z"]) == {} and c.prior is None
