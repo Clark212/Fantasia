@@ -1,0 +1,53 @@
+{
+ "criteria": {
+  "A1_all_ratio>=0.85": true,
+  "A1_replication_ratio>=0.80": true,
+  "A1_new_structure_ratio>=0.80": true,
+  "A2_safe_all": true,
+  "A2_safe_replication": true,
+  "A2_safe_new_structure": true,
+  "A3_replication_full_minus_oracle>=-0.03": false,
+  "A3_replication_decline_gap<=0.03": false,
+  "A4_backoff_ci_above_0": true,
+  "B_no_reliability": true,
+  "B_no_dependency": true,
+  "B_no_probe": true,
+  "B_no_planning": true,
+  "A1_structure_2,1_ratio>=0.80": true,
+  "A1_structure_2,2_ratio>=0.80": true,
+  "A1_structure_3,1_ratio>=0.80": true,
+  "A1_structure_3,2_ratio>=0.80": true,
+  "A5_consistency_three_door_ci_above_0": true,
+  "A5_consistency_two_door_mean>=-0.01": true
+ },
+ "passed": false,
+ "ratios": {
+  "all": 0.9565,
+  "replication": 0.9444,
+  "new_structure": 0.9687,
+  "2,1": 0.9467,
+  "2,2": 0.9697,
+  "3,1": 0.9422,
+  "3,2": 0.9679
+ },
+ "consistency": {
+  "three_door": {
+   "mean": 0.1952,
+   "ci95": [
+    0.1131,
+    0.2856
+   ],
+   "worlds_full_better": 24,
+   "worlds_full_worse": 6
+  },
+  "two_door": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "worlds_full_better": 0,
+   "worlds_full_worse": 0
+  }
+ }
+}

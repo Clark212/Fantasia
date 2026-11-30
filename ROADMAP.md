@@ -53,7 +53,13 @@ The owner asked for the first run's issues to be fixed, with promotion on a pass
 - the oracle gap is fixed and replicates (.965 of the oracle on one-step worlds);
 - two-door two-step worlds reach .957;
 - three-door two-step worlds reach only .40, because the new sparse-data back-off mixes doors when data are too few.
-  The candidate fix needs its own pre-registered run. Related, from
+  The candidate fix needs its own pre-registered run.
+**Third attempt, G49c (2026-11-30; `asm_alpha8/ALPHA8_STAGE4_CLOSURE_CHECK_3.md`): not passed (17 of 19), so 0.4.9 is
+still not promoted; the owner's run stops for the owner's decision.** The back-off consistency check
+(`transition_backoff_consistency`, opt-in) fixes the three-door two-step worlds (.40 → .968 of the oracle; .957
+overall). One-step replication misses A3: .045 behind the oracle and .035 more declines, against limits of .03. The
+fix plays no part in this miss (identical in two-door worlds); a few worlds with sparse training decline far more
+than the oracle. Related, from
 Stage 3: generalization to unseen data (0.3.5) is not yet shown. The alpha 8 coding track (DEV15–DEV20) is the current
 measurement. Learned fix patterns reproduce 2 of 472 fresh real fixes that nothing else in ASM reproduces (DEV18; its
 gate needed 10). With 12.6× the training fixes, that number is 0 of 103 (DEV19). More data alone does not close the gap.
@@ -154,7 +160,7 @@ Move beyond recognizing correlations. Learn cause and effect.
   plans. The full stack has about half a passive model's error and a quarter of its regret.
 - Revision, fused mechanisms and interaction tests each help. 0.5.3's controlled designs are neutral once the
   interaction tests are present. Counterfactuals remain the weakest part (.17-.19 on changing queries).
-- Next in the owner's run: the third 0.4.9 attempt, then 0.6.0.
+- Next in the owner's run: the third 0.4.9 attempt (G49c, not passed; see above), then 0.6.0, which waits for the owner.
 
 **0.5.8 reached (2026-11-30; gate G58 passed on 600 held-out streams; `asm_alpha8/STAGE5_CAUSAL_REVISION_0_5_8.md`):**
 - ASM detects that its world changed (per-variable change points) and revises by turning its older records into a
