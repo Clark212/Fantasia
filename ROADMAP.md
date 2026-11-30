@@ -160,7 +160,7 @@ Move beyond recognizing correlations. Learn cause and effect.
   plans. The full stack has about half a passive model's error and a quarter of its regret.
 - Revision, fused mechanisms and interaction tests each help. 0.5.3's controlled designs are neutral once the
   interaction tests are present. Counterfactuals remain the weakest part (.17-.19 on changing queries).
-- Next in the owner's run: the third 0.4.9 attempt (G49c, not passed; see above), then 0.6.0, which waits for the owner.
+- Next in the owner's run: the third 0.4.9 attempt (G49c, not passed; see above). 0.4.9 is left open by the owner; 0.6.0's first attempt (Stage 6 below) failed G60.
 
 **0.5.8 reached (2026-11-30; gate G58 passed on 600 held-out streams; `asm_alpha8/STAGE5_CAUSAL_REVISION_0_5_8.md`):**
 - ASM detects that its world changed (per-variable change points) and revises by turning its older records into a
@@ -238,6 +238,16 @@ Controlled Experimentation · 0.5.4 Intervention Learning · 0.5.5 Causal World 
 
 ## Stage 6 — Meta-learning — 0.6.x
 Learn how to learn more effectively.
+
+**0.6.0, first attempt (2026-11-30; `asm_alpha8/STAGE6_META_LEARNING_0_6_0.md`): gate G60 not passed (47 of 49), so
+0.6.0 is not reached; the run stopped for the owner.**
+- **The method:** ASM learns a population prior from earlier related systems: a consensus graph and random-effects
+  mechanisms, with guards for foreign and changed systems (`asm/meta_learning.py`, opt-in `causal_meta_learning`).
+- **What works:** a new system learns faster in tight populations (30-35% lower query error at small budgets) and in
+  loose ones from 80 design records. Foreign and changed systems are protected.
+- **What fails:** loose populations at the smallest budget (40 records), where meta is level with learning alone and
+  with single transfer.
+- Two earlier designs (a mechanism-cell prior and an effect-size prior) were rejected in development.
 0.6.0 Meta-Learning Foundation · 0.6.1 Learning Strategy Selection · 0.6.2 Adaptive Learning Rates and Priorities ·
 0.6.3 Learning From Few Examples · 0.6.4 Transfer Learning · 0.6.5 Skill Acquisition · 0.6.6 Knowledge Consolidation ·
 0.6.7 Learning Efficiency Optimization · 0.6.8 Adaptive Cognitive Strategies · 0.6.9 Meta-Learning Stage Closure
