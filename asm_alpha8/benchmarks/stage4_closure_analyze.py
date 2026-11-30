@@ -2,8 +2,8 @@
 (goal +1, hazard -RISK, declined or timed out 0, minus the probe costs paid; RISK = the belief planner's default
 risk_aversion). Paired differences (score: full - arm; hazard rate: arm - full) are averaged over worlds, with a 95% bootstrap interval (seeded).
 Pooled over all worlds, and per structure (k hypotheses, steps) when there are several.
-With one-step and two-step worlds, also per set (replication = one-step, new_structure = two-step); --gate evaluates G49b.
-Usage: python benchmarks/stage4_closure_analyze.py <run.jsonl> [<run.jsonl> ...] [--json=<out.json>] [--gate]
+With one-step and two-step worlds, also per set (replication = one-step, new_structure = two-step); --gate evaluates G49b, --gate-v3 G49c (third attempt).
+Usage: python benchmarks/stage4_closure_analyze.py <run.jsonl> [<run.jsonl> ...] [--json=<out.json>] [--gate] [--gate-v3]
 """
 import json
 import random
@@ -63,6 +63,22 @@ def gate_g49b(res: dict) -> dict:
                                                                  "new_structure": round(ratio(sets["new_structure"]), 4)}}
 
 
+def gate_g49c(res: dict, recs: list) -> dict:
+    """G49c (third attempt) as pre-registered in benchmarks/preregistration/stage4_closure_v3_study.md: G49b's criteria,
+    with full = both fixes, plus every structure close to the oracle and the consistency check contributing."""
+    g = gate_g49b(res)
+    c, ratios = dict(g["criteria"]), dict(g["ratios"])
+    for name, part in res["by_structure"].items():
+        ratios[name] = round(part["arms"]["full"]["score"] / part["arms"]["oracle"]["score"], 4)
+        c[f"A1_structure_{name}_ratio>=0.80"] = ratios[name] >= 0.80
+    three = summarise([r for r in recs if r["world"].get("k", 2) == 3])
+    two = summarise([r for r in recs if r["world"].get("k", 2) == 2])
+    c["A5_consistency_three_door_ci_above_0"] = three["full_minus"]["full_g49b"]["ci95"][0] > 0
+    c["A5_consistency_two_door_mean>=-0.01"] = two["full_minus"]["full_g49b"]["mean"] >= -0.01
+    return {"criteria": c, "passed": all(c.values()), "ratios": ratios,
+            "consistency": {"three_door": three["full_minus"]["full_g49b"], "two_door": two["full_minus"]["full_g49b"]}}
+
+
 def main():
     recs = [json.loads(line) for f in sys.argv[1:] if not f.startswith("--") for line in Path(f).open() if line.strip()]
     recs.sort(key=lambda r: r["world"]["seed"])
@@ -80,6 +96,9 @@ def main():
     if "--gate" in sys.argv:
         res["gate_g49b"] = gate_g49b(res)
         print(json.dumps(res["gate_g49b"], indent=1), file=sys.stderr)
+    if "--gate-v3" in sys.argv:
+        res["gate_g49c"] = gate_g49c(res, recs)
+        print(json.dumps(res["gate_g49c"], indent=1), file=sys.stderr)
     target = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--json=")), None)
     if target:
         Path(target).write_text(json.dumps(res, indent=1) + "\n")
