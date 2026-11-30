@@ -1,26 +1,25 @@
-"""0.6.0 Meta-Learning Foundation battery: does a prior learned from earlier tasks make a new task's learning better?
+"""0.6.0 Meta-Learning Foundation battery: does ASM learn a new system faster from a prior it learned on related ones?
 
-Families of causal worlds, all built on 0.5.0's generator (`causal_foundation.world`):
-  standard  the generator as it is;
-  sharp     every causal weight doubled (strong effects);
-  soft      every causal weight times 0.4 (weak effects);
-  rare      every observed variable's bias lowered by 2 (rare events).
-Learning a task: the Stage 5 stack (0.5.3's balanced designs and stratified tests, 0.5.7's interaction tests, 0.5.4's
-fused mechanisms), in rounds of passive records followed by 20 design records.
-Per family, ASM first learns `n_past` earlier tasks with the standard budget (1000 passive, 400 design records) and
-records each (its own contrasts) into an `EffectPrior`. A new task of the family is then learned with a small or a
-large budget, and the same data are scored under each arm:
-  flat                no learned prior (ASM as before: Bonferroni tests);
-  meta                the prior learned from the same family's earlier tasks, with the Bayes-factor guard;
-  meta_unguarded      the same prior, always used;
-  mismatch            the prior learned from another family (MISMATCH), with the guard;
-  mismatch_unguarded  that prior, always used;
-  oracle_prior        the family's true distribution of design-effect magnitudes (300 other worlds; unstratified,
-                      so approximate), always used.
-Scores: the learned graph against the true observed direct edges (precision, recall, F1, false claims);
-mech_error (|learned - true P(v=1 | do(true observed parents))| over every cell, as 0.5.4); mae_single (0.5.5's
-intervention queries through the learned world model: every ordered pair, both values).
-Usage: python benchmarks/meta_learning.py <out.jsonl> --tasks=a:b --family=F [--past=a:b] [--budgets=p,d;p,d]
+A population is a base world from 0.5.0's generator (`causal_foundation.world`). Its systems share the variables, the
+hidden causes and the graph; every causal weight and bias of a system is the base value plus normal noise with
+standard deviation `spread` (tight .3, loose 1.0), so mechanisms vary from system to system.
+ASM first learns `n_past` (20) systems of the population with the standard budget (1000 passive, 400 design records,
+the Stage 5 stack: balanced designs, stratified and interaction tests, fused mechanisms) and records each into a
+`PopulationPrior`. It then learns a new system with a small or a large budget. Three kinds of new system:
+  related   another system of the population;
+  changed   a system of the population with one variable's mechanism redrawn from the generator;
+  foreign   a system of another population with the same variable names.
+The same data are scored under each arm:
+  own             no prior (ASM as before);
+  single          0.5.6's transfer from the most recent earlier system;
+  pooled          complete pooling: the population's mean as if every system were the same (no spread, no guard);
+  meta            the learned population prior: random-effects mechanisms, consensus graph, guards;
+  meta_unguarded  the same prior without its guards.
+Scores: mae_single (0.5.5's intervention queries through the learned world model, every ordered pair and both
+values); mech_error (|learned - true P(v=1 | do(true observed parents))| over every cell, as 0.5.4); the learned graph
+against the true observed edges (F1, false claims).
+Usage: python benchmarks/meta_learning.py <out.jsonl> --populations=a:b --spread=tight|loose [--budgets=p,d;p,d] [--alpha=A]
+(--alpha: the guards' level, .01 by default; for development only)
 """
 import itertools
 import json
@@ -31,24 +30,37 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from asm.causal_layer import CausalLayer  # noqa: E402
-from asm.meta_learning import GRID, EffectPrior  # noqa: E402
+from asm.meta_learning import PopulationPrior, rate  # noqa: E402
 from causal_counterfactual import TrueModel  # noqa: E402
 from causal_discovery import sample  # noqa: E402
 from causal_foundation import world  # noqa: E402
 from causal_world_model import truth_do  # noqa: E402
 
-FAMILIES = ("standard", "sharp", "soft", "rare")
-MISMATCH = {"standard": "soft", "sharp": "soft", "soft": "sharp", "rare": "sharp"}
-BUDGETS = ((100, 40), (200, 80), (1000, 400))  # (passive, design) records of the new task
+SPREAD = {"tight": 0.3, "loose": 1.0}
+BUDGETS = ((100, 40), (200, 80), (400, 160), (1000, 400))  # (passive, design) records of the new system
+KINDS = ("related", "changed", "foreign")
 
 
-def family_world(seed: int, family: str) -> dict:
-    w = world(seed)
-    scale = {"sharp": 2.0, "soft": 0.4}.get(family, 1.0)
-    w["parents"] = {v: {p: round(wt * scale, 3) for p, wt in ps.items()} for v, ps in w["parents"].items()}
-    if family == "rare":
-        w["bias"] = {v: round(b - 2.0, 3) if v in w["observed"] else b for v, b in w["bias"].items()}
+def system(base: int, i: int, spread: float) -> dict:
+    w, rnd = world(base), random.Random(f"system:{base}:{i}")
+    w["parents"] = {v: {p: round(wt + rnd.gauss(0, spread), 3) for p, wt in ps.items()} for v, ps in w["parents"].items()}
+    w["bias"] = {v: round(b + rnd.gauss(0, spread), 3) for v, b in w["bias"].items()}
     return w
+
+
+def changed(base: int, i: int, spread: float) -> tuple[dict, str]:
+    """A system of the population with one observed variable's mechanism redrawn (it keeps its parents; any variable when none has a parent)."""
+    w, rnd = system(base, i, spread), random.Random(f"changed:{base}:{i}")
+    v = rnd.choice(sorted(v for v in w["observed"] if w["parents"][v]) or w["observed"])
+    w["parents"][v] = {p: round(rnd.choice([-1, 1]) * rnd.uniform(1.0, 2.5), 3) for p in w["parents"][v]}
+    w["bias"][v] = round(rnd.uniform(-0.5, 0.5), 3)
+    return w, v
+
+
+def foreign_base(base: int) -> int:
+    """The next base world after `base` with the same observed variables."""
+    names = world(base)["observed"]
+    return next(s for s in range(base + 1, base + 1000) if world(s)["observed"] == names)
 
 
 def learn(w: dict, seed: int, n_passive: int, n_design: int) -> CausalLayer:
@@ -65,98 +77,76 @@ def learn(w: dict, seed: int, n_passive: int, n_design: int) -> CausalLayer:
     return layer
 
 
-def learned_prior(family: str, past: range) -> EffectPrior:
-    prior = EffectPrior()
-    for seed in past:
-        w = family_world(seed, family)
-        prior.record(learn(w, seed, 1000, 400), w["observed"])
-    return prior
+class Unguarded(PopulationPrior):
+    def misfit(self, layer, variables):
+        return 1.0, {v: 1.0 for v in variables}
 
 
-class Trusted(EffectPrior):
-    """A prior used without the guard."""
-    def log_bayes_factor(self, stats):
-        return 1.0
+class Pooled(Unguarded):
+    """Complete pooling: one mechanism for all systems (no between-system variance)."""
+    def cell(self, v, parents, cfg):
+        key = ("cells", v, tuple(parents))
+        if key not in self._cache:
+            self._cache[key] = [layer._cells(layer._rows(v), parents) for layer in self.layers]
+        n = sum(c[0] for cells in self._cache[key] if (c := cells.get(cfg)))
+        k = sum(c[1] for cells in self._cache[key] if (c := cells.get(cfg)))
+        return (rate(k, n)[0], 0.0, rate(k, n)[1]) if n else None
 
 
-def trusted(prior: EffectPrior) -> Trusted:
-    t = Trusted(prior.q)
-    t.stats, t.tasks, t.weights = prior.stats, prior.tasks, prior.weights
-    return t
-
-
-def oracle_prior(family: str, seeds: range = range(900000, 900300)) -> Trusted:
-    """The family's true design-effect magnitudes of every ordered pair: a parent's effect averaged over the other
-    parents set at random (0 for every other pair), binned on the grid."""
-    counts = [1e-6] * len(GRID)
-    for seed in seeds:
-        w = family_world(seed, family)
-        tm, obs = TrueModel(w), w["observed"]
-        for y in obs:
-            ps = sorted(p for p in w["parents"][y] if p in obs)
-            for x in obs:
-                if x == y:
-                    continue
-                d = 0.0
-                if x in ps:
-                    rest = [p for p in ps if p != x]
-                    for bits in itertools.product((0, 1), repeat=len(rest)):
-                        cfg = dict(zip(rest, bits))
-                        d += tm.mechanism(y, ps, {**cfg, x: 1}) - tm.mechanism(y, ps, {**cfg, x: 0})
-                    d = abs(d) / 2 ** len(rest)
-                counts[min(len(GRID) - 1, round(d * 20))] += 1
-    prior = Trusted()
-    prior.weights, prior.tasks = [c / sum(counts) for c in counts], 1
-    return prior
-
-
-def run_task(seed: int, family: str, priors: dict, budgets=BUDGETS) -> dict:
-    w = family_world(seed, family)
-    obs, tm = w["observed"], TrueModel(w)
-    true_edges = {(p, v) for v in obs for p in w["parents"][v] if p in obs}
-    cases = [(v, sorted(p for p in w["parents"][v] if p in obs)) for v in obs]
-    cells = [(v, ps, dict(zip(ps, bits))) for v, ps in cases for bits in itertools.product((0, 1), repeat=len(ps))]
-    true_cells = [tm.mechanism(v, ps, cfg) for v, ps, cfg in cells]
-    queries = [({x: xv}, y) for x in obs for y in obs if x != y for xv in (0, 1)]
-    true_q = [truth_do(w, s, y) for s, y in queries]
-    arms = {"flat": None, "meta": priors["same"], "meta_unguarded": trusted(priors["same"]),
-            "mismatch": priors["other"], "mismatch_unguarded": trusted(priors["other"]), "oracle_prior": priors["oracle"]}
-    out = {}
-    for n_passive, n_design in budgets:
-        layer = learn(w, seed, n_passive, n_design)
+def run_population(base: int, spread_name: str, n_past: int = 20, budgets=BUDGETS, alpha: float = 0.01) -> dict:
+    spread = SPREAD[spread_name]
+    priors = {"meta": PopulationPrior(alpha), "meta_unguarded": Unguarded(), "pooled": Pooled()}
+    last = None
+    for i in range(n_past):
+        w = system(base, i, spread)
+        last = learn(w, base * 1000 + i, 1000, 400)
+        for p in priors.values():
+            p.record(last, w["observed"])
+    fb = foreign_base(base)
+    cw, changed_var = changed(base, 900, spread)
+    new = {"related": system(base, 800, spread), "changed": cw, "foreign": system(fb, 800, spread)}
+    out = {"base": base, "spread": spread_name, "foreign_base": fb, "changed_variable": changed_var, "kinds": {}}
+    for kind, w in new.items():
+        obs, tm = w["observed"], TrueModel(w)
+        true_edges = {(p, v) for v in obs for p in w["parents"][v] if p in obs}
+        cases = [(v, sorted(p for p in w["parents"][v] if p in obs)) for v in obs]
+        cells = [(v, ps, dict(zip(ps, bits))) for v, ps in cases for bits in itertools.product((0, 1), repeat=len(ps))]
+        true_cells = [tm.mechanism(v, ps, cfg) for v, ps, cfg in cells]
+        queries = [({x: xv}, y) for x in obs for y in obs if x != y for xv in (0, 1)]
+        true_q = [truth_do(w, s, y) for s, y in queries]
         res = {}
-        for arm, prior in arms.items():
-            layer.effect_prior, layer._fits, layer._graphs = prior, {}, {}
-            edges = set(layer.causal_graph(obs))
-            tp = len(edges & true_edges)
-            me = [abs(layer.mechanism(v, ps, cfg) - t) for (v, ps, cfg), t in zip(cells, true_cells)]
-            q = [abs(layer.simulate_do(s, y, obs) - t) for (s, y), t in zip(queries, true_q)]
-            res[arm] = {"edges": len(edges), "true_positive": tp, "false_claims": len(edges) - tp,
-                        "precision": round(tp / len(edges), 4) if edges else None, "recall": round(tp / len(true_edges), 4) if true_edges else None,
-                        "f1": round(2 * tp / (len(edges) + len(true_edges)), 4) if edges or true_edges else None,
-                        "mech_error": round(sum(me) / len(me), 5) if me else None, "mae_single": round(sum(q) / len(q), 5),
-                        "used_prior": bool(prior is not None and layer._meta_trusted())}
-        out[f"{n_passive},{n_design}"] = res
-    return {"seed": seed, "family": family, "n_true_edges": len(true_edges), "budgets": out}
+        for n_passive, n_design in budgets:
+            layer, arms = learn(w, base * 1000 + 800 + KINDS.index(kind), n_passive, n_design), {}
+            for arm in ("own", "single", "pooled", "meta", "meta_unguarded"):
+                layer.prior = last if arm == "single" else None
+                layer.population = priors.get(arm)
+                layer._fits, layer._graphs = {}, {}
+                edges = set(layer.causal_graph(obs))
+                tp = len(edges & true_edges)
+                me = [abs(layer.mechanism(v, ps, cfg) - t) for (v, ps, cfg), t in zip(cells, true_cells)]
+                q = [abs(layer.simulate_do(s, y, obs) - t) for (s, y), t in zip(queries, true_q)]
+                arms[arm] = {"mae_single": round(sum(q) / len(q), 5), "mech_error": round(sum(me) / len(me), 5) if me else None,
+                             "f1": round(2 * tp / (len(edges) + len(true_edges)), 4) if edges or true_edges else None,
+                             "false_claims": len(edges) - tp}
+                if arm == "meta":
+                    belongs, keep = layer._borrowing(sorted(obs))
+                    arms[arm].update(borrowed=belongs, kept_own=sorted(keep))
+            res[f"{n_passive},{n_design}"] = arms
+        out["kinds"][kind] = res
+    return out
 
 
 def main():
     out = Path(sys.argv[1])
     arg = lambda k, d: next((a.split("=", 1)[1] for a in sys.argv if a.startswith(f"--{k}=")), d)  # noqa: E731
-    a, b = (int(x) for x in arg("tasks", "0:1").split(":"))
-    family = arg("family", "standard")
-    pa, pb = (int(x) for x in arg("past", "50000:50020").split(":"))
+    a, b = (int(x) for x in arg("populations", "0:1").split(":"))
+    spread = arg("spread", "tight")
     budgets = tuple(tuple(int(x) for x in s.split(",")) for s in arg("budgets", ";".join(f"{p},{d}" for p, d in BUDGETS)).split(";"))
-    done = {json.loads(line)["seed"] for line in out.open()} if out.exists() else set()
-    if all(s in done for s in range(a, b)):
-        return
-    other = MISMATCH[family]
-    priors = {"same": learned_prior(family, range(pa, pb)), "other": learned_prior(other, range(pa + 10000, pb + 10000)),
-              "oracle": oracle_prior(family)}
+    done = {json.loads(line)["base"] for line in out.open()} if out.exists() else set()
     with out.open("a") as fh:
-        for seed in range(a, b):
-            if seed not in done:
-                fh.write(json.dumps(run_task(seed, family, priors, budgets)) + "\n")
+        for base in range(a, b):
+            if base not in done:
+                fh.write(json.dumps(run_population(base, spread, budgets=budgets, alpha=float(arg("alpha", "0.01")))) + "\n")
                 fh.flush()
 
 

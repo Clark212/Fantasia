@@ -1,0 +1,26 @@
+tight 10
+  related  100,40    borrowed 10  mae own 0.0744 single 0.0547 pooled 0.0521 meta 0.0507 ung 0.0507 | mech own 0.1766 meta 0.0634 ung 0.0634 | f1 own 0.000 meta 0.858 fc 0.00
+  related  200,80    borrowed 10  mae own 0.0626 single 0.0454 pooled 0.0452 meta 0.0403 ung 0.0403 | mech own 0.1164 meta 0.0588 ung 0.0588 | f1 own 0.000 meta 0.858 fc 0.00
+  related  400,160   borrowed  9  mae own 0.0597 single 0.0482 pooled 0.0394 meta 0.0400 ung 0.0374 | mech own 0.0595 meta 0.0481 ung 0.0493 | f1 own 0.205 meta 0.708 fc 0.30
+  related  1000,400  borrowed  9  mae own 0.0280 single 0.0271 pooled 0.0297 meta 0.0237 ung 0.0238 | mech own 0.0395 meta 0.0375 ung 0.0388 | f1 own 0.724 meta 0.896 fc 0.10
+  changed  100,40    borrowed  5  mae own 0.0776 single 0.0657 pooled 0.0624 meta 0.0638 ung 0.0627 | mech own 0.1934 meta 0.1184 ung 0.1082 | f1 own 0.000 meta 0.464 fc 0.00
+  changed  200,80    borrowed  4  mae own 0.0645 single 0.0520 pooled 0.0511 meta 0.0551 ung 0.0501 | mech own 0.1226 meta 0.1046 ung 0.1012 | f1 own 0.000 meta 0.390 fc 0.00
+  changed  400,160   borrowed  6  mae own 0.0534 single 0.0395 pooled 0.0424 meta 0.0429 ung 0.0389 | mech own 0.0544 meta 0.0478 ung 0.0809 | f1 own 0.239 meta 0.561 fc 0.20
+  changed  1000,400  borrowed  6  mae own 0.0213 single 0.0273 pooled 0.0355 meta 0.0222 ung 0.0304 | mech own 0.0342 meta 0.0347 ung 0.0669 | f1 own 0.884 meta 0.910 fc 0.10
+  foreign  100,40    borrowed  0  mae own 0.0704 single 0.0784 pooled 0.1099 meta 0.0704 ung 0.1079 | mech own 0.1807 meta 0.1807 ung 0.2289 | f1 own 0.000 meta 0.000 fc 0.00
+  foreign  200,80    borrowed  0  mae own 0.0607 single 0.0699 pooled 0.1016 meta 0.0607 ung 0.0956 | mech own 0.1136 meta 0.1136 ung 0.1898 | f1 own 0.000 meta 0.000 fc 0.00
+  foreign  400,160   borrowed  0  mae own 0.0495 single 0.0631 pooled 0.0952 meta 0.0495 ung 0.0870 | mech own 0.0658 meta 0.0658 ung 0.1580 | f1 own 0.287 meta 0.287 fc 0.10
+  foreign  1000,400  borrowed  0  mae own 0.0325 single 0.0415 pooled 0.0837 meta 0.0325 ung 0.0668 | mech own 0.0477 meta 0.0477 ung 0.1226 | f1 own 0.802 meta 0.802 fc 0.10
+loose 10
+  related  100,40    borrowed  9  mae own 0.0620 single 0.0632 pooled 0.0843 meta 0.0584 ung 0.0621 | mech own 0.1735 meta 0.1224 ung 0.1198 | f1 own 0.000 meta 0.701 fc 0.00
+  related  200,80    borrowed  9  mae own 0.0564 single 0.0530 pooled 0.0738 meta 0.0446 ung 0.0462 | mech own 0.1215 meta 0.0940 ung 0.0902 | f1 own 0.000 meta 0.679 fc 0.00
+  related  400,160   borrowed  9  mae own 0.0479 single 0.0439 pooled 0.0610 meta 0.0364 ung 0.0390 | mech own 0.0536 meta 0.0583 ung 0.0588 | f1 own 0.126 meta 0.711 fc 0.00
+  related  1000,400  borrowed  9  mae own 0.0229 single 0.0236 pooled 0.0464 meta 0.0216 ung 0.0218 | mech own 0.0365 meta 0.0423 ung 0.0433 | f1 own 0.741 meta 0.871 fc 0.00
+  changed  100,40    borrowed  5  mae own 0.0744 single 0.0692 pooled 0.0966 meta 0.0784 ung 0.0822 | mech own 0.1952 meta 0.1560 ung 0.1573 | f1 own 0.000 meta 0.398 fc 0.00
+  changed  200,80    borrowed  5  mae own 0.0660 single 0.0567 pooled 0.0785 meta 0.0619 ung 0.0608 | mech own 0.1227 meta 0.1133 ung 0.1160 | f1 own 0.000 meta 0.398 fc 0.00
+  changed  400,160   borrowed  4  mae own 0.0524 single 0.0453 pooled 0.0640 meta 0.0446 ung 0.0437 | mech own 0.0507 meta 0.0491 ung 0.0706 | f1 own 0.242 meta 0.465 fc 0.10
+  changed  1000,400  borrowed  5  mae own 0.0271 single 0.0287 pooled 0.0516 meta 0.0262 ung 0.0321 | mech own 0.0371 meta 0.0372 ung 0.0513 | f1 own 0.848 meta 0.864 fc 0.10
+  foreign  100,40    borrowed  3  mae own 0.0656 single 0.0794 pooled 0.1350 meta 0.0806 ung 0.1179 | mech own 0.1759 meta 0.2056 ung 0.2326 | f1 own 0.000 meta 0.057 fc 0.50
+  foreign  200,80    borrowed  2  mae own 0.0557 single 0.0726 pooled 0.1289 meta 0.0691 ung 0.1030 | mech own 0.1276 meta 0.1323 ung 0.1627 | f1 own 0.000 meta 0.033 fc 0.20
+  foreign  400,160   borrowed  2  mae own 0.0466 single 0.0631 pooled 0.1207 meta 0.0558 ung 0.0842 | mech own 0.0690 meta 0.0708 ung 0.0871 | f1 own 0.154 meta 0.187 fc 0.20
+  foreign  1000,400  borrowed  2  mae own 0.0277 single 0.0463 pooled 0.1022 meta 0.0277 ung 0.0495 | mech own 0.0444 meta 0.0456 ung 0.0610 | f1 own 0.680 meta 0.673 fc 0.20

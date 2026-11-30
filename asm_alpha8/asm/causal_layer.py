@@ -77,8 +77,8 @@ from typing import Any
 class CausalLayer:
     def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
                  prior_strength: float = 20.0, controlled: bool = False, mechanism_model: str = "table",
-                 interactions: bool = False, effect_prior=None) -> None:
-        self.effect_prior = effect_prior  # 0.6.0: an EffectPrior learned from earlier tasks (asm/meta_learning.py)
+                 interactions: bool = False, population=None) -> None:
+        self.population = population  # 0.6.0: a PopulationPrior learned from related systems (asm/meta_learning.py)
         self.interactions = bool(interactions)  # 0.5.7: interaction-sensitive direct-cause tests
         self._graphs: dict = {}  # (variables, records) -> causal_graph result
         if mechanism_model not in ("table", "logistic", "select", "fused"):
@@ -253,11 +253,6 @@ class CausalLayer:
 
     def _stratified(self, y: str, x: str, given: list[str]) -> tuple[float, float] | None:
         """(|pooled P(y=1 | x=1) - P(y=1 | x=0)| within strata of `given`, its half-width) from y's design records."""
-        stat = self.design_stat(y, x, given)
-        return None if stat is None else (stat[0], self._z(self.design) * stat[1])
-
-    def design_stat(self, y: str, x: str, given: list[str]) -> tuple[float, float] | None:
-        """(|pooled P(y=1 | x=1) - P(y=1 | x=0)| within strata of `given`, its standard error) from y's design records."""
         strata: dict[tuple, list] = defaultdict(lambda: [0, 0, 0, 0])  # n1, k1, n0, k0
         for setting, val in self.design_rows[y]:
             if x in setting and all(g in setting for g in given):
@@ -272,30 +267,14 @@ class CausalLayer:
                 p1, p0, w = (k1 + 1) / (n1 + 2), (k0 + 1) / (n0 + 2), n1 * n0 / (n1 + n0)
                 num, den = num + w * (p1 - p0), den + w
                 var += w * w * (p1 * (1 - p1) / (n1 + 2) + p0 * (1 - p0) / (n0 + 2))
-        return (abs(num / den), var ** 0.5 / den) if den else None
-
-    def _meta_trusted(self) -> bool:
-        """0.6.0: do this task's own contrasts favour the learned effect prior over a vague one?"""
-        key = ("meta", self.effect_prior.tasks, sum(self.design_n.values()))
-        if key not in self._fits:
-            stats = [st for y, rows in self.design_rows.items() for x in sorted({k for r, _ in rows for k in r} - {y})
-                     if (st := self.design_stat(y, x, [])) is not None]
-            self._fits[key] = bool(stats) and self.effect_prior.log_bayes_factor(stats) > 0
-        return self._fits[key]
+        return (abs(num / den), self._z(self.design) * var ** 0.5 / den) if den else None
 
     def direct_causes(self, y: str, candidates: list[str]) -> dict[str, str]:
         """For each candidate x: direct (randomized x shifts y), not_direct (confidently below `negligible`),
         undetermined, or untested. Controlled: re-tested within strata of y's direct causes until none is added."""
-        meta = self.effect_prior is not None and self.effect_prior.tasks and self._meta_trusted()
-
         def status(c):
-            if c is None:
-                return "untested"
-            if meta:  # 0.6.0: the learned prior's local false discovery rate instead of the Bonferroni test
-                found = self.effect_prior.p_effect(c[0], c[1] / self._z(self.design)) >= 1 - self.effect_prior.q
-            else:
-                found = c[0] - c[1] > 0
-            return "direct" if found else "not_direct" if c[0] + c[1] < self.negligible else "undetermined"
+            return "untested" if c is None else "direct" if c[0] - c[1] > 0 else \
+                "not_direct" if c[0] + c[1] < self.negligible else "undetermined"
         out = {x: status(self._contrast(self.design, y, x) if x != y else None) for x in candidates}
         while self.controlled:
             known = sorted(x for x, st in out.items() if st == "direct")
@@ -344,12 +323,15 @@ class CausalLayer:
         """The direct causal edges (x, y) found so far; with a transferred prior, its edges that this system's designs do
         not confidently reject are kept too."""
         key = (tuple(variables), sum(len(r) for r in self.design_rows.values()), len(self.passive_rows), id(self.prior),
-               id(self.effect_prior), self.effect_prior.tasks if self.effect_prior else 0)
+               id(self.population), self.population.tasks if self.population else 0)
         if key not in self._graphs:
             status = {y: self.direct_causes(y, variables) for y in variables}
             own = {(x, y) for y in variables for x, st in status[y].items() if st == "direct"}
             if self.prior is not None:
                 own |= {(x, y) for x, y in self.prior.causal_graph(variables) if status[y].get(x) != "not_direct"}
+            belongs, keep = self._borrowing(variables) if self.population is not None else (False, set())
+            if belongs:
+                own |= {(x, y) for x, y in self.population.consensus(variables) if y not in keep and status[y].get(x) != "not_direct"}
             self._graphs = {key: sorted(own)}
         return list(self._graphs[key])
 
@@ -417,7 +399,10 @@ class CausalLayer:
         for setting, val in rows:
             cell = cells[tuple(setting.get(p) for p in parents)]
             cell[0], cell[1] = cell[0] + val, cell[1] + 1
-        return lambda config: (lambda c: (c[0] + 2 * base) / (c[1] + 2))(cells.get(tuple(config.get(p) for p in parents), [0, 0]))
+        cell = lambda config: cells.get(tuple(config.get(p) for p in parents), [0, 0])  # noqa: E731
+        predict = lambda config: (cell(config)[0] + 2 * base) / (cell(config)[1] + 2)  # noqa: E731
+        predict.var = lambda config: (lambda m: max(m * (1 - m), 1e-3) / (cell(config)[1] + 2))(predict(config))  # 0.6.0
+        return predict
 
     @staticmethod
     def _logistic(rows: list, parents: list[str], l2: float = 1.0):
@@ -468,13 +453,15 @@ class CausalLayer:
         gaps = [(pd - pp) ** 2 - vd - vp for pd, vd, pp, vp in (parts(c) for c in cells.values() if c[0] and c[2])]
         bias2 = max(0.0, sum(gaps) / len(gaps)) if gaps else 0.25
 
-        def predict(config):
+        def combined(config):
             c = cells.get(tuple(config.get(p) for p in parents), [0, 0, 0, 0])
             pd, vd, pp, vp = parts(c)
             if not c[2]:
-                return pd
+                return pd, max(vd, 1e-9)
             wd, wp = 1 / max(vd, 1e-9), 1 / (vp + bias2)
-            return (wd * pd + wp * pp) / (wd + wp)
+            return (wd * pd + wp * pp) / (wd + wp), 1 / (wd + wp)
+        predict = lambda config: combined(config)[0]  # noqa: E731
+        predict.var = lambda config: combined(config)[1]  # 0.6.0: the estimate's variance
         return predict
 
     def _fit(self, v: str, parents: list[str]):
@@ -509,9 +496,33 @@ class CausalLayer:
         `mechanism_model`; v's passive frequency when it was never a target."""
         if self.prior is not None:
             return self._transferred(v, parents)(config)
-        if not self._rows(v):
-            return self._dist(self.marginal[v])[0].get(1, 0.5)
-        return self._fit(v, parents)(config)
+        fit = self._fit(v, parents) if self._rows(v) else None
+        own = fit(config) if fit else self._dist(self.marginal[v])[0].get(1, 0.5)
+        if self.population is None or not self.population.tasks:
+            return own
+        variables = sorted(set(self.marginal) | set(self.design_rows))
+        belongs, keep = self._borrowing(variables)
+        cfg = tuple(config.get(p) for p in parents)
+        pop = self.population.cell(v, parents, cfg) if belongs and v not in keep else None
+        if pop is None:
+            return own
+        if fit is not None and hasattr(fit, "var"):
+            var_own = fit.var(config)
+        else:
+            var_own = max(own * (1 - own), 1e-3) / (self._cells(self._rows(v), parents).get(cfg, [0, 0])[0] + 2)
+        var_pop = pop[1] + pop[2]
+        return (own / var_own + pop[0] / max(var_pop, 1e-9)) / (1 / var_own + 1 / max(var_pop, 1e-9))
+
+    def _borrowing(self, variables: list[str]) -> tuple[bool, set]:
+        """0.6.0: (does this system belong to the learned population?, the variables that keep their own estimate)."""
+        if not self.population.tasks:
+            return False, set(variables)
+        key = ("population", tuple(variables), self.population.tasks, sum(self.design_n.values()))
+        if key not in self._fits:
+            p_task, p_var = self.population.misfit(self, variables)
+            a = self.population.alpha
+            self._fits[key] = (p_task >= a, {v for v, p in p_var.items() if p < a})
+        return self._fits[key]
 
     def counterfactual(self, unit: dict, x: str, x_value: int, y: str, variables: list[str],
                        abduction: bool = True) -> float:

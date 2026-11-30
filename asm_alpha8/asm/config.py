@@ -351,6 +351,8 @@ class ASMConfig:
     causal_controlled: bool = False  # 0.5.3: stratify direct-cause tests on the causes already found
     causal_interactions: bool = False  # 0.5.7: interaction-sensitive direct-cause tests
     causal_mechanism: str = "table"  # 0.5.4: 'table' | 'logistic' | 'select' (cross-validated choice per variable)
+    # 0.6.0: learn a population prior from finished related systems (`new_causal_system`) and use it for the next one.
+    causal_meta_learning: bool = False
     # Honesty guard for ProcedureCortex predictions outside the evidence range: 'abstain' (default since DEV3.3) | 'discount' | 'off' (pre-DEV3.2 behaviour).
     procedure_extrapolation_guard: str = "abstain"
     procedure_extrapolation_confidence_cap: float = 0.5

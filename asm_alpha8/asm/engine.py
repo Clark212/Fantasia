@@ -45,6 +45,7 @@ from .procedure_cortex import ProcedureCortex
 from .proposal_contract import validate_proposal
 from .evidence_dependency import EvidenceDependencyModel
 from .causal_layer import CausalLayer
+from .meta_learning import PopulationPrior
 
 
 class ASMEngine:
@@ -306,10 +307,8 @@ class ASMEngine:
             drift_min_log_bayes_factor=self.cfg.adaptive_evidence_drift_min_log_bayes_factor,
             max_regimes_per_source=self.cfg.adaptive_evidence_max_regimes_per_source,
         )
-        self.causal = CausalLayer(min_support=self.cfg.causal_min_support, alpha=self.cfg.causal_alpha,
-                                  negligible=self.cfg.causal_negligible, prior_strength=self.cfg.causal_prior_strength,
-                                  controlled=self.cfg.causal_controlled, mechanism_model=self.cfg.causal_mechanism,
-                                  interactions=self.cfg.causal_interactions)
+        self.causal_population = PopulationPrior()  # 0.6.0: finished related systems
+        self.causal = self._new_causal_layer()
         self.evidence_lineage = EvidenceLineageGraph(
             max_nodes=self.cfg.evidence_lineage_max_nodes,
             max_roots_per_item=self.cfg.evidence_lineage_max_roots_per_item,
@@ -1044,6 +1043,21 @@ class ASMEngine:
     def plan_causal_intervention(self, effect: str, variables: list, max_vars: int = 1, desired: int = 1) -> tuple:
         """(the intervention on at most max_vars variables predicted to make effect most likely desired, that probability)."""
         return self.causal.plan(str(effect), list(variables), max_vars=max_vars, desired=desired)
+
+    def _new_causal_layer(self) -> CausalLayer:
+        return CausalLayer(min_support=self.cfg.causal_min_support, alpha=self.cfg.causal_alpha,
+                           negligible=self.cfg.causal_negligible, prior_strength=self.cfg.causal_prior_strength,
+                           controlled=self.cfg.causal_controlled, mechanism_model=self.cfg.causal_mechanism,
+                           interactions=self.cfg.causal_interactions,
+                           population=self.causal_population if self.cfg.causal_meta_learning else None)
+
+    # 0.6.0 Meta-Learning Foundation.
+    def new_causal_system(self, variables: list) -> None:
+        """Finish the current system and start learning a related one. With `causal_meta_learning`, the finished
+        system is first added to the population prior, which the new system then learns from."""
+        if self.cfg.causal_meta_learning:
+            self.causal_population.record(self.causal, list(variables))
+        self.causal = self._new_causal_layer()
 
     # 0.5.6 Causal Generalization.
     def transfer_causal_model(self, source) -> None:

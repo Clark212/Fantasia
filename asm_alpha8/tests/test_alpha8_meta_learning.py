@@ -1,0 +1,72 @@
+"""0.6.0 Meta-Learning Foundation: a population prior learned from related systems (asm/meta_learning.py)."""
+import random
+
+from asm.causal_layer import CausalLayer
+from asm.meta_learning import PopulationPrior, chi2_sf
+
+
+def system(p1: float, p0: float, seed: int, n_passive: int, n_design: int) -> CausalLayer:
+    """x -> y with P(y=1 | do x=1) = p1, P(y=1 | do x=0) = p0; x is randomized in the designs."""
+    rnd, layer = random.Random(seed), CausalLayer(controlled=True, mechanism_model="fused")
+    draw = lambda: (lambda x: {"x": x, "y": int(rnd.random() < (p1 if x else p0))})(int(rnd.random() < 0.5))  # noqa: E731
+    for _ in range(n_passive):
+        layer.observe(draw())
+    for i in range(n_design):
+        x = i % 2
+        layer.observe_design({"x": x}, {"y": int(rnd.random() < (p1 if x else p0))})
+    return layer
+
+
+def population(n: int = 8, spread: float = 0.03) -> PopulationPrior:
+    prior, rnd = PopulationPrior(), random.Random(0)
+    for i in range(n):
+        prior.record(system(0.85 + rnd.uniform(-spread, spread), 0.15 + rnd.uniform(-spread, spread), i, 400, 200), ["x", "y"])
+    return prior
+
+
+def test_pooling_learns_the_spread_between_systems():
+    assert PopulationPrior._pool([(0.5, 0.01)] * 6)[1] == 0.0
+    mean, tau2, var_mean = PopulationPrior._pool([(0.2, 0.001), (0.8, 0.001), (0.3, 0.001), (0.7, 0.001)])
+    assert abs(mean - 0.5) < 1e-9 and tau2 > 0.05 and var_mean > tau2 / 4 - 1e-9
+    assert chi2_sf(0.0, 3) > 0.99 and chi2_sf(30.0, 3) < 0.001
+
+
+def test_a_related_system_borrows_the_consensus_graph_and_mechanisms():
+    prior = population()
+    assert prior.consensus(["x", "y"]) == {("x", "y")}
+    own = system(0.85, 0.15, 99, 30, 10)  # too few records to find the edge alone
+    assert own.causal_graph(["x", "y"]) == []
+    meta = system(0.85, 0.15, 99, 30, 10)
+    meta.population = prior
+    assert meta._borrowing(["x", "y"])[0]
+    assert meta.causal_graph(["x", "y"]) == [("x", "y")]
+    err = lambda layer: abs(layer.mechanism("y", ["x"], {"x": 1}) - 0.85) + abs(layer.mechanism("y", ["x"], {"x": 0}) - 0.15)  # noqa: E731
+    assert err(meta) < err(own) and err(meta) < 0.1
+
+
+def test_a_variable_unlike_the_population_keeps_its_own_estimate():
+    foreign = system(0.15, 0.85, 99, 300, 100)  # the opposite effect
+    foreign.population = population()
+    assert "y" in foreign._borrowing(["x", "y"])[1]
+    assert abs(foreign.mechanism("y", ["x"], {"x": 1}) - 0.15) < 0.05 and abs(foreign.mechanism("y", ["x"], {"x": 0}) - 0.85) < 0.05
+
+
+def test_a_system_unlike_the_population_borrows_nothing():
+    rnd, prior = random.Random(1), population()
+    foreign = CausalLayer(controlled=True, mechanism_model="fused", population=prior)
+    for _ in range(300):  # x and y now agree only by chance, and x is mostly 0
+        foreign.observe({"x": int(rnd.random() < 0.1), "y": int(rnd.random() < 0.5)})
+    for i in range(10):
+        foreign.observe_design({"x": i % 2}, {"y": int(rnd.random() < 0.5)})
+    assert not foreign._borrowing(["x", "y"])[0]
+    assert foreign.causal_graph(["x", "y"]) == []
+
+
+def test_off_by_default_and_through_the_engine(tmp_path):
+    from asm import ASMConfig, ASMEngine
+    assert CausalLayer().population is None and ASMConfig().causal_meta_learning is False
+    e = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9, causal_meta_learning=True))
+    e.observe_design({"x": 1}, {"y": 1})
+    e.new_causal_system(["x", "y"])
+    assert e.causal_population.tasks == 1 and e.causal.population is e.causal_population and not e.causal.design_rows
+    e.close(save_snapshot=False)
