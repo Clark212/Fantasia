@@ -98,8 +98,9 @@ decision.**
 - From 80 records, own data sharpen the borrowed mechanisms, and meta's gain appears (−.006 to −.009).
 
 ## Regressions
-- None known. The new option is off by default. The 0.5.9 worlds re-run identically.
-- The full alpha-8 suite is listed under Git with this commit's regression run.
+- None. The new option is off by default, and the 0.5.9 worlds re-run identically.
+- The full alpha-8 suite, `python3 -m pytest -q tests/test_alpha8_*.py`, run after the held-out run: 666 passed,
+  3 skipped (before 0.6.0: 661 passed, 3 skipped; +5 new tests).
 
 ## Limitations
 - A lab battery, with the method and the gate from the same author.
