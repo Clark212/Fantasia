@@ -148,6 +148,11 @@ are**. The list is the long-range map:
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
 
+**0.5.8 reached (2026-11-30; gate G58 passed on 600 held-out streams; `asm_alpha8/STAGE5_CAUSAL_REVISION_0_5_8.md`):**
+- ASM detects that its world changed (per-variable change points) and revises by turning its older records into a
+  discounted prior.
+- Over all streams it beats keeping everything and a fixed forgetting window; 1 false alarm in 210 unchanged streams.
+
 **0.5.7 reached (2026-11-30; second attempt, gate G57b passed on 400 fresh worlds):**
 - Interaction-sensitive direct-cause tests (`causal_interactions`) closed the gap. The planner picks the truly best
   intervention in 86-90% of goals, beats correlation on single plans and ties it on joint ones.

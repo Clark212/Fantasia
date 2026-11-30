@@ -1,0 +1,27 @@
+{
+ "criteria": {
+  "additive:change:mae_single:beats_no_revision": true,
+  "additive:no_change:mae_single:beats_recent_only": true,
+  "additive:all:mae_single:beats_no_revision": true,
+  "additive:all:mae_single:not_worse_than_recent_only_by_0.005": true,
+  "additive:change:mae_joint:beats_no_revision": true,
+  "additive:no_change:mae_joint:beats_recent_only": true,
+  "additive:all:mae_joint:beats_no_revision": true,
+  "additive:all:mae_joint:not_worse_than_recent_only_by_0.005": true,
+  "additive:change:mech_changed:beats_no_revision": true,
+  "additive:change:mae_single:not_worse_than_oracle_time_by_0.01": true,
+  "additive:no_change:false_alarm_worlds<=10%": true,
+  "interaction:change:mae_single:beats_no_revision": true,
+  "interaction:no_change:mae_single:beats_recent_only": true,
+  "interaction:all:mae_single:beats_no_revision": true,
+  "interaction:all:mae_single:not_worse_than_recent_only_by_0.005": true,
+  "interaction:change:mae_joint:beats_no_revision": true,
+  "interaction:no_change:mae_joint:beats_recent_only": true,
+  "interaction:all:mae_joint:beats_no_revision": true,
+  "interaction:all:mae_joint:not_worse_than_recent_only_by_0.005": true,
+  "interaction:change:mech_changed:beats_no_revision": true,
+  "interaction:change:mae_single:not_worse_than_oracle_time_by_0.01": true,
+  "interaction:no_change:false_alarm_worlds<=10%": true
+ },
+ "passed": true
+}
