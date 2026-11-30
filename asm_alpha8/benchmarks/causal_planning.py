@@ -10,7 +10,8 @@ Planners (each picks the action its own estimate scores highest; ties go to fewe
   passive_model   PC's graph on 1400 passive records with passive tables, simulated (0.5.5's arm);
   correlation     P(y = desired | the action's values observed) on 1400 passive records;
   random          a uniformly random action.
-Usage: python benchmarks/causal_planning.py <out.jsonl> --worlds=a:b --family=additive|interaction
+--interaction-tests: the causal planner's layer uses 0.5.7's second-attempt interaction tests (`interactions=True`).
+Usage: python benchmarks/causal_planning.py <out.jsonl> --worlds=a:b --family=additive|interaction [--interaction-tests]
 """
 import itertools
 import json
@@ -34,7 +35,8 @@ def actions(obs: list, y: str, max_vars: int) -> list:
             for xs in itertools.combinations(others, k) for vals in itertools.product((0, 1), repeat=k)]
 
 
-def run_world(seed: int, family: str, n_goals: int = 3, n_passive: int = 1000, budget: int = 400, round_size: int = 20) -> dict:
+def run_world(seed: int, family: str, n_goals: int = 3, n_passive: int = 1000, budget: int = 400, round_size: int = 20,
+              interaction_tests: bool = False) -> dict:
     w = make_world(seed, family)
     obs = w["observed"]
     g = random.Random(seed * 7919 + 17)
@@ -42,7 +44,7 @@ def run_world(seed: int, family: str, n_goals: int = 3, n_passive: int = 1000, b
     estimators = {}
     for arm in ARMS:
         rnd, coin = random.Random(seed * 7919 + 1), random.Random(seed * 7919 + 3)
-        layer = CausalLayer(controlled=True, mechanism_model="fused") if arm == "causal" else CausalLayer()
+        layer = CausalLayer(controlled=True, mechanism_model="fused", interactions=interaction_tests) if arm == "causal" else CausalLayer()
         passive = [sample(w, rnd) for _ in range(n_passive)]
         for r in passive:
             layer.observe(r)
@@ -91,7 +93,7 @@ def run_world(seed: int, family: str, n_goals: int = 3, n_passive: int = 1000, b
                     est = est if desired == 1 else [1 - e for e in est]
                     i = max(range(len(cands)), key=lambda j: (est[j] - 1e-12 * j))  # first best = fewest variables, name order
                 out[arm][key].append(round(best - true[i], 5))
-    return {"world": w, "family": family, "goals": goals,
+    return {"world": w, "family": family, "goals": goals, "interaction_tests": interaction_tests,
             "arms": {arm: {k: round(sum(v) / len(v), 5) for k, v in d.items()} | {"per_goal": d} for arm, d in out.items()}}
 
 
@@ -104,7 +106,7 @@ def main():
     with out.open("a") as fh:
         for seed in range(a, b):
             if seed not in done:
-                fh.write(json.dumps(run_world(seed, family)) + "\n")
+                fh.write(json.dumps(run_world(seed, family, interaction_tests="--interaction-tests" in sys.argv)) + "\n")
                 fh.flush()
 
 

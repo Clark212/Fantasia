@@ -50,6 +50,11 @@ transfer, and changed ones are re-learned from the new system's data.
 
 0.5.7 Causal Planning: `plan` chooses the intervention on at most `max_vars` other variables that the world model
 predicts makes y most likely to take the desired value (ties: fewer variables, then name order).
+
+0.5.7 (second attempt) interaction tests (`interactions=True`, binary variables): a candidate x not yet shown direct
+is also tested within the two strata of every other randomized variable z, with the sum of the two squared
+standardized differences (chi-square, 2 degrees of freedom, so the p-value is exp(-stat/2)), Bonferroni over the z
+and the pairs. An effect that changes sign across z (an interaction) cancels in the pooled tests but not here.
 """
 from __future__ import annotations
 
@@ -62,7 +67,10 @@ from typing import Any
 
 class CausalLayer:
     def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
-                 prior_strength: float = 20.0, controlled: bool = False, mechanism_model: str = "table") -> None:
+                 prior_strength: float = 20.0, controlled: bool = False, mechanism_model: str = "table",
+                 interactions: bool = False) -> None:
+        self.interactions = bool(interactions)  # 0.5.7: interaction-sensitive direct-cause tests
+        self._graphs: dict = {}  # (variables, records) -> causal_graph result
         if mechanism_model not in ("table", "logistic", "select", "fused"):
             raise ValueError("mechanism_model must be 'table', 'logistic', 'select' or 'fused'")
         self.mechanism_model = mechanism_model  # 0.5.4
@@ -194,7 +202,32 @@ class CausalLayer:
             out.update({x: st for x, st in redo.items() if st != "untested"})  # too sparse to stratify: keep the status
             if not any(st == "direct" for st in redo.values()):
                 break
+        if self.interactions:
+            m = max(1, len({(a, b) for (a, _, b) in self.design}))
+            for x, st in out.items():
+                if st in ("undetermined", "not_direct") and self._interaction_p(y, x, candidates) * m < self.alpha:
+                    out[x] = "direct"
         return out
+
+    def _interaction_p(self, y: str, x: str, candidates: list[str]) -> float:
+        """Bonferroni-adjusted (over z) p-value that x shifts y within some z's strata (non-cancelling statistic)."""
+        zs = [z for z in candidates if z not in (x, y)]
+        best = 1.0
+        for z in zs:
+            cells = {0: [0, 0, 0, 0], 1: [0, 0, 0, 0]}  # per z value: n1, k1, n0, k0
+            for st, val in self.design_rows[y]:
+                if x in st and st.get(z) in (0, 1):
+                    c = cells[st[z]]
+                    c[0 if st[x] else 2] += 1
+                    c[1 if st[x] else 3] += int(val == 1)
+            if any(c[0] < 5 or c[2] < 5 for c in cells.values()):
+                continue
+            stat = 0.0
+            for n1, k1, n0, k0 in cells.values():
+                p1, p0 = (k1 + 1) / (n1 + 2), (k0 + 1) / (n0 + 2)
+                stat += (p1 - p0) ** 2 / (p1 * (1 - p1) / (n1 + 2) + p0 * (1 - p0) / (n0 + 2))
+            best = min(best, math.exp(-stat / 2) * len(zs))
+        return best
 
     @staticmethod
     def assignments(randomized: list[str], n: int, rnd) -> list[dict]:
@@ -209,11 +242,14 @@ class CausalLayer:
     def causal_graph(self, variables: list[str]) -> list[tuple[str, str]]:
         """The direct causal edges (x, y) found so far; with a transferred prior, its edges that this system's designs do
         not confidently reject are kept too."""
-        status = {y: self.direct_causes(y, variables) for y in variables}
-        own = {(x, y) for y in variables for x, st in status[y].items() if st == "direct"}
-        if self.prior is not None:
-            own |= {(x, y) for x, y in self.prior.causal_graph(variables) if status[y].get(x) != "not_direct"}
-        return sorted(own)
+        key = (tuple(variables), sum(len(r) for r in self.design_rows.values()), len(self.passive_rows), id(self.prior))
+        if key not in self._graphs:
+            status = {y: self.direct_causes(y, variables) for y in variables}
+            own = {(x, y) for y in variables for x, st in status[y].items() if st == "direct"}
+            if self.prior is not None:
+                own |= {(x, y) for x, y in self.prior.causal_graph(variables) if status[y].get(x) != "not_direct"}
+            self._graphs = {key: sorted(own)}
+        return list(self._graphs[key])
 
     def transfer_from(self, source: CausalLayer) -> None:
         """Start from a related system's causal model (0.5.6)."""

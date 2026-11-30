@@ -243,3 +243,16 @@ def test_planning_picks_the_causal_lever_not_the_correlated_one():
     setting, p = c.plan("y", names, max_vars=1)
     assert setting == {"m": 1} and abs(p - 0.8) < 0.06  # truth: P(y=1 | do m=1) = .3 + .5 = .8
     assert c.p_see("y", "x", 1)[0][1] > c.p_see("y", "m", 1)[0][1] - 0.05  # x looks about as good to correlation
+
+
+def test_interaction_tests_find_causes_whose_average_effect_cancels():
+    """y = a XOR b (with noise): neither a nor b moves y on average, so pooled tests miss both; the within-stratum
+    test finds both, and an unrelated randomized c stays out."""
+    rnd, coin = random.Random(31), random.Random(32)
+    plain, inter = CausalLayer(controlled=True), CausalLayer(controlled=True, interactions=True)
+    for st in CausalLayer.assignments(["a", "b", "c"], 400, coin):
+        y = int(rnd.random() < (0.85 if st["a"] != st["b"] else 0.15))
+        for c in (plain, inter):
+            c.observe_design(st, {"y": y})
+    assert plain.direct_causes("y", ["a", "b", "c"])["a"] != "direct"
+    assert {k for k, v in inter.direct_causes("y", ["a", "b", "c"]).items() if v == "direct"} == {"a", "b"}
