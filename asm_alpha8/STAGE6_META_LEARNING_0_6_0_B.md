@@ -88,7 +88,7 @@
 
 ## Regressions
 - None in ASM's behaviour: the new options are off by default, and the earlier runs' ASM arms reproduce.
-- The full alpha-8 suite after the run: recorded in CLAUDE.md with this commit (666 + 1 new test).
+- The full alpha-8 suite after the run (`python3 -m pytest -q tests/test_alpha8_*.py`): 667 passed, 3 skipped (+1 new test).
 
 ## Limitations
 - A lab battery, with the populations, method and gate from one author. The fix was developed on G60's held-out
