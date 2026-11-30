@@ -435,10 +435,11 @@ class CausalLayer:
                 break
         return lambda config: sig(w[0] + sum(wp * (2.0 * config[p] - 1) for wp, p in zip(w[1:], parents)))
 
-    def _fused(self, design: list, passive: list, parents: list[str]):
+    def _fused(self, design: list, passive: list, parents: list[str], bias_prior: float | None = None):
         """Per parent configuration: the design frequency (unbiased; smoothed as by `_table`) and the passive one
         (precise, but biased when v and its parents are confounded), combined by precision, with the passive variance
-        inflated by the bias the two show across configurations (mean squared difference beyond sampling noise)."""
+        inflated by the bias the two show across configurations (mean squared difference beyond sampling noise).
+        0.6.0 b: `bias_prior`, the squared bias learned from related systems, counts as one gap per configuration."""
         base = (sum(val for _, val in design) + 1) / (len(design) + 2)
         cells: dict[tuple, list] = defaultdict(lambda: [0, 0, 0, 0])  # design n, k; passive n, k
         for i, rows in enumerate((design, passive)):
@@ -451,7 +452,12 @@ class CausalLayer:
             pd, pp = (c[1] + 2 * base) / (c[0] + 2), (c[3] + 1) / (c[2] + 2)
             return pd, pd * (1 - pd) / (c[0] + 2), pp, pp * (1 - pp) / (c[2] + 2)
         gaps = [(pd - pp) ** 2 - vd - vp for pd, vd, pp, vp in (parts(c) for c in cells.values() if c[0] and c[2])]
-        bias2 = max(0.0, sum(gaps) / len(gaps)) if gaps else 0.25
+        if bias_prior is not None:
+            k = 2 ** len(parents)
+            bias2 = max(0.0, (sum(gaps) + k * bias_prior) / (len(gaps) + k))
+        else:
+            bias2 = max(0.0, sum(gaps) / len(gaps)) if gaps else 0.25
+        predict_gaps = gaps
 
         def combined(config):
             c = cells.get(tuple(config.get(p) for p in parents), [0, 0, 0, 0])
@@ -462,18 +468,20 @@ class CausalLayer:
             return (wd * pd + wp * pp) / (wd + wp), 1 / (wd + wp)
         predict = lambda config: combined(config)[0]  # noqa: E731
         predict.var = lambda config: combined(config)[1]  # 0.6.0: the estimate's variance
+        predict.gaps = predict_gaps  # 0.6.0 b: what related systems learn about this system's passive bias
         return predict
 
     def _fit(self, v: str, parents: list[str]):
         key = (v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows) if self.mechanism_model == "fused" else 0,
-               self.since.get(v))
+               self.since.get(v), self.population.tasks if self.population else 0)
         if key not in self._fits:
             rows = self._rows(v)
             kind = self.mechanism_model
             full = [(st, val) for st, val in rows if all(p in st for p in parents)]
             if kind == "fused":
                 passive = [(r, r[v]) for r in self._passive_since(self.since.get(v)) if v in r and all(p in r for p in parents)]
-                self._fits[key] = self._fused(full, passive, parents) if full else self._table(rows, parents)
+                prior = self._bias_prior(v, parents)
+                self._fits[key] = self._fused(full, passive, parents, prior) if full or prior is not None else self._table(rows, parents)
                 return self._fits[key]
             if kind == "select" and len(full) >= 10:
                 def cv(k):
@@ -496,7 +504,7 @@ class CausalLayer:
         `mechanism_model`; v's passive frequency when it was never a target."""
         if self.prior is not None:
             return self._transferred(v, parents)(config)
-        fit = self._fit(v, parents) if self._rows(v) else None
+        fit = self._fit(v, parents) if self._rows(v) or self._bias_prior(v, parents) is not None else None
         own = fit(config) if fit else self._dist(self.marginal[v])[0].get(1, 0.5)
         if self.population is None or not self.population.tasks:
             return own
@@ -512,6 +520,13 @@ class CausalLayer:
             var_own = max(own * (1 - own), 1e-3) / (self._cells(self._rows(v), parents).get(cfg, [0, 0])[0] + 2)
         var_pop = pop[1] + pop[2]
         return (own / var_own + pop[0] / max(var_pop, 1e-9)) / (1 / var_own + 1 / max(var_pop, 1e-9))
+
+    def _bias_prior(self, v: str, parents: list[str]) -> float | None:
+        """0.6.0 b: the passive data's squared bias for v, learned from related systems (fused mechanisms only)."""
+        if self.population is None or not self.population.bias_prior or self.mechanism_model != "fused" or not parents:
+            return None
+        belongs, keep = self._borrowing(sorted(set(self.marginal) | set(self.design_rows)))
+        return self.population.passive_bias(v, parents) if belongs and v not in keep else None
 
     def _borrowing(self, variables: list[str]) -> tuple[bool, set]:
         """0.6.0: (does this system belong to the learned population?, the variables that keep their own estimate)."""

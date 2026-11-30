@@ -1,7 +1,8 @@
-"""Summarise meta_learning.py runs and evaluate gate G60 (benchmarks/preregistration/meta_learning_study.md).
+"""Summarise meta_learning.py runs and evaluate gate G60 (benchmarks/preregistration/meta_learning_study.md) or, with
+--gate-v2, G60b (benchmarks/preregistration/meta_learning_v2_study.md).
 Per spread, kind of new system, budget and arm: mean mae_single, mech_error, F1, false claims, and how often meta
 borrowed. Paired differences are over populations, with 95% bootstrap intervals (10,000 resamples, seed 0).
-Usage: python benchmarks/meta_learning_analyze.py <run.jsonl> [...] [--gate] [--json=<out.json>]
+Usage: python benchmarks/meta_learning_analyze.py <run.jsonl> [...] [--gate] [--gate-v2] [--json=<out.json>]
 """
 import json
 import random
@@ -9,7 +10,7 @@ import sys
 from pathlib import Path
 
 SMALL, LARGE = ("100,40", "200,80", "400,160"), "1000,400"
-ARMS = ("own", "single", "pooled", "meta", "meta_unguarded")
+ARMS = ("own", "single", "pooled", "meta", "meta_unguarded", "meta_g60")
 
 
 def interval(xs: list, n: int = 10000) -> list:
@@ -28,13 +29,15 @@ def summarise(recs: list) -> dict:
     for spread in sorted({r["spread"] for r in recs}):
         rs = [r for r in recs if r["spread"] == spread]
         out[spread] = {"populations": len(rs)}
+        first = next(iter(next(iter(rs[0]["kinds"].values())).values()))
+        arms = [a for a in ARMS if a in first]
         for kind in rs[0]["kinds"]:
             for b in rs[0]["kinds"][kind]:
                 cell = [r["kinds"][kind][b] for r in rs]
-                s = {a: {m: mean([c[a][m] for c in cell]) for m in ("mae_single", "mech_error", "f1", "false_claims")} for a in ARMS}
+                s = {a: {m: mean([c[a][m] for c in cell]) for m in ("mae_single", "mech_error", "f1", "false_claims")} for a in arms}
                 s["meta_borrowed"] = sum(c["meta"]["borrowed"] for c in cell)
                 s["meta_minus"] = {}
-                for a in ARMS:
+                for a in arms:
                     if a != "meta":
                         d = [c["meta"]["mae_single"] - c[a]["mae_single"] for c in cell]
                         s["meta_minus"][a] = {"mean": mean(d), "ci95": interval(d)}
@@ -62,6 +65,16 @@ def gate_g60(res: dict) -> dict:
     return {"criteria": c, "passed": all(c.values()), "met": sum(c.values()), "of": len(c)}
 
 
+def gate_g60b(res: dict) -> dict:
+    """G60b: G60's 49 criteria unchanged, plus the learned passive bias contributing (E)."""
+    g = gate_g60(res)
+    c = dict(g["criteria"])
+    for sp in ("tight", "loose"):
+        d = res[sp]["related 100,40"]["meta_minus"]["meta_g60"]
+        c[f"E_{sp}_related_100,40_vs_g60"] = d["ci95"][1] < 0 if sp == "loose" else d["mean"] <= 0.002
+    return {"criteria": c, "passed": all(c.values()), "met": sum(c.values()), "of": len(c)}
+
+
 def main():
     recs = [json.loads(line) for f in sys.argv[1:] if not f.startswith("--") for line in Path(f).open() if line.strip()]
     res = summarise(recs)
@@ -69,6 +82,9 @@ def main():
     if "--gate" in sys.argv:
         res["gate_g60"] = gate_g60(res)
         print(json.dumps(res["gate_g60"], indent=1), file=sys.stderr)
+    if "--gate-v2" in sys.argv:
+        res["gate_g60b"] = gate_g60b(res)
+        print(json.dumps(res["gate_g60b"], indent=1), file=sys.stderr)
     target = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--json=")), None)
     if target:
         Path(target).write_text(json.dumps(res, indent=1) + "\n")

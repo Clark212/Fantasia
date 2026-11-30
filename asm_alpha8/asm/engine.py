@@ -307,7 +307,7 @@ class ASMEngine:
             drift_min_log_bayes_factor=self.cfg.adaptive_evidence_drift_min_log_bayes_factor,
             max_regimes_per_source=self.cfg.adaptive_evidence_max_regimes_per_source,
         )
-        self.causal_population = PopulationPrior()  # 0.6.0: finished related systems
+        self.causal_population = PopulationPrior(bias_prior=self.cfg.causal_meta_passive_bias)  # 0.6.0: finished related systems
         self.causal = self._new_causal_layer()
         self.evidence_lineage = EvidenceLineageGraph(
             max_nodes=self.cfg.evidence_lineage_max_nodes,

@@ -62,6 +62,21 @@ def test_a_system_unlike_the_population_borrows_nothing():
     assert foreign.causal_graph(["x", "y"]) == []
 
 
+def test_the_learned_passive_bias_lets_a_new_system_trust_its_passive_data():
+    """0.6.0 b: y was never a design target in the new system, so it cannot tell whether its passive data are biased;
+    the related systems have shown that they are not (no hidden confounder), and the new mechanism differs."""
+    plain, learned = population(spread=0.1), PopulationPrior(bias_prior=True)
+    learned.layers = plain.layers
+    assert learned.passive_bias("y", ["x"]) < 0.01
+    new = system(0.75, 0.25, 99, 300, 0)
+    err = {}
+    for name, prior in (("plain", plain), ("learned", learned)):
+        new.population, new._fits = prior, {}
+        err[name] = abs(new.mechanism("y", ["x"], {"x": 1}) - 0.75) + abs(new.mechanism("y", ["x"], {"x": 0}) - 0.25)
+    assert err["learned"] < err["plain"] - 0.05
+    assert PopulationPrior().bias_prior is False
+
+
 def test_off_by_default_and_through_the_engine(tmp_path):
     from asm import ASMConfig, ASMEngine
     assert CausalLayer().population is None and ASMConfig().causal_meta_learning is False

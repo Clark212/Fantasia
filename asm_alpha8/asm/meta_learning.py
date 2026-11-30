@@ -35,8 +35,9 @@ def rate(k: int, n: int) -> tuple[float, float]:
 
 
 class PopulationPrior:
-    def __init__(self, alpha: float = 0.01) -> None:
+    def __init__(self, alpha: float = 0.01, bias_prior: bool = False) -> None:
         self.alpha = float(alpha)
+        self.bias_prior = bool(bias_prior)  # 0.6.0 b: also learn how biased each variable's passive data are
         self.layers: list = []  # the finished tasks' causal layers
         self._cache: dict = {}
 
@@ -79,6 +80,19 @@ class PopulationPrior:
             self._cache[key] = [layer._cells(layer._rows(v), parents) for layer in self.layers]
         obs = [rate(c[1], c[0]) for cells in self._cache[key] if (c := cells.get(cfg)) and c[0]]
         return self._pool(obs) if obs else None
+
+    def passive_bias(self, v: str, parents: list[str]) -> float | None:
+        """The squared bias of v's passive frequencies against its designs, pooled over the earlier systems' gaps."""
+        key = ("bias", v, tuple(parents))
+        if key not in self._cache:
+            gaps = []
+            for layer in self.layers:
+                design = [(st, val) for st, val in layer._rows(v) if all(p in st for p in parents)]
+                passive = [(r, r[v]) for r in layer.passive_rows if v in r and all(p in r for p in parents)]
+                if design and passive:
+                    gaps += layer._fused(design, passive, parents).gaps
+            self._cache[key] = max(0.0, sum(gaps) / len(gaps)) if gaps else None
+        return self._cache[key]
 
     @staticmethod
     def _passive(layer, variables: list[str]) -> dict:

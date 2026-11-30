@@ -13,8 +13,10 @@ The same data are scored under each arm:
   own             no prior (ASM as before);
   single          0.5.6's transfer from the most recent earlier system;
   pooled          complete pooling: the population's mean as if every system were the same (no spread, no guard);
-  meta            the learned population prior: random-effects mechanisms, consensus graph, guards;
-  meta_unguarded  the same prior without its guards.
+  meta            the learned population prior: random-effects mechanisms, consensus graph, guards, and (0.6.0 b)
+                  each variable's passive-data bias learned from the earlier systems;
+  meta_unguarded  the same prior without its guards;
+  meta_g60        G60's prior (0.6.0's first attempt): without the learned passive bias.
 Scores: mae_single (0.5.5's intervention queries through the learned world model, every ordered pair and both
 values); mech_error (|learned - true P(v=1 | do(true observed parents))| over every cell, as 0.5.4); the learned graph
 against the true observed edges (F1, false claims).
@@ -95,7 +97,8 @@ class Pooled(Unguarded):
 
 def run_population(base: int, spread_name: str, n_past: int = 20, budgets=BUDGETS, alpha: float = 0.01) -> dict:
     spread = SPREAD[spread_name]
-    priors = {"meta": PopulationPrior(alpha), "meta_unguarded": Unguarded(), "pooled": Pooled()}
+    priors = {"meta": PopulationPrior(alpha, bias_prior=True), "meta_unguarded": Unguarded(bias_prior=True), "pooled": Pooled(),
+              "meta_g60": PopulationPrior(alpha)}
     last = None
     for i in range(n_past):
         w = system(base, i, spread)
@@ -117,7 +120,7 @@ def run_population(base: int, spread_name: str, n_past: int = 20, budgets=BUDGET
         res = {}
         for n_passive, n_design in budgets:
             layer, arms = learn(w, base * 1000 + 800 + KINDS.index(kind), n_passive, n_design), {}
-            for arm in ("own", "single", "pooled", "meta", "meta_unguarded"):
+            for arm in ("own", "single", "pooled", "meta", "meta_unguarded", "meta_g60"):
                 layer.prior = last if arm == "single" else None
                 layer.population = priors.get(arm)
                 layer._fits, layer._graphs = {}, {}
