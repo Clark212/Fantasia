@@ -78,3 +78,26 @@ def test_planner_prunes_actions_predicted_to_change_nothing(tmp_path, prune):
     assert (r["noops_pruned"] > 0) == prune
     assert ASMConfig().belief_planner_prune_noops is False
     e.close(save_snapshot=False)
+
+
+@pytest.mark.parametrize("consistency", [False, True])
+def test_backoff_does_not_override_the_inputs_own_consistent_evidence(tmp_path, consistency):
+    """Third 0.4.9 attempt (`transition_backoff_consistency`): door A's 4 own observations all reached the goal, but the
+    only well-supported projection drops the door and mostly predicts the hazard. Without the check the back-off wins."""
+    e = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9, transition_sparse_backoff=True,
+                                                      transition_backoff_consistency=consistency))
+    learn = lambda door, out: e.learn_world_transition("m", entity_id="x", state={"loc": "hall", "door": door},  # noqa: E731
+                                                       action="walk", after_state={"loc": out})
+    for door in "BCDE":
+        for _ in range(4):
+            learn(door, "hazard")
+    for _ in range(4):
+        learn("A", "goal")
+    d = e.transition_mechanisms.predict_distribution_simulated("m", entity_id="x", state={"loc": "hall", "door": "A"}, action="walk")
+    top = d["outcomes"][0]
+    assert d["probability_source"] == "empirical_backoff" and not d["calibrated"]
+    assert (top["predicted_state"] == {"loc": "goal"}) == consistency
+    if consistency:
+        assert top["probability"] == pytest.approx(0.8) and d["unknown_probability"] == pytest.approx(0.2)
+    assert ASMConfig().transition_backoff_consistency is False
+    e.close(save_snapshot=False)

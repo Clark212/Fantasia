@@ -14,11 +14,13 @@ world, re-planning after each observation (receding horizon: a safe first step, 
 the whole policy misses the planner's thresholds; a risky one only when a policy meets them). Every arm's planner
 skips actions it predicts change nothing (`belief_planner_prune_noops`) and may expand 1024 nodes (default 256:
 too few for two-step worlds).
-Arms: full; full_no_backoff (full without the closure fix `transition_sparse_backoff`); no_reliability (sources'
-reliability not learned: one supplied prior); no_dependency (redundancy not learned); no_probe (planning without the
-probe); no_planning (act on the most likely door); oracle (true parameters, same planner). Every arm but
-full_no_backoff runs with the fix.
+Arms: full; full_g49b (full without the third attempt's `transition_backoff_consistency`, i.e. G49b's full);
+full_no_backoff (full without the closure fix `transition_sparse_backoff`); no_reliability (sources' reliability not
+learned: one supplied prior); no_dependency (redundancy not learned); no_probe (planning without the probe);
+no_planning (act on the most likely door); oracle (true parameters, same planner). Every other arm runs with both
+fixes.
 Usage: python benchmarks/stage4_closure.py <out.jsonl> --worlds=a:b [--structure=k,steps] [--train=N] [--test=M]
+       [--arms=a,b,...] (development only: a subset of the arms)
 """
 import json
 import os
@@ -34,7 +36,7 @@ sys.path.insert(0, str(ROOT))
 from asm import ASMConfig, ASMEngine  # noqa: E402
 from asm.planning import DiscreteBeliefState  # noqa: E402
 
-ARMS = ("full", "full_no_backoff", "no_reliability", "no_dependency", "no_probe", "no_planning", "oracle")
+ARMS = ("full", "full_g49b", "full_no_backoff", "no_reliability", "no_dependency", "no_probe", "no_planning", "oracle")
 PRIOR_RELIABILITY = 0.75  # what an arm that does not learn reliability is told about every source
 MAX_STEPS = 6
 GOAL, AVOID = {"loc": "goal"}, {"loc": "hazard"}
@@ -197,11 +199,12 @@ def act(e: ASMEngine, w: dict, h: str, belief: DiscreteBeliefState, arm: str, rn
     return {"outcome": "timeout", "probes": probes}
 
 
-def run_world(seed: int, n_train: int, n_test: int, k: int = 2, steps: int = 1) -> dict:
+def run_world(seed: int, n_train: int, n_test: int, k: int = 2, steps: int = 1, arms: tuple = ARMS) -> dict:
     w, out = world(seed, k, steps), {}
-    for arm in ARMS:
+    for arm in arms:
         rnd = random.Random(seed * 1000 + 7)  # the same training draws for every arm
         cfg = ASMConfig(snapshot_every_events=10 ** 9, transition_sparse_backoff=arm != "full_no_backoff",
+                        transition_backoff_consistency=arm not in ("full_g49b", "full_no_backoff"),
                         belief_planner_prune_noops=True, belief_planner_max_expansions=1024)
         with tempfile.TemporaryDirectory() as td:
             e = ASMEngine(Path(td) / "w.db", config=cfg)
@@ -228,12 +231,13 @@ def main():
     a, b = (int(x) for x in arg("worlds", "0:1").split(":"))
     k, steps = (int(x) for x in arg("structure", "2,1").split(","))
     n_train, n_test = int(arg("train", "300")), int(arg("test", "100"))
+    arms = tuple(arg("arms", ",".join(ARMS)).split(","))
     done = {json.loads(line)["world"]["seed"] for line in out.open()} if out.exists() else set()  # resume
     with out.open("a") as fh:
         for seed in range(a, b):
             if seed in done:
                 continue
-            rec = run_world(seed, n_train, n_test, k, steps)
+            rec = run_world(seed, n_train, n_test, k, steps, arms)
             fh.write(json.dumps(rec) + "\n")
             fh.flush()
             print(json.dumps({"seed": seed} | {arm: (v["goal"], v["hazard"], v["probes"]) for arm, v in rec["arms"].items()}), flush=True)

@@ -223,6 +223,9 @@ class ASMConfig:
     # 0.4.9 closure fix, opt-in: sparse inputs back off to the most specific recorded projection with enough support
     # (TransitionMechanism._backoff_distribution) instead of the capped neural guess.
     transition_sparse_backoff: bool = False
+    # Third 0.4.9 attempt, opt-in: skip a back-off projection that the input's own observations contradict; with none
+    # left, use the input's own counts (TransitionMechanism._backoff_distribution).
+    transition_backoff_consistency: bool = False
     # v0.3.0-alpha.12: bounded sparse-retained-feature projection search for
     # rules hidden behind many visible nuisance dimensions.
     transition_abstraction_sparse_enabled: bool = True

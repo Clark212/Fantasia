@@ -96,6 +96,7 @@ class LocalRecurrentTransitionMechanism:
         abstraction_max_candidates: int = 2048,
         abstraction_exception_limit: int = 512,
         sparse_backoff: bool = False,
+        backoff_consistency: bool = False,
     ):
         if torch is None:
             raise RuntimeError("PyTorch is required for recurrent transition mechanisms")
@@ -207,6 +208,7 @@ class LocalRecurrentTransitionMechanism:
         self.abstraction_max_candidates = max(64, int(abstraction_max_candidates))
         self.abstraction_exception_limit = max(16, int(abstraction_exception_limit))
         self.sparse_backoff = bool(sparse_backoff)
+        self.backoff_consistency = bool(backoff_consistency)
         self.abstraction_stats: dict[str, dict[str, Any]] = {}
         # Alpha.12 candidate-pressure hardening. Once the validated-candidate
         # table is full, unseen one-off projections enter a tiny FIFO pending
@@ -340,23 +342,28 @@ class LocalRecurrentTransitionMechanism:
         specific recorded projection (same action and dt, fewer visible features) that has at least `required`
         observations, with the same unit pseudo-count for unseen outcomes as the exact path. Among equally specific
         projections, the one under which the input's own few observations are most likely wins (a projection that
-        drops a feature the outcome depends on explains them worst), then the best supported."""
-        own = self.conditional_outcome_support.get(self._input_signature(state, action, neighborhood, dt), {})
-        best = None
+        drops a feature the outcome depends on explains them worst), then the best supported.
+        With `backoff_consistency` (third 0.4.9 attempt), a projection that the input's own observations contradict
+        (likelihood-ratio G above 3.84 against their own frequencies) is skipped, and when none is left the input's own
+        counts are used, however few."""
+        own = {int(k): int(v) for k, v in self.conditional_outcome_support.get(
+            self._input_signature(state, action, neighborhood, dt), {}).items() if int(v) > 0}
+        n_own, best = sum(own.values()), None
         for key, dropped in self._abstraction_candidates(state, action, neighborhood, dt):
             counts = {int(k): int(v) for k, v in (self.abstraction_stats.get(key) or {}).get("counts", {}).items()
                       if int(v) > 0 and int(k) in self.slot_to_outcome}
             support = sum(counts.values())
             if support < required:
                 continue
-            fit = sum(int(n) * math.log(counts.get(int(slot), 0) + 1.0) for slot, n in own.items()) \
-                - sum(int(n) for n in own.values()) * math.log(support + 1.0)
+            fit = sum(n * math.log(counts.get(slot, 0) + 1.0) for slot, n in own.items()) - n_own * math.log(support + 1.0)
+            if self.backoff_consistency and 2.0 * (sum(n * math.log(n / n_own) for n in own.values()) - fit) > 3.84:
+                continue
             rank = (-dropped, fit, support)
             if best is None or rank > best[0]:
                 best = (rank, support, counts)
-        if best is None:
+        if best is None and not (self.backoff_consistency and own):
             return [], 1.0, 0
-        _, support, counts = best
+        _, support, counts = best or (None, n_own, {s: n for s, n in own.items() if s in self.slot_to_outcome})
         ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
         kept, denom = ranked[:max(1, int(top_k))], float(support + 1)
         unknown = (1.0 + sum(c for _, c in ranked[len(kept):])) / denom
@@ -1846,6 +1853,7 @@ class TransitionMechanismBank:
         abstraction_max_candidates: int = 2048,
         abstraction_exception_limit: int = 512,
         sparse_backoff: bool = False,
+        backoff_consistency: bool = False,
     ):
         self.path = str(db_path)
         self.input_dim = int(input_dim)
@@ -1884,6 +1892,7 @@ class TransitionMechanismBank:
         self.abstraction_max_candidates = max(64, int(abstraction_max_candidates))
         self.abstraction_exception_limit = max(16, int(abstraction_exception_limit))
         self.sparse_backoff = bool(sparse_backoff)
+        self.backoff_consistency = bool(backoff_consistency)
         self.scheduler_calls = 0
         self.scheduler_dense_equivalent_calls = 0
         self.scheduler_fallbacks = 0
@@ -2410,6 +2419,7 @@ class TransitionMechanismBank:
             abstraction_max_candidates=self.abstraction_max_candidates,
             abstraction_exception_limit=self.abstraction_exception_limit,
             sparse_backoff=self.sparse_backoff,
+            backoff_consistency=self.backoff_consistency,
         )
 
     def _get(self, mechanism_type: str, *, create: bool) -> LocalRecurrentTransitionMechanism | None:
