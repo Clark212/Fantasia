@@ -1,0 +1,1578 @@
+{
+ "additive": {
+  "all": {
+   "worlds": 200,
+   "arms": {
+    "full": {
+     "mae_single": 0.03659,
+     "mae_joint": 0.04311,
+     "cf_changing": 0.2197,
+     "regret_single": 0.01633,
+     "regret_joint": 0.02249
+    },
+    "no_controlled": {
+     "mae_single": 0.03618,
+     "mae_joint": 0.0416,
+     "cf_changing": 0.20452,
+     "regret_single": 0.01632,
+     "regret_joint": 0.02497
+    },
+    "no_interactions": {
+     "mae_single": 0.03667,
+     "mae_joint": 0.04303,
+     "cf_changing": 0.22245,
+     "regret_single": 0.01706,
+     "regret_joint": 0.02356
+    },
+    "table_mechanisms": {
+     "mae_single": 0.04354,
+     "mae_joint": 0.04972,
+     "cf_changing": 0.23313,
+     "regret_single": 0.017,
+     "regret_joint": 0.02368
+    },
+    "no_revision": {
+     "mae_single": 0.04875,
+     "mae_joint": 0.05427,
+     "cf_changing": 0.23663,
+     "regret_single": 0.02452,
+     "regret_joint": 0.03066
+    },
+    "passive_model": {
+     "mae_single": 0.07499,
+     "mae_joint": 0.10472,
+     "cf_changing": 0.34322,
+     "regret_single": 0.0609,
+     "regret_joint": 0.06816
+    }
+   },
+   "minus_full": {
+    "no_controlled:mae_single": {
+     "mean": -0.00041,
+     "ci95": [
+      -0.00218,
+      0.00136
+     ],
+     "worlds": 200
+    },
+    "no_controlled:mae_joint": {
+     "mean": -0.00151,
+     "ci95": [
+      -0.00403,
+      0.00094
+     ],
+     "worlds": 200
+    },
+    "no_controlled:cf_changing": {
+     "mean": -0.01518,
+     "ci95": [
+      -0.03363,
+      0.0035
+     ],
+     "worlds": 192
+    },
+    "no_controlled:regret_single": {
+     "mean": -1e-05,
+     "ci95": [
+      -0.00492,
+      0.00502
+     ],
+     "worlds": 200
+    },
+    "no_controlled:regret_joint": {
+     "mean": 0.00248,
+     "ci95": [
+      -0.00361,
+      0.0085
+     ],
+     "worlds": 200
+    },
+    "no_interactions:mae_single": {
+     "mean": 8e-05,
+     "ci95": [
+      -0.00059,
+      0.001
+     ],
+     "worlds": 200
+    },
+    "no_interactions:mae_joint": {
+     "mean": -8e-05,
+     "ci95": [
+      -0.00083,
+      0.00076
+     ],
+     "worlds": 200
+    },
+    "no_interactions:cf_changing": {
+     "mean": 0.00275,
+     "ci95": [
+      -0.00155,
+      0.00736
+     ],
+     "worlds": 192
+    },
+    "no_interactions:regret_single": {
+     "mean": 0.00073,
+     "ci95": [
+      0.0,
+      0.00182
+     ],
+     "worlds": 200
+    },
+    "no_interactions:regret_joint": {
+     "mean": 0.00106,
+     "ci95": [
+      7e-05,
+      0.00245
+     ],
+     "worlds": 200
+    },
+    "table_mechanisms:mae_single": {
+     "mean": 0.00695,
+     "ci95": [
+      0.0061,
+      0.00781
+     ],
+     "worlds": 200
+    },
+    "table_mechanisms:mae_joint": {
+     "mean": 0.00661,
+     "ci95": [
+      0.00556,
+      0.00766
+     ],
+     "worlds": 200
+    },
+    "table_mechanisms:cf_changing": {
+     "mean": 0.01343,
+     "ci95": [
+      0.00789,
+      0.01912
+     ],
+     "worlds": 192
+    },
+    "table_mechanisms:regret_single": {
+     "mean": 0.00067,
+     "ci95": [
+      -0.00054,
+      0.00213
+     ],
+     "worlds": 200
+    },
+    "table_mechanisms:regret_joint": {
+     "mean": 0.00119,
+     "ci95": [
+      -0.00084,
+      0.00335
+     ],
+     "worlds": 200
+    },
+    "no_revision:mae_single": {
+     "mean": 0.01216,
+     "ci95": [
+      0.00945,
+      0.0151
+     ],
+     "worlds": 200
+    },
+    "no_revision:mae_joint": {
+     "mean": 0.01115,
+     "ci95": [
+      0.0081,
+      0.0146
+     ],
+     "worlds": 200
+    },
+    "no_revision:cf_changing": {
+     "mean": 0.01693,
+     "ci95": [
+      0.00512,
+      0.03112
+     ],
+     "worlds": 192
+    },
+    "no_revision:regret_single": {
+     "mean": 0.00819,
+     "ci95": [
+      0.0031,
+      0.01413
+     ],
+     "worlds": 200
+    },
+    "no_revision:regret_joint": {
+     "mean": 0.00816,
+     "ci95": [
+      0.00306,
+      0.0141
+     ],
+     "worlds": 200
+    },
+    "passive_model:mae_single": {
+     "mean": 0.0384,
+     "ci95": [
+      0.03426,
+      0.04265
+     ],
+     "worlds": 200
+    },
+    "passive_model:mae_joint": {
+     "mean": 0.06161,
+     "ci95": [
+      0.05492,
+      0.06837
+     ],
+     "worlds": 200
+    },
+    "passive_model:cf_changing": {
+     "mean": 0.12352,
+     "ci95": [
+      0.08824,
+      0.15976
+     ],
+     "worlds": 192
+    },
+    "passive_model:regret_single": {
+     "mean": 0.04457,
+     "ci95": [
+      0.03478,
+      0.05463
+     ],
+     "worlds": 200
+    },
+    "passive_model:regret_joint": {
+     "mean": 0.04567,
+     "ci95": [
+      0.03456,
+      0.05698
+     ],
+     "worlds": 200
+    }
+   }
+  },
+  "change": {
+   "worlds": 119,
+   "arms": {
+    "full": {
+     "mae_single": 0.0456,
+     "mae_joint": 0.05268,
+     "cf_changing": 0.22543,
+     "regret_single": 0.01834,
+     "regret_joint": 0.02757
+    },
+    "no_controlled": {
+     "mae_single": 0.0451,
+     "mae_joint": 0.05078,
+     "cf_changing": 0.21361,
+     "regret_single": 0.01943,
+     "regret_joint": 0.02897
+    },
+    "no_interactions": {
+     "mae_single": 0.04612,
+     "mae_joint": 0.05302,
+     "cf_changing": 0.23026,
+     "regret_single": 0.01907,
+     "regret_joint": 0.02856
+    },
+    "table_mechanisms": {
+     "mae_single": 0.05243,
+     "mae_joint": 0.05878,
+     "cf_changing": 0.23939,
+     "regret_single": 0.01958,
+     "regret_joint": 0.02921
+    },
+    "no_revision": {
+     "mae_single": 0.06604,
+     "mae_joint": 0.07142,
+     "cf_changing": 0.25345,
+     "regret_single": 0.0321,
+     "regret_joint": 0.04129
+    },
+    "passive_model": {
+     "mae_single": 0.08646,
+     "mae_joint": 0.1126,
+     "cf_changing": 0.3307,
+     "regret_single": 0.05715,
+     "regret_joint": 0.06633
+    }
+   },
+   "minus_full": {
+    "no_controlled:mae_single": {
+     "mean": -0.0005,
+     "ci95": [
+      -0.0031,
+      0.00215
+     ],
+     "worlds": 119
+    },
+    "no_controlled:mae_joint": {
+     "mean": -0.0019,
+     "ci95": [
+      -0.00543,
+      0.00175
+     ],
+     "worlds": 119
+    },
+    "no_controlled:cf_changing": {
+     "mean": -0.01182,
+     "ci95": [
+      -0.0381,
+      0.01467
+     ],
+     "worlds": 116
+    },
+    "no_controlled:regret_single": {
+     "mean": 0.0011,
+     "ci95": [
+      -0.00564,
+      0.00782
+     ],
+     "worlds": 119
+    },
+    "no_controlled:regret_joint": {
+     "mean": 0.0014,
+     "ci95": [
+      -0.00684,
+      0.00948
+     ],
+     "worlds": 119
+    },
+    "no_interactions:mae_single": {
+     "mean": 0.00052,
+     "ci95": [
+      -0.00053,
+      0.00196
+     ],
+     "worlds": 119
+    },
+    "no_interactions:mae_joint": {
+     "mean": 0.00034,
+     "ci95": [
+      -0.00074,
+      0.00161
+     ],
+     "worlds": 119
+    },
+    "no_interactions:cf_changing": {
+     "mean": 0.00484,
+     "ci95": [
+      0.00034,
+      0.01071
+     ],
+     "worlds": 116
+    },
+    "no_interactions:regret_single": {
+     "mean": 0.00073,
+     "ci95": [
+      0.0,
+      0.0022
+     ],
+     "worlds": 119
+    },
+    "no_interactions:regret_joint": {
+     "mean": 0.00099,
+     "ci95": [
+      0.0,
+      0.00271
+     ],
+     "worlds": 119
+    },
+    "table_mechanisms:mae_single": {
+     "mean": 0.00683,
+     "ci95": [
+      0.00567,
+      0.00801
+     ],
+     "worlds": 119
+    },
+    "table_mechanisms:mae_joint": {
+     "mean": 0.0061,
+     "ci95": [
+      0.00469,
+      0.00753
+     ],
+     "worlds": 119
+    },
+    "table_mechanisms:cf_changing": {
+     "mean": 0.01397,
+     "ci95": [
+      0.00622,
+      0.02168
+     ],
+     "worlds": 116
+    },
+    "table_mechanisms:regret_single": {
+     "mean": 0.00124,
+     "ci95": [
+      -0.00056,
+      0.00353
+     ],
+     "worlds": 119
+    },
+    "table_mechanisms:regret_joint": {
+     "mean": 0.00164,
+     "ci95": [
+      -0.00176,
+      0.00519
+     ],
+     "worlds": 119
+    },
+    "no_revision:mae_single": {
+     "mean": 0.02044,
+     "ci95": [
+      0.01649,
+      0.02474
+     ],
+     "worlds": 119
+    },
+    "no_revision:mae_joint": {
+     "mean": 0.01874,
+     "ci95": [
+      0.0141,
+      0.02416
+     ],
+     "worlds": 119
+    },
+    "no_revision:cf_changing": {
+     "mean": 0.02802,
+     "ci95": [
+      0.00859,
+      0.05146
+     ],
+     "worlds": 116
+    },
+    "no_revision:regret_single": {
+     "mean": 0.01376,
+     "ci95": [
+      0.00514,
+      0.024
+     ],
+     "worlds": 119
+    },
+    "no_revision:regret_joint": {
+     "mean": 0.01372,
+     "ci95": [
+      0.00516,
+      0.02384
+     ],
+     "worlds": 119
+    },
+    "passive_model:mae_single": {
+     "mean": 0.04086,
+     "ci95": [
+      0.03529,
+      0.04668
+     ],
+     "worlds": 119
+    },
+    "passive_model:mae_joint": {
+     "mean": 0.05992,
+     "ci95": [
+      0.05165,
+      0.06865
+     ],
+     "worlds": 119
+    },
+    "passive_model:cf_changing": {
+     "mean": 0.10527,
+     "ci95": [
+      0.06377,
+      0.14856
+     ],
+     "worlds": 116
+    },
+    "passive_model:regret_single": {
+     "mean": 0.03882,
+     "ci95": [
+      0.02689,
+      0.05173
+     ],
+     "worlds": 119
+    },
+    "passive_model:regret_joint": {
+     "mean": 0.03876,
+     "ci95": [
+      0.02509,
+      0.0533
+     ],
+     "worlds": 119
+    }
+   }
+  },
+  "no_change": {
+   "worlds": 81,
+   "arms": {
+    "full": {
+     "mae_single": 0.02335,
+     "mae_joint": 0.02906,
+     "cf_changing": 0.21096,
+     "regret_single": 0.01339,
+     "regret_joint": 0.01503
+    },
+    "no_controlled": {
+     "mae_single": 0.02307,
+     "mae_joint": 0.02811,
+     "cf_changing": 0.19064,
+     "regret_single": 0.01175,
+     "regret_joint": 0.01911
+    },
+    "no_interactions": {
+     "mae_single": 0.0228,
+     "mae_joint": 0.02836,
+     "cf_changing": 0.21051,
+     "regret_single": 0.01411,
+     "regret_joint": 0.01621
+    },
+    "table_mechanisms": {
+     "mae_single": 0.03048,
+     "mae_joint": 0.03641,
+     "cf_changing": 0.22357,
+     "regret_single": 0.01322,
+     "regret_joint": 0.01556
+    },
+    "no_revision": {
+     "mae_single": 0.02335,
+     "mae_joint": 0.02906,
+     "cf_changing": 0.21096,
+     "regret_single": 0.01339,
+     "regret_joint": 0.01503
+    },
+    "passive_model": {
+     "mae_single": 0.05812,
+     "mae_joint": 0.09314,
+     "cf_changing": 0.36233,
+     "regret_single": 0.0664,
+     "regret_joint": 0.07085
+    }
+   },
+   "minus_full": {
+    "no_controlled:mae_single": {
+     "mean": -0.00028,
+     "ci95": [
+      -0.00248,
+      0.00182
+     ],
+     "worlds": 81
+    },
+    "no_controlled:mae_joint": {
+     "mean": -0.00095,
+     "ci95": [
+      -0.0043,
+      0.00227
+     ],
+     "worlds": 81
+    },
+    "no_controlled:cf_changing": {
+     "mean": -0.02031,
+     "ci95": [
+      -0.04645,
+      0.00489
+     ],
+     "worlds": 76
+    },
+    "no_controlled:regret_single": {
+     "mean": -0.00163,
+     "ci95": [
+      -0.00868,
+      0.0058
+     ],
+     "worlds": 81
+    },
+    "no_controlled:regret_joint": {
+     "mean": 0.00407,
+     "ci95": [
+      -0.00486,
+      0.01335
+     ],
+     "worlds": 81
+    },
+    "no_interactions:mae_single": {
+     "mean": -0.00055,
+     "ci95": [
+      -0.00123,
+      -4e-05
+     ],
+     "worlds": 81
+    },
+    "no_interactions:mae_joint": {
+     "mean": -0.0007,
+     "ci95": [
+      -0.0017,
+      1e-05
+     ],
+     "worlds": 81
+    },
+    "no_interactions:cf_changing": {
+     "mean": -0.00044,
+     "ci95": [
+      -0.00864,
+      0.00644
+     ],
+     "worlds": 76
+    },
+    "no_interactions:regret_single": {
+     "mean": 0.00073,
+     "ci95": [
+      0.0,
+      0.00199
+     ],
+     "worlds": 81
+    },
+    "no_interactions:regret_joint": {
+     "mean": 0.00118,
+     "ci95": [
+      0.0,
+      0.00335
+     ],
+     "worlds": 81
+    },
+    "table_mechanisms:mae_single": {
+     "mean": 0.00713,
+     "ci95": [
+      0.00593,
+      0.00844
+     ],
+     "worlds": 81
+    },
+    "table_mechanisms:mae_joint": {
+     "mean": 0.00735,
+     "ci95": [
+      0.00586,
+      0.00892
+     ],
+     "worlds": 81
+    },
+    "table_mechanisms:cf_changing": {
+     "mean": 0.01262,
+     "ci95": [
+      0.00476,
+      0.02088
+     ],
+     "worlds": 76
+    },
+    "table_mechanisms:regret_single": {
+     "mean": -0.00017,
+     "ci95": [
+      -0.00163,
+      0.00123
+     ],
+     "worlds": 81
+    },
+    "table_mechanisms:regret_joint": {
+     "mean": 0.00053,
+     "ci95": [
+      0.0,
+      0.00157
+     ],
+     "worlds": 81
+    },
+    "no_revision:mae_single": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 81
+    },
+    "no_revision:mae_joint": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 81
+    },
+    "no_revision:cf_changing": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 76
+    },
+    "no_revision:regret_single": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 81
+    },
+    "no_revision:regret_joint": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 81
+    },
+    "passive_model:mae_single": {
+     "mean": 0.03477,
+     "ci95": [
+      0.02845,
+      0.04116
+     ],
+     "worlds": 81
+    },
+    "passive_model:mae_joint": {
+     "mean": 0.06408,
+     "ci95": [
+      0.05292,
+      0.07542
+     ],
+     "worlds": 81
+    },
+    "passive_model:cf_changing": {
+     "mean": 0.15138,
+     "ci95": [
+      0.08985,
+      0.21659
+     ],
+     "worlds": 76
+    },
+    "passive_model:regret_single": {
+     "mean": 0.05302,
+     "ci95": [
+      0.03704,
+      0.06969
+     ],
+     "worlds": 81
+    },
+    "passive_model:regret_joint": {
+     "mean": 0.05582,
+     "ci95": [
+      0.03871,
+      0.07378
+     ],
+     "worlds": 81
+    }
+   }
+  }
+ },
+ "interaction": {
+  "all": {
+   "worlds": 200,
+   "arms": {
+    "full": {
+     "mae_single": 0.03512,
+     "mae_joint": 0.03934,
+     "cf_changing": 0.17502,
+     "regret_single": 0.01368,
+     "regret_joint": 0.0174
+    },
+    "no_controlled": {
+     "mae_single": 0.03431,
+     "mae_joint": 0.03789,
+     "cf_changing": 0.16429,
+     "regret_single": 0.01311,
+     "regret_joint": 0.01753
+    },
+    "no_interactions": {
+     "mae_single": 0.03831,
+     "mae_joint": 0.0459,
+     "cf_changing": 0.27705,
+     "regret_single": 0.02123,
+     "regret_joint": 0.03788
+    },
+    "table_mechanisms": {
+     "mae_single": 0.04209,
+     "mae_joint": 0.04645,
+     "cf_changing": 0.19833,
+     "regret_single": 0.01367,
+     "regret_joint": 0.01814
+    },
+    "no_revision": {
+     "mae_single": 0.04859,
+     "mae_joint": 0.05274,
+     "cf_changing": 0.19784,
+     "regret_single": 0.02502,
+     "regret_joint": 0.02778
+    },
+    "passive_model": {
+     "mae_single": 0.07415,
+     "mae_joint": 0.10443,
+     "cf_changing": 0.36672,
+     "regret_single": 0.06219,
+     "regret_joint": 0.07259
+    }
+   },
+   "minus_full": {
+    "no_controlled:mae_single": {
+     "mean": -0.00081,
+     "ci95": [
+      -0.0025,
+      0.00085
+     ],
+     "worlds": 200
+    },
+    "no_controlled:mae_joint": {
+     "mean": -0.00145,
+     "ci95": [
+      -0.00365,
+      0.00072
+     ],
+     "worlds": 200
+    },
+    "no_controlled:cf_changing": {
+     "mean": -0.01073,
+     "ci95": [
+      -0.02654,
+      0.00528
+     ],
+     "worlds": 194
+    },
+    "no_controlled:regret_single": {
+     "mean": -0.00057,
+     "ci95": [
+      -0.00499,
+      0.00379
+     ],
+     "worlds": 200
+    },
+    "no_controlled:regret_joint": {
+     "mean": 0.00013,
+     "ci95": [
+      -0.0048,
+      0.00501
+     ],
+     "worlds": 200
+    },
+    "no_interactions:mae_single": {
+     "mean": 0.00319,
+     "ci95": [
+      0.002,
+      0.00443
+     ],
+     "worlds": 200
+    },
+    "no_interactions:mae_joint": {
+     "mean": 0.00656,
+     "ci95": [
+      0.00447,
+      0.00891
+     ],
+     "worlds": 200
+    },
+    "no_interactions:cf_changing": {
+     "mean": 0.10204,
+     "ci95": [
+      0.07813,
+      0.1269
+     ],
+     "worlds": 194
+    },
+    "no_interactions:regret_single": {
+     "mean": 0.00755,
+     "ci95": [
+      0.00431,
+      0.01129
+     ],
+     "worlds": 200
+    },
+    "no_interactions:regret_joint": {
+     "mean": 0.02048,
+     "ci95": [
+      0.01383,
+      0.02789
+     ],
+     "worlds": 200
+    },
+    "table_mechanisms:mae_single": {
+     "mean": 0.00697,
+     "ci95": [
+      0.00608,
+      0.00784
+     ],
+     "worlds": 200
+    },
+    "table_mechanisms:mae_joint": {
+     "mean": 0.00711,
+     "ci95": [
+      0.00604,
+      0.00818
+     ],
+     "worlds": 200
+    },
+    "table_mechanisms:cf_changing": {
+     "mean": 0.02331,
+     "ci95": [
+      0.01789,
+      0.02862
+     ],
+     "worlds": 194
+    },
+    "table_mechanisms:regret_single": {
+     "mean": -1e-05,
+     "ci95": [
+      -0.00093,
+      0.00091
+     ],
+     "worlds": 200
+    },
+    "table_mechanisms:regret_joint": {
+     "mean": 0.00074,
+     "ci95": [
+      -0.00076,
+      0.00189
+     ],
+     "worlds": 200
+    },
+    "no_revision:mae_single": {
+     "mean": 0.01347,
+     "ci95": [
+      0.01051,
+      0.01671
+     ],
+     "worlds": 200
+    },
+    "no_revision:mae_joint": {
+     "mean": 0.01339,
+     "ci95": [
+      0.01005,
+      0.01711
+     ],
+     "worlds": 200
+    },
+    "no_revision:cf_changing": {
+     "mean": 0.02282,
+     "ci95": [
+      0.01158,
+      0.03594
+     ],
+     "worlds": 194
+    },
+    "no_revision:regret_single": {
+     "mean": 0.01134,
+     "ci95": [
+      0.00546,
+      0.0181
+     ],
+     "worlds": 200
+    },
+    "no_revision:regret_joint": {
+     "mean": 0.01037,
+     "ci95": [
+      0.00445,
+      0.01733
+     ],
+     "worlds": 200
+    },
+    "passive_model:mae_single": {
+     "mean": 0.03903,
+     "ci95": [
+      0.035,
+      0.04313
+     ],
+     "worlds": 200
+    },
+    "passive_model:mae_joint": {
+     "mean": 0.06508,
+     "ci95": [
+      0.05821,
+      0.07205
+     ],
+     "worlds": 200
+    },
+    "passive_model:cf_changing": {
+     "mean": 0.19171,
+     "ci95": [
+      0.15684,
+      0.22667
+     ],
+     "worlds": 194
+    },
+    "passive_model:regret_single": {
+     "mean": 0.04851,
+     "ci95": [
+      0.03837,
+      0.05887
+     ],
+     "worlds": 200
+    },
+    "passive_model:regret_joint": {
+     "mean": 0.05518,
+     "ci95": [
+      0.04287,
+      0.06778
+     ],
+     "worlds": 200
+    }
+   }
+  },
+  "change": {
+   "worlds": 119,
+   "arms": {
+    "full": {
+     "mae_single": 0.04249,
+     "mae_joint": 0.04674,
+     "cf_changing": 0.1739,
+     "regret_single": 0.01406,
+     "regret_joint": 0.01878
+    },
+    "no_controlled": {
+     "mae_single": 0.04267,
+     "mae_joint": 0.04698,
+     "cf_changing": 0.1795,
+     "regret_single": 0.01586,
+     "regret_joint": 0.02167
+    },
+    "no_interactions": {
+     "mae_single": 0.04626,
+     "mae_joint": 0.05393,
+     "cf_changing": 0.28179,
+     "regret_single": 0.02406,
+     "regret_joint": 0.04226
+    },
+    "table_mechanisms": {
+     "mae_single": 0.0494,
+     "mae_joint": 0.05385,
+     "cf_changing": 0.19892,
+     "regret_single": 0.01467,
+     "regret_joint": 0.01996
+    },
+    "no_revision": {
+     "mae_single": 0.06571,
+     "mae_joint": 0.06988,
+     "cf_changing": 0.21205,
+     "regret_single": 0.03312,
+     "regret_joint": 0.03621
+    },
+    "passive_model": {
+     "mae_single": 0.08717,
+     "mae_joint": 0.11408,
+     "cf_changing": 0.36921,
+     "regret_single": 0.06018,
+     "regret_joint": 0.07518
+    }
+   },
+   "minus_full": {
+    "no_controlled:mae_single": {
+     "mean": 0.00018,
+     "ci95": [
+      -0.00216,
+      0.00252
+     ],
+     "worlds": 119
+    },
+    "no_controlled:mae_joint": {
+     "mean": 0.00025,
+     "ci95": [
+      -0.0029,
+      0.00336
+     ],
+     "worlds": 119
+    },
+    "no_controlled:cf_changing": {
+     "mean": 0.0056,
+     "ci95": [
+      -0.01383,
+      0.02745
+     ],
+     "worlds": 117
+    },
+    "no_controlled:regret_single": {
+     "mean": 0.0018,
+     "ci95": [
+      -0.00399,
+      0.00749
+     ],
+     "worlds": 119
+    },
+    "no_controlled:regret_joint": {
+     "mean": 0.00289,
+     "ci95": [
+      -0.0034,
+      0.00919
+     ],
+     "worlds": 119
+    },
+    "no_interactions:mae_single": {
+     "mean": 0.00377,
+     "ci95": [
+      0.00208,
+      0.0056
+     ],
+     "worlds": 119
+    },
+    "no_interactions:mae_joint": {
+     "mean": 0.00719,
+     "ci95": [
+      0.00436,
+      0.01061
+     ],
+     "worlds": 119
+    },
+    "no_interactions:cf_changing": {
+     "mean": 0.10789,
+     "ci95": [
+      0.07715,
+      0.1417
+     ],
+     "worlds": 117
+    },
+    "no_interactions:regret_single": {
+     "mean": 0.01,
+     "ci95": [
+      0.00487,
+      0.01595
+     ],
+     "worlds": 119
+    },
+    "no_interactions:regret_joint": {
+     "mean": 0.02348,
+     "ci95": [
+      0.01376,
+      0.03432
+     ],
+     "worlds": 119
+    },
+    "table_mechanisms:mae_single": {
+     "mean": 0.00692,
+     "ci95": [
+      0.00572,
+      0.00818
+     ],
+     "worlds": 119
+    },
+    "table_mechanisms:mae_joint": {
+     "mean": 0.00712,
+     "ci95": [
+      0.0056,
+      0.00864
+     ],
+     "worlds": 119
+    },
+    "table_mechanisms:cf_changing": {
+     "mean": 0.02502,
+     "ci95": [
+      0.01766,
+      0.03232
+     ],
+     "worlds": 117
+    },
+    "table_mechanisms:regret_single": {
+     "mean": 0.00061,
+     "ci95": [
+      -0.00033,
+      0.0017
+     ],
+     "worlds": 119
+    },
+    "table_mechanisms:regret_joint": {
+     "mean": 0.00118,
+     "ci95": [
+      0.00025,
+      0.00224
+     ],
+     "worlds": 119
+    },
+    "no_revision:mae_single": {
+     "mean": 0.02322,
+     "ci95": [
+      0.01895,
+      0.02762
+     ],
+     "worlds": 119
+    },
+    "no_revision:mae_joint": {
+     "mean": 0.02314,
+     "ci95": [
+      0.01823,
+      0.02847
+     ],
+     "worlds": 119
+    },
+    "no_revision:cf_changing": {
+     "mean": 0.03815,
+     "ci95": [
+      0.02031,
+      0.05927
+     ],
+     "worlds": 117
+    },
+    "no_revision:regret_single": {
+     "mean": 0.01906,
+     "ci95": [
+      0.00942,
+      0.03015
+     ],
+     "worlds": 119
+    },
+    "no_revision:regret_joint": {
+     "mean": 0.01743,
+     "ci95": [
+      0.00759,
+      0.02913
+     ],
+     "worlds": 119
+    },
+    "passive_model:mae_single": {
+     "mean": 0.04468,
+     "ci95": [
+      0.03925,
+      0.05035
+     ],
+     "worlds": 119
+    },
+    "passive_model:mae_joint": {
+     "mean": 0.06734,
+     "ci95": [
+      0.05864,
+      0.07637
+     ],
+     "worlds": 119
+    },
+    "passive_model:cf_changing": {
+     "mean": 0.1953,
+     "ci95": [
+      0.15257,
+      0.23825
+     ],
+     "worlds": 117
+    },
+    "passive_model:regret_single": {
+     "mean": 0.04613,
+     "ci95": [
+      0.03373,
+      0.05977
+     ],
+     "worlds": 119
+    },
+    "passive_model:regret_joint": {
+     "mean": 0.0564,
+     "ci95": [
+      0.04032,
+      0.07395
+     ],
+     "worlds": 119
+    }
+   }
+  },
+  "no_change": {
+   "worlds": 81,
+   "arms": {
+    "full": {
+     "mae_single": 0.02431,
+     "mae_joint": 0.02848,
+     "cf_changing": 0.17672,
+     "regret_single": 0.01313,
+     "regret_joint": 0.01538
+    },
+    "no_controlled": {
+     "mae_single": 0.02204,
+     "mae_joint": 0.02454,
+     "cf_changing": 0.14118,
+     "regret_single": 0.00908,
+     "regret_joint": 0.01145
+    },
+    "no_interactions": {
+     "mae_single": 0.02664,
+     "mae_joint": 0.0341,
+     "cf_changing": 0.26986,
+     "regret_single": 0.01707,
+     "regret_joint": 0.03145
+    },
+    "table_mechanisms": {
+     "mae_single": 0.03134,
+     "mae_joint": 0.03559,
+     "cf_changing": 0.19742,
+     "regret_single": 0.01222,
+     "regret_joint": 0.01547
+    },
+    "no_revision": {
+     "mae_single": 0.02345,
+     "mae_joint": 0.02755,
+     "cf_changing": 0.17625,
+     "regret_single": 0.01313,
+     "regret_joint": 0.01538
+    },
+    "passive_model": {
+     "mae_single": 0.05504,
+     "mae_joint": 0.09024,
+     "cf_changing": 0.36295,
+     "regret_single": 0.06513,
+     "regret_joint": 0.06877
+    }
+   },
+   "minus_full": {
+    "no_controlled:mae_single": {
+     "mean": -0.00227,
+     "ci95": [
+      -0.00463,
+      -8e-05
+     ],
+     "worlds": 81
+    },
+    "no_controlled:mae_joint": {
+     "mean": -0.00394,
+     "ci95": [
+      -0.00668,
+      -0.00133
+     ],
+     "worlds": 81
+    },
+    "no_controlled:cf_changing": {
+     "mean": -0.03554,
+     "ci95": [
+      -0.0608,
+      -0.01238
+     ],
+     "worlds": 77
+    },
+    "no_controlled:regret_single": {
+     "mean": -0.00405,
+     "ci95": [
+      -0.01073,
+      0.00287
+     ],
+     "worlds": 81
+    },
+    "no_controlled:regret_joint": {
+     "mean": -0.00393,
+     "ci95": [
+      -0.01134,
+      0.00376
+     ],
+     "worlds": 81
+    },
+    "no_interactions:mae_single": {
+     "mean": 0.00233,
+     "ci95": [
+      0.00085,
+      0.00387
+     ],
+     "worlds": 81
+    },
+    "no_interactions:mae_joint": {
+     "mean": 0.00562,
+     "ci95": [
+      0.00271,
+      0.00882
+     ],
+     "worlds": 81
+    },
+    "no_interactions:cf_changing": {
+     "mean": 0.09314,
+     "ci95": [
+      0.0575,
+      0.13051
+     ],
+     "worlds": 77
+    },
+    "no_interactions:regret_single": {
+     "mean": 0.00395,
+     "ci95": [
+      0.00124,
+      0.00728
+     ],
+     "worlds": 81
+    },
+    "no_interactions:regret_joint": {
+     "mean": 0.01607,
+     "ci95": [
+      0.00771,
+      0.02574
+     ],
+     "worlds": 81
+    },
+    "table_mechanisms:mae_single": {
+     "mean": 0.00704,
+     "ci95": [
+      0.00585,
+      0.00829
+     ],
+     "worlds": 81
+    },
+    "table_mechanisms:mae_joint": {
+     "mean": 0.00711,
+     "ci95": [
+      0.00564,
+      0.00857
+     ],
+     "worlds": 81
+    },
+    "table_mechanisms:cf_changing": {
+     "mean": 0.0207,
+     "ci95": [
+      0.01349,
+      0.02766
+     ],
+     "worlds": 77
+    },
+    "table_mechanisms:regret_single": {
+     "mean": -0.00091,
+     "ci95": [
+      -0.00269,
+      0.00066
+     ],
+     "worlds": 81
+    },
+    "table_mechanisms:regret_joint": {
+     "mean": 8e-05,
+     "ci95": [
+      -0.0033,
+      0.00242
+     ],
+     "worlds": 81
+    },
+    "no_revision:mae_single": {
+     "mean": -0.00085,
+     "ci95": [
+      -0.00213,
+      0.0
+     ],
+     "worlds": 81
+    },
+    "no_revision:mae_joint": {
+     "mean": -0.00093,
+     "ci95": [
+      -0.00245,
+      0.0
+     ],
+     "worlds": 81
+    },
+    "no_revision:cf_changing": {
+     "mean": -0.00047,
+     "ci95": [
+      -0.00126,
+      0.0
+     ],
+     "worlds": 77
+    },
+    "no_revision:regret_single": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 81
+    },
+    "no_revision:regret_joint": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "worlds": 81
+    },
+    "passive_model:mae_single": {
+     "mean": 0.03073,
+     "ci95": [
+      0.02548,
+      0.03615
+     ],
+     "worlds": 81
+    },
+    "passive_model:mae_joint": {
+     "mean": 0.06176,
+     "ci95": [
+      0.05138,
+      0.07249
+     ],
+     "worlds": 81
+    },
+    "passive_model:cf_changing": {
+     "mean": 0.18624,
+     "ci95": [
+      0.13004,
+      0.24426
+     ],
+     "worlds": 77
+    },
+    "passive_model:regret_single": {
+     "mean": 0.052,
+     "ci95": [
+      0.03663,
+      0.06863
+     ],
+     "worlds": 81
+    },
+    "passive_model:regret_joint": {
+     "mean": 0.05339,
+     "ci95": [
+      0.03685,
+      0.07213
+     ],
+     "worlds": 81
+    }
+   }
+  }
+ },
+ "gate_g59": {
+  "criteria": {
+   "additive:mae_single:beats_passive_model": true,
+   "additive:mae_joint:beats_passive_model": true,
+   "additive:cf_changing:beats_passive_model": true,
+   "additive:regret_single:beats_passive_model": true,
+   "additive:regret_joint:beats_passive_model": true,
+   "additive:mae_single:beats_no_revision": true,
+   "additive:mae_joint:beats_no_revision": true,
+   "additive:regret_single:beats_no_revision": true,
+   "additive:regret_joint:beats_no_revision": true,
+   "additive:mae_single:beats_table_mechanisms": true,
+   "additive:mae_joint:beats_table_mechanisms": true,
+   "additive:cf_changing:beats_table_mechanisms": true,
+   "additive:mae_single:not_worse_than_no_controlled_by_0.005": true,
+   "additive:mae_joint:not_worse_than_no_controlled_by_0.005": true,
+   "additive:cf_changing:not_worse_than_no_controlled_by_0.05": true,
+   "additive:regret_single:not_worse_than_no_controlled_by_0.01": true,
+   "additive:regret_joint:not_worse_than_no_controlled_by_0.01": true,
+   "additive:mae_single:not_worse_than_no_interactions_by_0.005": true,
+   "additive:mae_joint:not_worse_than_no_interactions_by_0.005": true,
+   "additive:cf_changing:not_worse_than_no_interactions_by_0.05": true,
+   "additive:regret_single:not_worse_than_no_interactions_by_0.01": true,
+   "additive:regret_joint:not_worse_than_no_interactions_by_0.01": true,
+   "additive:mae_single:not_worse_than_table_mechanisms_by_0.005": true,
+   "additive:mae_joint:not_worse_than_table_mechanisms_by_0.005": true,
+   "additive:cf_changing:not_worse_than_table_mechanisms_by_0.05": true,
+   "additive:regret_single:not_worse_than_table_mechanisms_by_0.01": true,
+   "additive:regret_joint:not_worse_than_table_mechanisms_by_0.01": true,
+   "additive:mae_single:not_worse_than_no_revision_by_0.005": true,
+   "additive:mae_joint:not_worse_than_no_revision_by_0.005": true,
+   "additive:cf_changing:not_worse_than_no_revision_by_0.05": true,
+   "additive:regret_single:not_worse_than_no_revision_by_0.01": true,
+   "additive:regret_joint:not_worse_than_no_revision_by_0.01": true,
+   "additive:regret_single:full<=0.045": true,
+   "additive:regret_joint:full<=0.045": true,
+   "interaction:mae_single:beats_passive_model": true,
+   "interaction:mae_joint:beats_passive_model": true,
+   "interaction:cf_changing:beats_passive_model": true,
+   "interaction:regret_single:beats_passive_model": true,
+   "interaction:regret_joint:beats_passive_model": true,
+   "interaction:mae_single:beats_no_revision": true,
+   "interaction:mae_joint:beats_no_revision": true,
+   "interaction:regret_single:beats_no_revision": true,
+   "interaction:regret_joint:beats_no_revision": true,
+   "interaction:mae_single:beats_table_mechanisms": true,
+   "interaction:mae_joint:beats_table_mechanisms": true,
+   "interaction:cf_changing:beats_table_mechanisms": true,
+   "interaction:mae_joint:beats_no_interactions": true,
+   "interaction:cf_changing:beats_no_interactions": true,
+   "interaction:regret_joint:beats_no_interactions": true,
+   "interaction:mae_single:not_worse_than_no_controlled_by_0.005": true,
+   "interaction:mae_joint:not_worse_than_no_controlled_by_0.005": true,
+   "interaction:cf_changing:not_worse_than_no_controlled_by_0.05": true,
+   "interaction:regret_single:not_worse_than_no_controlled_by_0.01": true,
+   "interaction:regret_joint:not_worse_than_no_controlled_by_0.01": true,
+   "interaction:mae_single:not_worse_than_no_interactions_by_0.005": true,
+   "interaction:mae_joint:not_worse_than_no_interactions_by_0.005": true,
+   "interaction:cf_changing:not_worse_than_no_interactions_by_0.05": true,
+   "interaction:regret_single:not_worse_than_no_interactions_by_0.01": true,
+   "interaction:regret_joint:not_worse_than_no_interactions_by_0.01": true,
+   "interaction:mae_single:not_worse_than_table_mechanisms_by_0.005": true,
+   "interaction:mae_joint:not_worse_than_table_mechanisms_by_0.005": true,
+   "interaction:cf_changing:not_worse_than_table_mechanisms_by_0.05": true,
+   "interaction:regret_single:not_worse_than_table_mechanisms_by_0.01": true,
+   "interaction:regret_joint:not_worse_than_table_mechanisms_by_0.01": true,
+   "interaction:mae_single:not_worse_than_no_revision_by_0.005": true,
+   "interaction:mae_joint:not_worse_than_no_revision_by_0.005": true,
+   "interaction:cf_changing:not_worse_than_no_revision_by_0.05": true,
+   "interaction:regret_single:not_worse_than_no_revision_by_0.01": true,
+   "interaction:regret_joint:not_worse_than_no_revision_by_0.01": true,
+   "interaction:regret_single:full<=0.045": true,
+   "interaction:regret_joint:full<=0.045": true
+  },
+  "passed": true,
+  "held": 71,
+  "of": 71
+ }
+}
