@@ -2,22 +2,24 @@
 
 Families of causal worlds, all built on 0.5.0's generator (`causal_foundation.world`):
   standard  the generator as it is;
-  sharp     every causal weight doubled (near-deterministic mechanisms);
-  soft      every causal weight times 0.4 (weak, noisy mechanisms);
+  sharp     every causal weight doubled (strong effects);
+  soft      every causal weight times 0.4 (weak effects);
   rare      every observed variable's bias lowered by 2 (rare events).
 Learning a task: the Stage 5 stack (0.5.3's balanced designs and stratified tests, 0.5.7's interaction tests, 0.5.4's
 fused mechanisms), in rounds of passive records followed by 20 design records.
 Per family, ASM first learns `n_past` earlier tasks with the standard budget (1000 passive, 400 design records) and
-records each (its own learned graph and design records) into a `MechanismPrior`. A new task of the family is then
-learned with a small or a large budget, and the same data are scored under each arm:
-  flat            no learned prior (ASM as before);
-  meta            the prior learned from the same family's earlier tasks, with the Bayes-factor guard;
-  meta_unguarded  the same prior, always fully trusted;
-  mismatch        the prior learned from another family (MISMATCH), with the guard;
-  mismatch_unguarded  that prior, always fully trusted;
-  oracle_prior    the family's true distribution of cell probabilities (from 300 other worlds), fully trusted.
-Scores: mech_error (mean |learned - true P(v=1 | do(true observed parents))| over every cell, as 0.5.4) and
-mae_single (0.5.5's intervention queries through the learned world model: every ordered pair, both values).
+records each (its own contrasts) into an `EffectPrior`. A new task of the family is then learned with a small or a
+large budget, and the same data are scored under each arm:
+  flat                no learned prior (ASM as before: Bonferroni tests);
+  meta                the prior learned from the same family's earlier tasks, with the Bayes-factor guard;
+  meta_unguarded      the same prior, always used;
+  mismatch            the prior learned from another family (MISMATCH), with the guard;
+  mismatch_unguarded  that prior, always used;
+  oracle_prior        the family's true distribution of design-effect magnitudes (300 other worlds; unstratified,
+                      so approximate), always used.
+Scores: the learned graph against the true observed direct edges (precision, recall, F1, false claims);
+mech_error (|learned - true P(v=1 | do(true observed parents))| over every cell, as 0.5.4); mae_single (0.5.5's
+intervention queries through the learned world model: every ordered pair, both values).
 Usage: python benchmarks/meta_learning.py <out.jsonl> --tasks=a:b --family=F [--past=a:b] [--budgets=p,d;p,d]
 """
 import itertools
@@ -29,7 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from asm.causal_layer import CausalLayer  # noqa: E402
-from asm.meta_learning import GRID, MechanismPrior  # noqa: E402
+from asm.meta_learning import GRID, EffectPrior  # noqa: E402
 from causal_counterfactual import TrueModel  # noqa: E402
 from causal_discovery import sample  # noqa: E402
 from causal_foundation import world  # noqa: E402
@@ -63,45 +65,55 @@ def learn(w: dict, seed: int, n_passive: int, n_design: int) -> CausalLayer:
     return layer
 
 
-def learned_prior(family: str, past: range) -> MechanismPrior:
-    prior = MechanismPrior()
+def learned_prior(family: str, past: range) -> EffectPrior:
+    prior = EffectPrior()
     for seed in past:
         w = family_world(seed, family)
         prior.record(learn(w, seed, 1000, 400), w["observed"])
     return prior
 
 
-def oracle_prior(family: str, seeds: range = range(900000, 900300)) -> MechanismPrior:
-    """The family's true cell probabilities, binned on the grid (fully trusted)."""
+class Trusted(EffectPrior):
+    """A prior used without the guard."""
+    def log_bayes_factor(self, stats):
+        return 1.0
+
+
+def trusted(prior: EffectPrior) -> Trusted:
+    t = Trusted(prior.q)
+    t.stats, t.tasks, t.weights = prior.stats, prior.tasks, prior.weights
+    return t
+
+
+def oracle_prior(family: str, seeds: range = range(900000, 900300)) -> Trusted:
+    """The family's true design-effect magnitudes of every ordered pair: a parent's effect averaged over the other
+    parents set at random (0 for every other pair), binned on the grid."""
     counts = [1e-6] * len(GRID)
     for seed in seeds:
         w = family_world(seed, family)
-        tm = TrueModel(w)
-        for v in w["observed"]:
-            ps = sorted(p for p in w["parents"][v] if p in w["observed"])
-            for bits in itertools.product((0, 1), repeat=len(ps)):
-                counts[min(len(GRID) - 1, int(tm.mechanism(v, ps, dict(zip(ps, bits))) * len(GRID)))] += 1
+        tm, obs = TrueModel(w), w["observed"]
+        for y in obs:
+            ps = sorted(p for p in w["parents"][y] if p in obs)
+            for x in obs:
+                if x == y:
+                    continue
+                d = 0.0
+                if x in ps:
+                    rest = [p for p in ps if p != x]
+                    for bits in itertools.product((0, 1), repeat=len(rest)):
+                        cfg = dict(zip(rest, bits))
+                        d += tm.mechanism(y, ps, {**cfg, x: 1}) - tm.mechanism(y, ps, {**cfg, x: 0})
+                    d = abs(d) / 2 ** len(rest)
+                counts[min(len(GRID) - 1, round(d * 20))] += 1
     prior = Trusted()
     prior.weights, prior.tasks = [c / sum(counts) for c in counts], 1
     return prior
 
 
-class Trusted(MechanismPrior):
-    """A prior used without the guard."""
-    def weight(self, cells):
-        return 1.0
-
-
-def trusted(prior: MechanismPrior) -> Trusted:
-    t = Trusted()
-    t.cells, t.tasks, t.weights = prior.cells, prior.tasks, prior.weights
-    return t
-
-
 def run_task(seed: int, family: str, priors: dict, budgets=BUDGETS) -> dict:
-    w, obs = family_world(seed, family), None
-    obs = w["observed"]
-    tm = TrueModel(w)
+    w = family_world(seed, family)
+    obs, tm = w["observed"], TrueModel(w)
+    true_edges = {(p, v) for v in obs for p in w["parents"][v] if p in obs}
     cases = [(v, sorted(p for p in w["parents"][v] if p in obs)) for v in obs]
     cells = [(v, ps, dict(zip(ps, bits))) for v, ps in cases for bits in itertools.product((0, 1), repeat=len(ps))]
     true_cells = [tm.mechanism(v, ps, cfg) for v, ps, cfg in cells]
@@ -114,13 +126,18 @@ def run_task(seed: int, family: str, priors: dict, budgets=BUDGETS) -> dict:
         layer = learn(w, seed, n_passive, n_design)
         res = {}
         for arm, prior in arms.items():
-            layer.meta_prior, layer._fits = prior, {}
+            layer.effect_prior, layer._fits, layer._graphs = prior, {}, {}
+            edges = set(layer.causal_graph(obs))
+            tp = len(edges & true_edges)
             me = [abs(layer.mechanism(v, ps, cfg) - t) for (v, ps, cfg), t in zip(cells, true_cells)]
             q = [abs(layer.simulate_do(s, y, obs) - t) for (s, y), t in zip(queries, true_q)]
-            res[arm] = {"mech_error": round(sum(me) / len(me), 5), "mae_single": round(sum(q) / len(q), 5),
-                        "meta_weight": round(layer._meta_weight(), 4) if prior is not None and not isinstance(prior, Trusted) else None}
+            res[arm] = {"edges": len(edges), "true_positive": tp, "false_claims": len(edges) - tp,
+                        "precision": round(tp / len(edges), 4) if edges else None, "recall": round(tp / len(true_edges), 4) if true_edges else None,
+                        "f1": round(2 * tp / (len(edges) + len(true_edges)), 4) if edges or true_edges else None,
+                        "mech_error": round(sum(me) / len(me), 5) if me else None, "mae_single": round(sum(q) / len(q), 5),
+                        "used_prior": bool(prior is not None and layer._meta_trusted())}
         out[f"{n_passive},{n_design}"] = res
-    return {"seed": seed, "family": family, "n_cells": len(cells), "budgets": out}
+    return {"seed": seed, "family": family, "n_true_edges": len(true_edges), "budgets": out}
 
 
 def main():
