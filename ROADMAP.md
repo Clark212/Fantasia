@@ -148,7 +148,11 @@ are**. The list is the long-range map:
 ## Stage 5 — Causal intelligence — 0.5.x
 Move beyond recognizing correlations. Learn cause and effect.
 
-**0.5.7 not passed (2026-11-29; gate G57, 18 of 20 criteria; `asm_alpha8/STAGE5_CAUSAL_PLANNING_0_5_7.md`):**
+**0.5.7 reached (2026-11-30; second attempt, gate G57b passed on 400 fresh worlds):**
+- Interaction-sensitive direct-cause tests (`causal_interactions`) closed the gap. The planner picks the truly best
+  intervention in 86-90% of goals, beats correlation on single plans and ties it on joint ones.
+
+First attempt: **0.5.7 not passed (2026-11-29; gate G57, 18 of 20 criteria; `asm_alpha8/STAGE5_CAUSAL_PLANNING_0_5_7.md`):**
 - Planning with the causal world model works for single interventions in both families.
 - On joint plans in interaction worlds it trails correlation (−.031) and exceeds the regret limit (.058 > .045). The
   direct-cause tests average effects across conditions, so they miss interacting causes (43% found against 71%).
