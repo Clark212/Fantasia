@@ -1,0 +1,52 @@
+rare.jsonl 20
+  100,40 | w same 0.68 other 0.41
+    mech_error flat 0.1550 meta:-0.0014 meta_unguarded:-0.0024 mismatch:-0.0002 mismatch_unguarded:+0.0005 oracle_prior:-0.0022
+    mae_single flat 0.0590 meta:+0.0000 meta_unguarded:+0.0000 mismatch:+0.0000 mismatch_unguarded:+0.0000 oracle_prior:+0.0000
+  200,80 | w same 0.79 other 0.33
+    mech_error flat 0.1070 meta:-0.0034 meta_unguarded:-0.0040 mismatch:-0.0003 mismatch_unguarded:+0.0032 oracle_prior:-0.0042
+    mae_single flat 0.0505 meta:+0.0000 meta_unguarded:+0.0000 mismatch:+0.0000 mismatch_unguarded:+0.0000 oracle_prior:+0.0000
+  400,160 | w same 0.90 other 0.26
+    mech_error flat 0.0669 meta:-0.0026 meta_unguarded:-0.0026 mismatch:-0.0010 mismatch_unguarded:-0.0011 oracle_prior:-0.0047
+    mae_single flat 0.0462 meta:+0.0002 meta_unguarded:+0.0002 mismatch:-0.0000 mismatch_unguarded:+0.0004 oracle_prior:+0.0001
+  1000,400 | w same 0.92 other 0.40
+    mech_error flat 0.0426 meta:+0.0014 meta_unguarded:+0.0018 mismatch:+0.0005 mismatch_unguarded:+0.0026 oracle_prior:-0.0014
+    mae_single flat 0.0287 meta:-0.0002 meta_unguarded:-0.0002 mismatch:-0.0001 mismatch_unguarded:+0.0007 oracle_prior:-0.0003
+sharp.jsonl 20
+  100,40 | w same 0.59 other 0.79
+    mech_error flat 0.2060 meta:-0.0019 meta_unguarded:-0.0024 mismatch:+0.0110 mismatch_unguarded:+0.0181 oracle_prior:-0.0030
+    mae_single flat 0.0792 meta:+0.0000 meta_unguarded:+0.0000 mismatch:+0.0000 mismatch_unguarded:+0.0000 oracle_prior:+0.0000
+  200,80 | w same 0.70 other 0.94
+    mech_error flat 0.1367 meta:-0.0034 meta_unguarded:-0.0042 mismatch:+0.0431 mismatch_unguarded:+0.0483 oracle_prior:-0.0053
+    mae_single flat 0.0698 meta:+0.0000 meta_unguarded:+0.0000 mismatch:+0.0000 mismatch_unguarded:+0.0000 oracle_prior:+0.0000
+  400,160 | w same 0.73 other 0.65
+    mech_error flat 0.0692 meta:-0.0048 meta_unguarded:-0.0055 mismatch:+0.0398 mismatch_unguarded:+0.0765 oracle_prior:-0.0076
+    mae_single flat 0.0617 meta:+0.0001 meta_unguarded:+0.0002 mismatch:-0.0000 mismatch_unguarded:+0.0023 oracle_prior:+0.0001
+  1000,400 | w same 0.78 other 0.08
+    mech_error flat 0.0460 meta:-0.0033 meta_unguarded:-0.0030 mismatch:+0.0004 mismatch_unguarded:+0.0624 oracle_prior:-0.0043
+    mae_single flat 0.0278 meta:+0.0006 meta_unguarded:+0.0010 mismatch:-0.0000 mismatch_unguarded:+0.0150 oracle_prior:+0.0004
+soft.jsonl 20
+  100,40 | w same 0.72 other 0.55
+    mech_error flat 0.1278 meta:-0.0017 meta_unguarded:+0.0002 mismatch:-0.0016 mismatch_unguarded:-0.0017 oracle_prior:-0.0017
+    mae_single flat 0.0562 meta:+0.0000 meta_unguarded:+0.0000 mismatch:+0.0000 mismatch_unguarded:+0.0000 oracle_prior:+0.0000
+  200,80 | w same 0.87 other 0.60
+    mech_error flat 0.0989 meta:-0.0051 meta_unguarded:-0.0014 mismatch:-0.0051 mismatch_unguarded:-0.0069 oracle_prior:-0.0059
+    mae_single flat 0.0467 meta:+0.0000 meta_unguarded:+0.0000 mismatch:+0.0000 mismatch_unguarded:+0.0000 oracle_prior:+0.0000
+  400,160 | w same 0.96 other 0.72
+    mech_error flat 0.0534 meta:+0.0100 meta_unguarded:+0.0125 mismatch:-0.0011 mismatch_unguarded:-0.0002 oracle_prior:-0.0031
+    mae_single flat 0.0411 meta:+0.0000 meta_unguarded:+0.0000 mismatch:+0.0000 mismatch_unguarded:+0.0000 oracle_prior:+0.0000
+  1000,400 | w same 0.85 other 0.58
+    mech_error flat 0.0366 meta:+0.0034 meta_unguarded:+0.0075 mismatch:+0.0016 mismatch_unguarded:+0.0049 oracle_prior:+0.0001
+    mae_single flat 0.0296 meta:-0.0011 meta_unguarded:-0.0008 mismatch:+0.0001 mismatch_unguarded:-0.0001 oracle_prior:-0.0013
+standard.jsonl 20
+  100,40 | w same 0.65 other 0.79
+    mech_error flat 0.1842 meta:+0.0004 meta_unguarded:+0.0007 mismatch:+0.0079 mismatch_unguarded:+0.0135 oracle_prior:+0.0000
+    mae_single flat 0.0717 meta:+0.0000 meta_unguarded:+0.0000 mismatch:+0.0000 mismatch_unguarded:+0.0000 oracle_prior:+0.0000
+  200,80 | w same 0.77 other 0.93
+    mech_error flat 0.1287 meta:-0.0005 meta_unguarded:-0.0001 mismatch:+0.0276 mismatch_unguarded:+0.0321 oracle_prior:-0.0014
+    mae_single flat 0.0619 meta:+0.0000 meta_unguarded:+0.0000 mismatch:+0.0000 mismatch_unguarded:+0.0000 oracle_prior:+0.0000
+  400,160 | w same 0.82 other 0.86
+    mech_error flat 0.0650 meta:-0.0002 meta_unguarded:+0.0000 mismatch:+0.0382 mismatch_unguarded:+0.0564 oracle_prior:-0.0012
+    mae_single flat 0.0534 meta:+0.0001 meta_unguarded:+0.0002 mismatch:+0.0004 mismatch_unguarded:+0.0010 oracle_prior:+0.0001
+  1000,400 | w same 0.63 other 0.27
+    mech_error flat 0.0445 meta:+0.0022 meta_unguarded:+0.0051 mismatch:+0.0040 mismatch_unguarded:+0.0394 oracle_prior:-0.0005
+    mae_single flat 0.0287 meta:-0.0000 meta_unguarded:+0.0006 mismatch:-0.0002 mismatch_unguarded:+0.0060 oracle_prior:-0.0007

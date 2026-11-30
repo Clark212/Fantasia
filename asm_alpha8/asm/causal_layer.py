@@ -77,7 +77,8 @@ from typing import Any
 class CausalLayer:
     def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
                  prior_strength: float = 20.0, controlled: bool = False, mechanism_model: str = "table",
-                 interactions: bool = False) -> None:
+                 interactions: bool = False, meta_prior=None) -> None:
+        self.meta_prior = meta_prior  # 0.6.0: a MechanismPrior learned from earlier tasks (asm/meta_learning.py)
         self.interactions = bool(interactions)  # 0.5.7: interaction-sensitive direct-cause tests
         self._graphs: dict = {}  # (variables, records) -> causal_graph result
         if mechanism_model not in ("table", "logistic", "select", "fused"):
@@ -387,14 +388,45 @@ class CausalLayer:
         return targets, [v for v in variables if v not in targets]
 
     @staticmethod
-    def _table(rows: list, parents: list[str]):
+    def _smoothed(k: int, n: int, base: float) -> tuple[float, float]:
+        """A cell's frequency smoothed toward the records' mean (2 pseudo-records), and its variance."""
+        m = (k + 2 * base) / (n + 2)
+        return m, m * (1 - m) / (n + 2)
+
+    def _meta_weight(self) -> float:
+        """0.6.0: the posterior probability that this task's design cells (grouped by its own graph) come from the
+        learned prior rather than a flat one."""
+        variables = sorted(set(self.marginal) | set(self.design_rows))
+        key = ("meta", self.meta_prior.tasks, len(self.passive_rows), sum(self.design_n.values()), tuple(sorted(self.since.items())))
+        if key not in self._fits:
+            graph = self.causal_graph(variables)
+            cells = [(k, n) for v in self.design_rows for n, k in
+                     self._cells(self._rows(v), sorted(a for a, b in graph if b == v)).values()]
+            self._fits[key] = self.meta_prior.weight(cells)
+        return self._fits[key]
+
+    def _cell_estimate(self):
+        """How a design cell (k ones of n, records' mean `base`) is estimated: smoothed, or (0.6.0) mixed with the
+        learned prior's posterior by the task's meta weight."""
+        if self.meta_prior is None or not self.meta_prior.tasks:
+            return self._smoothed
+        w, prior = self._meta_weight(), self.meta_prior
+
+        def cell(k, n, base):
+            (md, vd), (mg, vg) = self._smoothed(k, n, base), prior.posterior(k, n)
+            return w * mg + (1 - w) * md, w * vg + (1 - w) * vd + w * (1 - w) * (mg - md) ** 2
+        return cell
+
+    @staticmethod
+    def _table(rows: list, parents: list[str], cell=None):
         """One frequency per parent configuration, smoothed toward the records' mean (2 pseudo-records)."""
+        cell = cell or CausalLayer._smoothed
         base = (sum(val for _, val in rows) + 1) / (len(rows) + 2)
         cells: dict[tuple, list] = defaultdict(lambda: [0, 0])
         for setting, val in rows:
-            cell = cells[tuple(setting.get(p) for p in parents)]
-            cell[0], cell[1] = cell[0] + val, cell[1] + 1
-        return lambda config: (lambda c: (c[0] + 2 * base) / (c[1] + 2))(cells.get(tuple(config.get(p) for p in parents), [0, 0]))
+            c = cells[tuple(setting.get(p) for p in parents)]
+            c[0], c[1] = c[0] + val, c[1] + 1
+        return lambda config: cell(*cells.get(tuple(config.get(p) for p in parents), [0, 0]), base)[0]
 
     @staticmethod
     def _logistic(rows: list, parents: list[str], l2: float = 1.0):
@@ -427,7 +459,7 @@ class CausalLayer:
                 break
         return lambda config: sig(w[0] + sum(wp * (2.0 * config[p] - 1) for wp, p in zip(w[1:], parents)))
 
-    def _fused(self, design: list, passive: list, parents: list[str]):
+    def _fused(self, design: list, passive: list, parents: list[str], cell=None):
         """Per parent configuration: the design frequency (unbiased; smoothed as by `_table`) and the passive one
         (precise, but biased when v and its parents are confounded), combined by precision, with the passive variance
         inflated by the bias the two show across configurations (mean squared difference beyond sampling noise)."""
@@ -439,9 +471,11 @@ class CausalLayer:
                 c[2 * i] += 1
                 c[2 * i + 1] += val
 
+        cell = cell or self._smoothed
+
         def parts(c):
-            pd, pp = (c[1] + 2 * base) / (c[0] + 2), (c[3] + 1) / (c[2] + 2)
-            return pd, pd * (1 - pd) / (c[0] + 2), pp, pp * (1 - pp) / (c[2] + 2)
+            (pd, vd), pp = cell(c[1], c[0], base), (c[3] + 1) / (c[2] + 2)
+            return pd, vd, pp, pp * (1 - pp) / (c[2] + 2)
         gaps = [(pd - pp) ** 2 - vd - vp for pd, vd, pp, vp in (parts(c) for c in cells.values() if c[0] and c[2])]
         bias2 = max(0.0, sum(gaps) / len(gaps)) if gaps else 0.25
 
@@ -456,14 +490,14 @@ class CausalLayer:
 
     def _fit(self, v: str, parents: list[str]):
         key = (v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows) if self.mechanism_model == "fused" else 0,
-               self.since.get(v))
+               self.since.get(v), self.meta_prior.tasks if self.meta_prior else 0)
         if key not in self._fits:
             rows = self._rows(v)
-            kind = self.mechanism_model
+            kind, cell = self.mechanism_model, self._cell_estimate()
             full = [(st, val) for st, val in rows if all(p in st for p in parents)]
             if kind == "fused":
                 passive = [(r, r[v]) for r in self._passive_since(self.since.get(v)) if v in r and all(p in r for p in parents)]
-                self._fits[key] = self._fused(full, passive, parents) if full else self._table(rows, parents)
+                self._fits[key] = self._fused(full, passive, parents, cell) if full else self._table(rows, parents, cell)
                 return self._fits[key]
             if kind == "select" and len(full) >= 10:
                 def cv(k):
@@ -478,7 +512,7 @@ class CausalLayer:
                 kind = max(("table", "logistic"), key=lambda k: (cv(k), k == "table"))
             elif kind == "select":
                 kind = "table"
-            self._fits[key] = self._table(rows, parents) if kind == "table" or not full else self._logistic(full, parents)
+            self._fits[key] = self._table(rows, parents, cell) if kind == "table" or not full else self._logistic(full, parents)
         return self._fits[key]
 
     def mechanism(self, v: str, parents: list[str], config: dict) -> float:
