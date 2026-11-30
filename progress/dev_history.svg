@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1788" viewBox="0 0 920 1788" role="img" aria-label="Each DEV step and how much of its pre-registered gate it reached">
-<rect x="0.5" y="0.5" width="919" height="1787" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1834" viewBox="0 0 920 1834" role="img" aria-label="Each DEV step and how much of its pre-registered gate it reached">
+<rect x="0.5" y="0.5" width="919" height="1833" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="20.0" y="34.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#1f2328" text-anchor="start">Each DEV and its pre-registered gate</text>
 <text x="20.0" y="56.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">The bar is the share of the gate's threshold reached; a gate passed fills it. A version moves only when a pre-registered gate passes.</text>
 <text x="470.0" y="76.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#59636e" text-anchor="middle">0</text>
@@ -232,6 +232,13 @@
 <rect x="470" y="1711" width="260" height="14" rx="3" fill="#eaeef2"/>
 <rect x="470" y="1711" width="249.4" height="14" rx="3" fill="#cf222e"/>
 <text x="744.0" y="1722.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#cf222e" text-anchor="start">47 of 49 needed · not passed (loose populations at 40 design records: level with learning alone and with single transfer)</text>
-<line x1="730" y1="82" x2="730" y2="1742" stroke="#1f2328" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="20.0" y="1770.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">Promoted: 0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.5.6, 0.5.7 b, 0.5.8, 0.5.9. Version after the latest DEV: v0.4.0-alpha.7.9 (promoted).</text>
+<rect x="8" y="1742" width="904" height="46" rx="4" fill="#f6f8fa"/>
+<text x="20.0" y="1761.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">0.6.0 b</text>
+<text x="82.0" y="1761.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#1f2328" text-anchor="start">Meta-learning foundation, second attempt: the learned passive bias</text>
+<text x="82.0" y="1778.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#59636e" text-anchor="start">2026-11-30 · G60b: G60's 49 criteria + the fix contributing,…</text>
+<rect x="470" y="1757" width="260" height="14" rx="3" fill="#eaeef2"/>
+<rect x="470" y="1757" width="260.0" height="14" rx="3" fill="#2da44e"/>
+<text x="744.0" y="1768.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#2da44e" text-anchor="start">51 of 51 needed · passed</text>
+<line x1="730" y1="82" x2="730" y2="1788" stroke="#1f2328" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="20.0" y="1816.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">Promoted: 0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.5.6, 0.5.7 b, 0.5.8, 0.5.9, 0.6.0 b. Version after the latest DEV: v0.4.0-alpha.7.9 (promoted).</text>
 </svg>

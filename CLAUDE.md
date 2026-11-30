@@ -17,7 +17,19 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.6.0 Meta-Learning Foundation, first attempt (G60, 2026-11-30): not passed (47 of 49); not reached; the
+- Latest: **0.6.0 Meta-Learning Foundation reached (2026-11-30): second attempt, G60b passed on 600 fresh populations
+  (51 of 51)** (`asm_alpha8/STAGE6_META_LEARNING_0_6_0_B.md`; pre-registration
+  `benchmarks/preregistration/meta_learning_v2_study.md`; records `benchmarks/results/meta_learning/heldout_v2/`).
+  - **The owner's decision on G60's failure:** "Option 2: second 0.6.0 attempt".
+  - **The fix:** `PopulationPrior(bias_prior=True)` / `ASMConfig.causal_meta_passive_bias` (off). Related systems also
+    teach each variable's passive-data bias (`CausalLayer._fused(..., bias_prior)`, one gap per configuration).
+    Battery arm `meta_g60` = G60's prior; `meta_learning_analyze.py --gate-v2`.
+  - **Held-out:** query error vs own at 40 records .071 → .049 (tight), .065 → .052 (loose). It beats single transfer
+    and pooling. Foreign systems cost at most .002.
+  - **A pre-existing quirk:** the 0.5.9 PC baseline (`passive_model`) depends on Python's hash seed. ASM's arms
+    reproduce.
+  - **Next:** 0.6.1 Learning Strategy Selection, the owner's call (the planned run ended at 0.6.0).
+- **0.6.0 Meta-Learning Foundation, first attempt (G60, 2026-11-30): not passed (47 of 49); not reached; the
   run stopped for the owner's decision** (`asm_alpha8/STAGE6_META_LEARNING_0_6_0.md`; pre-registration
   `benchmarks/preregistration/meta_learning_study.md`; battery `benchmarks/meta_learning.py` and `_analyze.py --gate`;
   records `benchmarks/results/meta_learning/`).
@@ -33,7 +45,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - foreign and changed systems stay within the margins.
   - **Failed:** loose populations at 40 design records, level with own (−.0007) and with single transfer (−.0014).
   - **Rejected in development:** a mechanism-cell prior and an effect-size prior (records in `development_*`).
-  - **Options for the owner:** keep 0.6.0 open and go on (0.6.1), a second attempt, or revisit that cell.
+  - **The owner chose a second attempt** (G60b, above), which passed.
 - **The third 0.4.9 attempt (G49c, 2026-11-30): not passed (17 of 19); 0.4.9 not promoted; the owner's run
   stopped for the owner's decision** (`asm_alpha8/ALPHA8_STAGE4_CLOSURE_CHECK_3.md`; pre-registration
   `benchmarks/preregistration/stage4_closure_v3_study.md`; records `benchmarks/results/stage4_closure/heldout_v3/`).
@@ -288,8 +300,8 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - whether G33-A counts as alpha.8.4 evidence on real data (`alpha8_plan.validated` was not changed).
     - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff`, `belief_planner_prune_noops` and `transition_backoff_consistency` defaults (opt-in now).
-    - 0.6.0 after G60: keep open and go on, a second attempt, or revisit the loose 40-record cell.
-  - Next: the owner's decision after G60 failed (2026-11-30). 0.4.9 is open (owner: leave open, go to 0.6.0). 0.5.0-0.5.9 reached
+    - whether to make `causal_meta_learning` and `causal_meta_passive_bias` defaults (0.6.0, opt-in now).
+  - Next: 0.6.1 Learning Strategy Selection (the owner's call). 0.6.0 reached (G60b). 0.4.9 is open (owner: leave open). 0.5.0-0.5.9 reached
     (Stage 5 closed in the lab).
     Also on the map: cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal

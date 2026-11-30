@@ -239,6 +239,15 @@ Controlled Experimentation · 0.5.4 Intervention Learning · 0.5.5 Causal World 
 ## Stage 6 — Meta-learning — 0.6.x
 Learn how to learn more effectively.
 
+**0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;
+`asm_alpha8/STAGE6_META_LEARNING_0_6_0_B.md`):**
+- **What ASM learns:** from earlier related systems, the shared causes, the typical mechanisms, how much systems differ,
+  and how far each variable's passive data can be trusted.
+- **The gain:** a new system's intervention-query error is a quarter to a third lower at small budgets in both tight
+  and loose populations. It beats 0.5.6's single-source transfer and complete pooling.
+- **Protection:** a foreign system costs at most .002, and a changed one nothing.
+- Next: 0.6.1 Learning Strategy Selection (the owner's call).
+
 **0.6.0, first attempt (2026-11-30; `asm_alpha8/STAGE6_META_LEARNING_0_6_0.md`): gate G60 not passed (47 of 49), so
 0.6.0 is not reached; the run stopped for the owner.**
 - **The method:** ASM learns a population prior from earlier related systems: a consensus graph and random-effects
