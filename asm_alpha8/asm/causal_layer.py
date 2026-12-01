@@ -654,6 +654,76 @@ class CausalLayer:
             out += n / (total or 1) * sum(w for vals, w in branches if vals.get(y) == 1)
         return out
 
+    # CAP1: variables with more than two values. Discovery needs nothing new: the plain design contrasts (`controlled` and
+    # `interactions` off) compare any values. Mechanisms, the world model and planning get distribution versions.
+    def domain(self, v: str) -> list:
+        """The values v has taken in any record."""
+        key = ("domain", v, len(self.passive_rows), sum(self.design_n.values()))
+        if key not in self._fits:
+            vals = {r[v] for r in self.passive_rows if v in r} | {val for _, val in self.design_rows.get(v, [])}
+            vals |= {st[v] for rows in self.design_rows.values() for st, _ in rows if v in st}
+            self._fits[key] = sorted(vals)
+        return self._fits[key]
+
+    def mechanism_dist(self, v: str, parents: list[str], config: dict) -> dict:
+        """P(v | do(parents = config)) over v's values: the design frequency in the configuration's cell, smoothed toward
+        v's design distribution (2 pseudo-records); v's passive distribution when it was never a target."""
+        key = ("mdist", v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows))
+        if key not in self._fits:
+            dom, rows = self.domain(v), self._rows(v)
+            src = Counter(val for _, val in rows) if rows else Counter(r[v] for r in self.passive_rows if v in r)
+            base = {a: (src[a] + 1) / (sum(src.values()) + len(dom)) for a in dom}
+            cells: dict = defaultdict(Counter)
+            for st, val in rows:
+                if all(p in st for p in parents):
+                    cells[tuple(st[p] for p in parents)][val] += 1
+            self._fits[key] = (dom, base, cells, bool(rows))
+        dom, base, cells, designed = self._fits[key]
+        if not designed:
+            return dict(base)
+        c = cells.get(tuple(config.get(p) for p in parents), Counter())
+        n = sum(c.values())
+        return {a: (c[a] + 2 * base[a]) / (n + 2) for a in dom}
+
+    def simulate_do_dist(self, setting: dict, y: str, variables: list[str]) -> dict:
+        """P(y | do(setting)) over y's values, from the discovered graph, `mechanism_dist` and the passive joint of the
+        ancestors without learned parents (as `simulate_do`, for any values)."""
+        if y in setting:
+            return {a: float(a == setting[y]) for a in self.domain(y)}
+        edges = self.causal_graph(variables)
+        parents = {v: [a for a, b in edges if b == v] for v in variables}
+        anc, stack = set(), [y]
+        while stack:
+            v = stack.pop()
+            if v not in anc and v not in setting:
+                anc.add(v)
+                stack += parents[v]
+        roots = sorted(v for v in anc if not parents[v])
+        rest, order = anc - set(roots), []
+        while len(order) < len(rest):
+            ready = [v for v in sorted(rest - set(order)) if all(p in setting or p in roots or p in order for p in parents[v])]
+            order.append((ready or sorted(rest - set(order)))[0])
+        configs = Counter(tuple(r[v] for v in roots) for r in self.passive_rows if all(v in r for v in roots)) if roots else Counter({(): 1})
+        total, out = sum(configs.values()), Counter()
+        for cfg, n in configs.items():
+            branches = [({**dict(zip(roots, cfg)), **setting}, 1.0)]
+            for v in order:
+                branches = [({**vals, v: a}, w * p) for vals, w in branches
+                            for a, p in self.mechanism_dist(v, parents[v], vals).items() if p > 0]
+            for vals, w in branches:
+                out[vals[y]] += n / (total or 1) * w
+        return {a: out[a] for a in self.domain(y)}
+
+    def plan_dist(self, y: str, variables: list[str], desired) -> tuple[dict, float]:
+        """(the single-variable setting predicted to make y == desired most likely, that probability), any values."""
+        best = ({}, -1.0)
+        for x in sorted(v for v in variables if v != y):
+            for a in self.domain(x):
+                p = self.simulate_do_dist({x: a}, y, variables).get(desired, 0.0)
+                if p > best[1] + 1e-12:
+                    best = ({x: a}, p)
+        return best
+
     def plan(self, y: str, variables: list[str], max_vars: int = 1, desired: int = 1) -> tuple[dict, float]:
         """(the best setting of at most max_vars variables other than y, its predicted P(y = desired))."""
         best = ({}, -1.0)

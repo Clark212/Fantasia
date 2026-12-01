@@ -302,3 +302,23 @@ def test_precision_allocation_keeps_testing_a_significant_but_imprecise_pair():
         out[allocation] = layer.next_experiment(["x", "y"], {"x": [0, 1], "y": [0, 1]})[0]
     assert out == {"decision": "y", "precision": "x"}
     assert CausalLayer().allocation == "decision"
+
+
+def test_multilevel_mechanisms_world_model_and_plan():
+    """CAP1: a three-level cause x drives y (y = x, mostly); the layer finds the edge from designs and predicts
+    P(y | do(x = a)) over all of y's values, then plans y == 2 with x = 2."""
+    import random
+    from asm.causal_layer import CausalLayer
+    rnd, layer = random.Random(0), CausalLayer()
+    def draw(x=None):
+        x = rnd.randrange(3) if x is None else x
+        return {"x": x, "y": x if rnd.random() < 0.8 else rnd.randrange(3)}
+    for _ in range(300):
+        layer.observe(draw())
+    for i in range(300):
+        rec = draw(i % 3)
+        layer.observe_design({"x": rec["x"]}, {"y": rec["y"]})
+    assert ("x", "y") in layer.causal_graph(["x", "y"])
+    p = layer.simulate_do_dist({"x": 2}, "y", ["x", "y"])
+    assert set(p) == {0, 1, 2} and abs(sum(p.values()) - 1) < 1e-9 and p[2] > 0.8
+    assert layer.plan_dist("y", ["x", "y"], 2)[0] == {"x": 2}
