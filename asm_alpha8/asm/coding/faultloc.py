@@ -661,7 +661,7 @@ def _meta(scores: dict, line: int, kind: str, family: str, original: str, option
 
 
 def generate_candidates(source: str, path: str, suspect: Suspect, ranges: list, line_scores: dict,
-                        extended: bool = False, failure_texts=(), pairs: bool = True) -> list:
+                        extended: bool = False, failure_texts=(), pairs: bool = True, rich: bool = False) -> list:
     """Template repair candidates for one suspect function, most suspicious source lines first.
     extended=False is exactly DEV14 (single-site operator / constant / condition edits). extended=True (DEV15) adds the
     repair_ops families on the same line ordering (DEV14 templates first on each line), then two-edit pairs."""
@@ -686,9 +686,13 @@ def generate_candidates(source: str, path: str, suspect: Suspect, ranges: list, 
     from . import repair_ops as R
     starts = _offsets(source.encode("utf-8"))
     ext_sites = R.site_edits(source, path, ranges, suspect.qname, starts)
+    if rich:  # CAP4: edits inside expressions, after DEV14/DEV15's on each line
+        from . import expr_ops as X
+        ext_sites += X.expr_edits(source, path, ranges, suspect.qname, starts)
     singles = []  # (sort key, Candidate)
     for s in sites + ext_sites:
-        tier, pri = (0, _KIND_PRIORITY[s.kind]) if s.kind in _KIND_PRIORITY else (1, R.FAMILY_PRIORITY[s.kind])
+        tier, pri = (0, _KIND_PRIORITY[s.kind]) if s.kind in _KIND_PRIORITY else \
+            (1, R.FAMILY_PRIORITY[s.kind]) if s.kind in R.FAMILY_PRIORITY else (2, X.FAMILY_PRIORITY[s.kind])
         for k, opt in enumerate(s.options):
             singles.append(((-scores.get(s.line, 0.0), tier, pri, s.start, k), s, opt, None))
     for ins in R.insertion_edits(source, path, ranges, suspect.qname, scores, failure_texts):
@@ -913,7 +917,9 @@ class RepairWorkflow:
                  semantic_check: bool = True, counterexamples: bool = True, explore_alternatives: bool = True,
                  max_extra_candidates: int = 30, competing_max_suspects: int = 8, competing_time_seconds: float = 75.0,
                  extended_ops: bool = True, ranker=None, knowledge=None, shapes=None, steps=None,
-                 phase3_seconds: float | None = None, test_copy_guard: bool = False, regression_suite: list | None = None):
+                 phase3_seconds: float | None = None, test_copy_guard: bool = False, regression_suite: list | None = None,
+                 rich_edits: bool = False):
+        self.rich_edits = rich_edits  # CAP4: expression edits (asm/coding/expr_ops.py) in phase 2; False = earlier space
         self.counterexamples = counterexamples
         self.ranker = ranker  # DEV16 learned candidate ordering (asm.coding.learned.CandidateRanker); None = DEV15 order
         self.knowledge = knowledge  # DEV17 learned procedures (asm.coding.knowledge.KnowledgeBase): phase 3; None = off
@@ -1055,7 +1061,8 @@ class RepairWorkflow:
                                                  + ", ".join(sorted({repr(s) for x in copied for s in x})[:3]), "iteration": it})
                         else:
                             cands = generate_candidates(source, sus.path, sus, ranges_by_file[sus.path], loc.line_scores,
-                                                        extended=extended_phase, failure_texts=list(spectrum.failures.values()))
+                                                        extended=extended_phase, failure_texts=list(spectrum.failures.values()),
+                                                        rich=self.rich_edits and extended_phase)
                         if phase == 2:  # DEV14 templates were already tried in phase 1
                             cands = [c for c in cands if family_of(c.reason) != "single_site"]
                         if self.ranker is not None and cands and phase < 3:  # DEV16: reorder within this phase only

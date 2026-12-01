@@ -303,6 +303,6 @@ def family_of(reason: str) -> str:
     head = (reason or "").split(":", 1)[0].strip()
     if head in ("pair", "learned"):
         return head
-    if head in SITE_FAMILIES or head in INSERT_FAMILIES:
+    if head in SITE_FAMILIES or head in INSERT_FAMILIES or head in ("term", "drop_term", "op", "args", "ret"):  # CAP4
         return head
     return "single_site"
