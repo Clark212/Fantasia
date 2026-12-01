@@ -17,7 +17,24 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **EXT2 (2026-12-01): 0.5.2 and 0.5.8 replicate on link (a second expert network) and stay reached; 0.5.0
+- Latest: **the owner's "1 to 4 in one go" (2026-12-01; "Record and continue", "One focused step each")**:
+  - **EXT3** (`asm_alpha8/EXT3_CLAIM_PRIOR_MUNIN.md`):
+    - **The method:** `ClaimPrior` (`asm/meta_learning.py`; `CausalLayer(claim_prior=...)`, opt-in). Earlier systems
+      of the domain teach how rare and how large effects are; a claim needs posterior ≥ .8. Battery flags
+      `causal_foundation.py --claim-prior=20 --claim-q=0.2`.
+    - **Results:** 0.5.0 passes G50 on munin (0 of 988 claims false) and fresh lab worlds (.027), so it is **reached**.
+      0.5.8 passes on munin, its third network. **0.5.2 fails on munin** (abduction vs none) and is lab-reached again.
+    - **Now:** `externally_validated` = 0.5.0, 0.5.8.
+  - **EXT4** (`asm_alpha8/EXT4_SACHS_REAL_INTERVENTIONS.md`, `benchmarks/sachs_external.py`): Sachs et al.'s real data.
+    Not passed: precision .39, recall .93; correlation .44.
+  - **DEV36** (`asm_alpha8/ALPHA8_CODING_DEV36_IMPLEMENTATION.md`, `benchmarks/dev36_quixbugs.py`): QuixBugs, 24
+    programs. Not passed (2/5): workflow 2 correct / 2 wrong; `causal.filtered` 1/2.
+  - **INT1** (`asm_alpha8/INT1_UNIFIED_AGENT_LOOP.md`, `benchmarks/int1_agent.py`): passed 9/9 on 300 lab populations.
+    - `ASMConfig.causal_memory` (opt-in) keeps `CausalLayer.state` and `PopulationPrior.state` in the engine's memory.
+    - Regret .019/.036 with memory and meta, against .126/.118 without.
+    - A recursion in 0.6.0's engine path was fixed (`PopulationPrior.record` keeps a detached copy).
+  - **Next:** the owner's call.
+- **EXT2 (2026-12-01): 0.5.2 and 0.5.8 replicate on link (a second expert network) and stay reached; 0.5.0
   with the optional-stopping fix still fails on link** (`asm_alpha8/EXT2_EXTERNAL_REPLICATION.md`; pre-registration
   `benchmarks/preregistration/external_causal_v2_study.md`; records `benchmarks/results/external_causal/heldout_link*`,
   `heldout_lab_precision`, `development_ext2`).
@@ -350,7 +367,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff`, `belief_planner_prune_noops` and `transition_backoff_consistency` defaults (opt-in now).
     - whether to make `causal_meta_learning` and `causal_meta_passive_bias` defaults (0.6.0, opt-in now).
-  - Next: the owner's call after EXT2 (2026-12-01). 0.5.2 and 0.5.8 reached (externally validated); the other Stage 5 milestones and 0.6.0 lab-reached; 0.4.9 open.
+  - Next: the owner's call after the 1-4 run (2026-12-01). 0.5.0 and 0.5.8 reached (externally validated); the other Stage 5 milestones and 0.6.0 lab-reached; 0.4.9 open.
     Also on the map: cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal
     intervention (DEV35) on real bugs without passing M4's gate.

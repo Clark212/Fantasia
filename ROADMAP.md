@@ -31,6 +31,17 @@ published expert network, 2 of 11 milestone gates pass.**
 - Real networks favour the passive baseline, give 0.5.3's controlled designs no gain, and raise 0.5.0's false-claim
   rate.
 
+**The owner's "1 to 4 in one go" (2026-12-01; record and continue; one focused step each):**
+1. **EXT3, the real-network gaps** (`asm_alpha8/EXT3_CLAIM_PRIOR_MUNIN.md`): a learned claim prior (opt-in). With it
+   0.5.0 passes G50 on munin and fresh lab worlds and is reached. 0.5.8 replicates on munin; 0.5.2 fails there and
+   returns to lab-reached.
+2. **EXT4, Sachs et al.'s real interventions** (`asm_alpha8/EXT4_SACHS_REAL_INTERVENTIONS.md`): not passed. Precision
+   .39, recall .93: real interventions shift most proteins, and ASM has no model of non-ideal interventions.
+3. **DEV36, code repair on QuixBugs** (`asm_alpha8/ALPHA8_CODING_DEV36_IMPLEMENTATION.md`): not passed. Little is
+   repaired by any arm, and the overfit filter does not help.
+4. **INT1, one agent loop** (`asm_alpha8/INT1_UNIFIED_AGENT_LOOP.md`): passed 9/9 in the lab. Causal memory across
+   restarts makes meta-learning and planning pay off.
+
 **EXT2, replication on link (2026-12-01; `asm_alpha8/EXT2_EXTERNAL_REPLICATION.md`):**
 - 0.5.2 and 0.5.8 pass on a second expert network, so both stay reached.
 - The optional-stopping fix (`causal_allocation='precision'`, opt-in) halves 0.5.0's false claims on andes and passes on

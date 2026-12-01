@@ -1,0 +1,140 @@
+{
+ "spreads": {
+  "tight": {
+   "populations": 150,
+   "means": {
+    "regret": {
+     "full": 0.01858,
+     "no_memory": 0.12623,
+     "no_meta": 0.12623,
+     "no_planning": 0.14102
+    },
+    "mae_single": {
+     "full": 0.04732,
+     "no_memory": 0.07313,
+     "no_meta": 0.07313,
+     "no_planning": 0.04732
+    }
+   },
+   "minus_full": {
+    "no_memory:regret": {
+     "mean": 0.10764,
+     "ci95": [
+      0.0798,
+      0.13698
+     ]
+    },
+    "no_meta:regret": {
+     "mean": 0.10764,
+     "ci95": [
+      0.0798,
+      0.13698
+     ]
+    },
+    "no_planning:regret": {
+     "mean": 0.12243,
+     "ci95": [
+      0.09298,
+      0.15324
+     ]
+    },
+    "no_memory:mae_single": {
+     "mean": 0.02581,
+     "ci95": [
+      0.02287,
+      0.02892
+     ]
+    },
+    "no_meta:mae_single": {
+     "mean": 0.02581,
+     "ci95": [
+      0.02287,
+      0.02892
+     ]
+    },
+    "no_planning:mae_single": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "loose": {
+   "populations": 150,
+   "means": {
+    "regret": {
+     "full": 0.03585,
+     "no_memory": 0.11768,
+     "no_meta": 0.11768,
+     "no_planning": 0.1301
+    },
+    "mae_single": {
+     "full": 0.05301,
+     "no_memory": 0.06579,
+     "no_meta": 0.06579,
+     "no_planning": 0.05301
+    }
+   },
+   "minus_full": {
+    "no_memory:regret": {
+     "mean": 0.08183,
+     "ci95": [
+      0.05698,
+      0.10896
+     ]
+    },
+    "no_meta:regret": {
+     "mean": 0.08183,
+     "ci95": [
+      0.05698,
+      0.10896
+     ]
+    },
+    "no_planning:regret": {
+     "mean": 0.09425,
+     "ci95": [
+      0.06687,
+      0.12433
+     ]
+    },
+    "no_memory:mae_single": {
+     "mean": 0.01279,
+     "ci95": [
+      0.01004,
+      0.01556
+     ]
+    },
+    "no_meta:mae_single": {
+     "mean": 0.01279,
+     "ci95": [
+      0.01004,
+      0.01556
+     ]
+    },
+    "no_planning:mae_single": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "criteria": {
+  "I_tight_regret_beats_no_memory": true,
+  "I_tight_regret_beats_no_meta": true,
+  "I_tight_regret_beats_no_planning": true,
+  "I4_tight_mae_beats_no_memory": true,
+  "I_loose_regret_beats_no_memory": true,
+  "I_loose_regret_beats_no_meta": true,
+  "I_loose_regret_beats_no_planning": true,
+  "I4_loose_mae_beats_no_memory": true,
+  "I5_restored_exactly": true
+ },
+ "passed": true,
+ "met": 9,
+ "of": 9
+}

@@ -11,7 +11,7 @@
     "in_progress": [
       "0.4.9"
     ],
-    "in_progress_note": "open; the owner's 1-4 run (EXT3, EXT4, DEV36, INT1)",
+    "in_progress_note": "open; 1-4 run done (EXT3, EXT4, DEV36, INT1)",
     "next": "0.6.1",
     "promoted_in_progress": [
       "0.5.0",
@@ -518,6 +518,19 @@
       "why": "0.5.0 passes both (reached); 0.5.8 replicates; 0.5.2 fails on munin (returns to lab-reached)",
       "promoted": true,
       "report": "asm_alpha8/EXT3_CLAIM_PRIOR_MUNIN.md"
+    },
+    {
+      "dev": "INT1",
+      "date": "2026-12-01",
+      "title": "Unified agent loop: causal learning, memory, meta-learning, planning",
+      "gate": "INT1: full beats no_memory, no_meta, no_planning (regret) and no_memory (mae) per spread; exact restoration",
+      "kind": "at_least",
+      "needed": 9,
+      "value_reached": 9,
+      "of": 300,
+      "passed": true,
+      "promoted": false,
+      "report": "asm_alpha8/INT1_UNIFIED_AGENT_LOOP.md"
     }
   ]
 }
