@@ -33,6 +33,9 @@ ARMS = ("transfer", "target_only", "source_only", "pooled")
 
 
 def shifted(w: dict, seed: int) -> tuple[dict, list]:
+    if "cpt" in w:  # an expert-network world: its CPTs are changed instead
+        from expert_worlds import shifted as shifted_cpt
+        return shifted_cpt(w, seed)
     rnd, t = random.Random(f"shift:{seed}"), copy.deepcopy(w)
     changed = rnd.sample(t["observed"], rnd.randint(1, 2))
     for v in changed:

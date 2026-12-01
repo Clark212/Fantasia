@@ -13,6 +13,7 @@ Usage: python benchmarks/causal_foundation.py <out.jsonl> --worlds=a:b [--passiv
 import itertools
 import json
 import math
+import os
 import random
 import sys
 from pathlib import Path
@@ -25,6 +26,9 @@ EFFECT, NONE = 0.1, 0.05  # a true effect: |P(y|do x=1) - P(y|do x=0)| >= EFFECT
 
 
 def world(seed: int) -> dict:
+    if os.environ.get("ASM_EXPERT_NETWORK"):  # the external evaluation: a world cut from an expert network
+        from expert_worlds import expert_world
+        return expert_world(os.environ["ASM_EXPERT_NETWORK"], seed)
     rnd = random.Random(seed)
     hidden = [f"u{i}" for i in range(rnd.randint(1, 2))]
     observed = [f"v{i}" for i in range(rnd.randint(5, 7))]
@@ -38,6 +42,8 @@ def world(seed: int) -> dict:
 
 
 def p_one(w: dict, v: str, vals: dict) -> float:
+    if "cpt" in w:  # an expert-network world (expert_worlds.py)
+        return w["cpt"][v]["".join(str(vals[p]) for p in w["parents"][v])]
     if v in w["hidden"]:
         return 1 / (1 + math.exp(-w["bias"][v]))
     s = w["bias"][v] + sum(wt * (2 * vals[p] - 1) for p, wt in w["parents"][v].items())

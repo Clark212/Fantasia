@@ -45,6 +45,9 @@ KINDS = ("related", "changed", "foreign")
 
 def system(base: int, i: int, spread: float) -> dict:
     w, rnd = world(base), random.Random(f"system:{base}:{i}")
+    if "cpt" in w:  # an expert-network world: logit noise on every CPT entry
+        from expert_worlds import perturbed
+        return perturbed(w, rnd, spread)
     w["parents"] = {v: {p: round(wt + rnd.gauss(0, spread), 3) for p, wt in ps.items()} for v, ps in w["parents"].items()}
     w["bias"] = {v: round(b + rnd.gauss(0, spread), 3) for v, b in w["bias"].items()}
     return w
@@ -53,6 +56,9 @@ def system(base: int, i: int, spread: float) -> dict:
 def changed(base: int, i: int, spread: float) -> tuple[dict, str]:
     """A system of the population with one observed variable's mechanism redrawn (it keeps its parents; any variable when none has a parent)."""
     w, rnd = system(base, i, spread), random.Random(f"changed:{base}:{i}")
+    if "cpt" in w:
+        from expert_worlds import redrawn
+        return redrawn(w, rnd)
     v = rnd.choice(sorted(v for v in w["observed"] if w["parents"][v]) or w["observed"])
     w["parents"][v] = {p: round(rnd.choice([-1, 1]) * rnd.uniform(1.0, 2.5), 3) for p in w["parents"][v]}
     w["bias"][v] = round(rnd.uniform(-0.5, 0.5), 3)
@@ -61,7 +67,10 @@ def changed(base: int, i: int, spread: float) -> tuple[dict, str]:
 
 def foreign_base(base: int) -> int:
     """The next base world after `base` with the same observed variables."""
-    names = world(base)["observed"]
+    w = world(base)
+    if "cpt" in w:  # expert worlds use a scrambled related system instead (run_population)
+        return base
+    names = w["observed"]
     return next(s for s in range(base + 1, base + 1000) if world(s)["observed"] == names)
 
 
@@ -108,6 +117,9 @@ def run_population(base: int, spread_name: str, n_past: int = 20, budgets=BUDGET
     fb = foreign_base(base)
     cw, changed_var = changed(base, 900, spread)
     new = {"related": system(base, 800, spread), "changed": cw, "foreign": system(fb, 800, spread)}
+    if "cpt" in new["related"]:  # expert worlds: the foreign system is a related one with its variables' names scrambled
+        from expert_worlds import scrambled
+        new["foreign"] = scrambled(system(base, 801, spread), random.Random(f"foreign:{base}"))
     out = {"base": base, "spread": spread_name, "foreign_base": fb, "changed_variable": changed_var, "kinds": {}}
     for kind, w in new.items():
         obs, tm = w["observed"], TrueModel(w)
