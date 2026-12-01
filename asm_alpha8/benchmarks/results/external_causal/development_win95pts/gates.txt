@@ -1,0 +1,11 @@
+0.5.0 PASSED 5/5 (100 records)
+0.5.1 not passed 4/5 (100 records); failed: A2_skeleton_f1_beats_pc
+0.5.2 not passed 3/4 (100 records); failed: A2_beats_no_abduction
+0.5.3 not passed 1/4 (200 records); failed: A1_f1_gain, A2_counterfactual_gain_all, A3_counterfactual_gain_changing
+0.5.4 not passed 4/5 (100 records); failed: A2_additive_confounded_mechanism_gain
+0.5.5 not passed 8/14 (100 records); failed: additive:mae_effects:beats_layer_0_5_0, additive:mae_joint:beats_layer_0_5_0, additive:mae_single:beats_layer_0_5_0, interaction:mae_effects:beats_layer_0_5_0, interaction:mae_joint:beats_layer_0_5_0, interaction:mae_single:beats_layer_0_5_0
+0.5.6 not passed 18/20 (100 records); failed: additive:mech_changed:not_worse_than_target_only_by_0.02, interaction:mech_changed:not_worse_than_target_only_by_0.02
+0.5.7 PASSED 20/20 (100 records)
+0.5.8 PASSED 22/22 (150 records)
+0.5.9 not passed 69/71 (150 records); failed: additive:regret_single:beats_no_revision, interaction:regret_single:beats_no_revision
+0.6.0 not passed 36/51 (100 records); failed: B1_loose_related_100,40_beats_single, B1_loose_related_200,80_beats_single, B1_loose_related_400,160_beats_single, B1_tight_related_100,40_beats_single, B1_tight_related_200,80_beats_single, B1_tight_related_400,160_beats_single, B2_loose_related_100,40_pooled_margin, B2_loose_related_200,80_pooled_margin, B2_loose_related_400,160_pooled_margin, B2_tight_related_100,40_pooled_margin, B2_tight_related_200,80_pooled_margin, B2_tight_related_400,160_pooled_margin, B3_loose_related_100,40_beats_pooled, B3_loose_related_200,80_beats_pooled, B3_loose_related_400,160_beats_pooled
