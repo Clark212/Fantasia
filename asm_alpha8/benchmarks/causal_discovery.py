@@ -87,8 +87,8 @@ def pc(data: list, names: list) -> tuple[set, set]:
     changed = True
     while changed:  # Meek R1: a -> b - c, a and c nonadjacent: b -> c
         changed = False
-        for a, b in list(directed):
-            for c in adj[b] - {a}:
+        for a, b in sorted(directed):  # sorted: set order follows Python's hash seed (EXT2 fix)
+            for c in sorted(adj[b] - {a}):
                 if c not in adj[a] and (b, c) not in directed and (c, b) not in directed:
                     directed.add((b, c))
                     changed = True
