@@ -77,7 +77,11 @@ from typing import Any
 class CausalLayer:
     def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
                  prior_strength: float = 20.0, controlled: bool = False, mechanism_model: str = "table",
-                 interactions: bool = False, population=None, allocation: str = "decision", claim_prior=None) -> None:
+                 interactions: bool = False, population=None, allocation: str = "decision", claim_prior=None,
+                 passive_fusion: str = "off") -> None:
+        if passive_fusion not in ("off", "safe", "pool"):
+            raise ValueError("passive_fusion must be 'off', 'safe' or 'pool'")
+        self.passive_fusion = passive_fusion  # CAP2: passive records in multi-level mechanisms ('safe': discounted by their bias)
         self.claim_prior = claim_prior  # EXT3: a ClaimPrior learned from earlier systems (asm/meta_learning.py)
         if allocation not in ("decision", "precision"):
             raise ValueError("allocation must be 'decision' or 'precision'")
@@ -677,13 +681,40 @@ class CausalLayer:
             for st, val in rows:
                 if all(p in st for p in parents):
                     cells[tuple(st[p] for p in parents)][val] += 1
-            self._fits[key] = (dom, base, cells, bool(rows))
-        dom, base, cells, designed = self._fits[key]
+            seen: dict = defaultdict(Counter)
+            if rows and self.passive_fusion != "off":
+                for r in self._passive_since(self.since.get(v)):
+                    if v in r and all(p in r for p in parents):
+                        seen[tuple(r[p] for p in parents)][r[v]] += 1
+            bias = self._bias2(cells, seen, dom) if self.passive_fusion == "safe" else 0.0
+            self._fits[key] = (dom, base, cells, bool(rows), seen, bias)
+        dom, base, cells, designed, seen, bias = self._fits[key]
         if not designed:
             return dict(base)
-        c = cells.get(tuple(config.get(p) for p in parents), Counter())
-        n = sum(c.values())
-        return {a: (c[a] + 2 * base[a]) / (n + 2) for a in dom}
+        cfg = tuple(config.get(p) for p in parents)
+        c, s = cells.get(cfg, Counter()), seen.get(cfg, Counter())
+        n, m = sum(c.values()), sum(s.values())
+        d = {a: (c[a] + 2 * base[a]) / (n + 2) for a in dom}
+        if not m:
+            return d
+        p = {a: s[a] / m for a in dom}
+        var_d, var_p = sum(q * (1 - q) for q in d.values()) / (n + 3), sum(q * (1 - q) for q in p.values()) / m
+        lam = var_d / (var_d + var_p + bias) if var_d + var_p + bias > 0 else 0.0
+        return {a: lam * p[a] + (1 - lam) * d[a] for a in dom}
+
+    @staticmethod
+    def _bias2(cells: dict, seen: dict, dom: list) -> float:
+        """CAP2: the squared bias of v's passive cells against its design cells (a hidden confounder of v and its parents
+        makes passive P(v | parents) differ from P(v | do(parents))): per cell both have, the squared distance less both
+        sampling variances, averaged over cells by their design records and floored at 0."""
+        est = []
+        for cfg, c in cells.items():
+            s, n = seen.get(cfg), sum(c.values())
+            if s and n > 1:
+                m = sum(s.values())
+                d, p = {a: c[a] / n for a in dom}, {a: s[a] / m for a in dom}
+                est.append((n, sum((d[a] - p[a]) ** 2 - d[a] * (1 - d[a]) / (n - 1) - p[a] * (1 - p[a]) / m for a in dom)))
+        return max(0.0, sum(n * e for n, e in est) / sum(n for n, _ in est)) if est else 0.0
 
     def simulate_do_dist(self, setting: dict, y: str, variables: list[str]) -> dict:
         """P(y | do(setting)) over y's values, from the discovered graph, `mechanism_dist` and the passive joint of the

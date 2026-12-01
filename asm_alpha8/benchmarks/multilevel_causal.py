@@ -13,7 +13,11 @@ Arms, on the same data:
   marginal     P(y) from the passive records (no effect).
 Scores: tv, the mean total-variation distance between predicted and true P(y | do(x = a)) over every ordered pair and
 value; regret of a single-variable plan for 3 goals (y == a random non-first state), against the best true setting.
-Usage: python benchmarks/multilevel_causal.py <network.bif> <out.jsonl> --worlds=a:b
+CAP2 (--cap2): arms asm_safe and asm_pool (`CausalLayer(passive_fusion=...)`), and tv_confounded, the tv over queries
+whose true P(y | do(x = a)) differs from the true P(y | x = a) by more than .05.
+The network "lab" gives CAP2's lab family (`lab_world`), where pooling passive records is biased; tv_pair is the tv of
+P(child | do(parent)) for the confounded parent and child.
+Usage: python benchmarks/multilevel_causal.py <network.bif | lab> <out.jsonl> --worlds=a:b [--cap2]
 """
 import itertools
 import json
@@ -75,6 +79,28 @@ def world(path: str, seed: int) -> dict:
     raise ValueError(f"no multi-level world in {path}")
 
 
+def lab_world(seed: int) -> dict:
+    """CAP2's lab family: 4 observed variables with 3 values, in a random order with each earlier one a parent with
+    probability .5, and a hidden 3-value root H that drives a variable and one of its parents (a confounded mechanism).
+    Sharp tables (Dirichlet .5)."""
+    rnd = random.Random(f"multilevel:lab:{seed}")
+    obs = [f"V{i}" for i in range(4)]
+    parents = {v: [u for u in obs[:i] if rnd.random() < 0.5] for i, v in enumerate(obs)}
+    child = rnd.choice(obs[1:])
+    if not parents[child]:
+        parents[child] = [rnd.choice(obs[:obs.index(child)])]
+    for v in (child, rnd.choice(parents[child])):
+        parents[v] = parents[v] + ["H"]
+    parents["H"], k = [], {v: 3 for v in obs + ["H"]}
+
+    def draw():
+        g = [rnd.gammavariate(0.5, 1) + 1e-9 for _ in range(3)]
+        return [x / sum(g) for x in g]
+    cpt = {v: {key: draw() for key in itertools.product(range(3), repeat=len(parents[v]))} for v in obs + ["H"]}
+    return {"seed": seed, "network": "lab", "observed": obs, "hidden": ["H"], "k": k, "parents": parents, "cpt": cpt,
+            "order": obs}
+
+
 def fold(w: dict, h: str, child: str) -> None:
     ph, ps = w["cpt"][h][()], w["parents"][child]
     i, rest = ps.index(h), [p for p in ps if p != h]
@@ -102,8 +128,8 @@ def sample(w: dict, rnd, setting: dict | None = None) -> dict:
     return {v: vals[v] for v in w["observed"]}
 
 
-def truth(w: dict, setting: dict) -> dict:
-    """{y: [P(y = a | do(setting))]} for every observed y, by enumeration."""
+def truth(w: dict, setting: dict, given: dict | None = None) -> dict:
+    """{y: [P(y = a | do(setting), given)]} for every observed y, by enumeration (CAP2: `given` conditions, as seeing)."""
     names = w["hidden"] + w["order"]
     out = {y: [0.0] * w["k"][y] for y in w["observed"]}
     for vals_t in itertools.product(*[range(w["k"][v]) for v in names]):
@@ -112,17 +138,20 @@ def truth(w: dict, setting: dict) -> dict:
             p *= (1.0 if vals[v] == setting[v] else 0.0) if v in setting else dist(w, v, vals)[vals[v]]
             if p == 0.0:
                 break
+        if p and given and any(vals[g] != gv for g, gv in given.items()):
+            p = 0.0
         if p:
             for y in w["observed"]:
                 out[y][vals[y]] += p
-    return out
+    z = sum(out[w["observed"][0]])
+    return {y: [q / z for q in ps] for y, ps in out.items()} if z > 0 else None  # None: `given` is impossible
 
 
-def learn(w: dict, seed: int, binary: bool = False) -> CausalLayer:
+def learn(w: dict, seed: int, binary: bool = False, **kw) -> CausalLayer:
     obs = w["observed"]
     rnd, coin = random.Random(seed * 7919 + 1), random.Random(seed * 7919 + 3)
     conv = (lambda r: {v: int(x == 0) for v, x in r.items()}) if binary else (lambda r: r)  # noqa: E731
-    layer = (CausalLayer(controlled=True, interactions=True, mechanism_model="fused") if binary else CausalLayer())
+    layer = (CausalLayer(controlled=True, interactions=True, mechanism_model="fused") if binary else CausalLayer(**kw))
     for _ in range(20):
         for _ in range(50):
             layer.observe(conv(sample(w, rnd)))
@@ -134,8 +163,8 @@ def learn(w: dict, seed: int, binary: bool = False) -> CausalLayer:
     return layer
 
 
-def run_world(path: str, seed: int, n_goals: int = 3) -> dict:
-    w = world(path, seed)
+def run_world(path: str, seed: int, n_goals: int = 3, cap2: bool = False) -> dict:
+    w = lab_world(seed) if path == "lab" else world(path, seed)
     obs = w["observed"]
     queries = [(x, a) for x in obs for a in range(w["k"][x])]
     true = {q: truth(w, {q[0]: q[1]}) for q in queries}
@@ -152,15 +181,24 @@ def run_world(path: str, seed: int, n_goals: int = 3) -> dict:
         p0 = binl.simulate_do({x: int(a == 0)}, y, obs)  # binary value 1 means "first state"
         rest = sum(pshare[y][1:]) or 1.0
         return [p0] + [(1 - p0) * pshare[y][b] / rest for b in range(1, w["k"][y])]
-    preds = {"asm": lambda x, a, y: [asm.simulate_do_dist({x: a}, y, obs).get(b, 0.0) for b in range(w["k"][y])],
-             "binarized": binarized, "correlation": corr, "marginal": lambda x, a, y: pshare[y]}
+    layer_pred = lambda lay: lambda x, a, y: [lay.simulate_do_dist({x: a}, y, obs).get(b, 0.0) for b in range(w["k"][y])]  # noqa: E731
+    preds = {"asm": layer_pred(asm), "binarized": binarized, "correlation": corr, "marginal": lambda x, a, y: pshare[y]}
+    if cap2:  # CAP2: passive records in the mechanisms, safely (unless biased) and always (pooled)
+        preds |= {f"asm_{m}": layer_pred(learn(w, seed, passive_fusion=m)) for m in ("safe", "pool")}
     tv = {arm: [] for arm in preds}
+    tvc = {arm: [] for arm in preds}  # CAP2: queries whose truth differs from seeing (confounded) by more than .05
+    tvd = lambda p, t: 0.5 * sum(abs(pi - ti) for pi, ti in zip(p, t))  # noqa: E731
+    pair = [v for v in obs if "H" in w["parents"][v]] if w["network"] == "lab" else []  # the confounded mechanism
+    tvp = {arm: [tvd(f(pair[0], a, pair[1]), true[(pair[0], a)][pair[1]]) for a in range(3)] for arm, f in preds.items()} if pair else {}
     for x, a in queries:
+        seen = truth(w, {}, {x: a}) if cap2 else None
         for y in obs:
             if y != x:
                 for arm, f in preds.items():
                     p = f(x, a, y)
-                    tv[arm].append(0.5 * sum(abs(pi - ti) for pi, ti in zip(p, true[(x, a)][y])))
+                    tv[arm].append(tvd(p, true[(x, a)][y]))
+                    if seen and tvd(seen[y], true[(x, a)][y]) > 0.05:
+                        tvc[arm].append(tvd(p, true[(x, a)][y]))
     q = random.Random(f"goals:{seed}")
     regret = {arm: [] for arm in preds}
     for _ in range(n_goals):
@@ -174,7 +212,11 @@ def run_world(path: str, seed: int, n_goals: int = 3) -> dict:
             regret[arm].append(best - value[choice])
     return {"world": w["seed"], "network": w["network"], "observed": obs, "levels": [w["k"][v] for v in obs],
             "hidden": w["hidden"], "arms": {arm: {"tv": round(sum(tv[arm]) / len(tv[arm]), 5),
-                                                 "regret": round(sum(regret[arm]) / len(regret[arm]), 5)} for arm in preds}}
+                                                 "regret": round(sum(regret[arm]) / len(regret[arm]), 5),
+                                                 **({"tv_confounded": round(sum(tvc[arm]) / len(tvc[arm]), 5),
+                                                     "n_confounded": len(tvc[arm])} if cap2 and tvc[arm] else {}),
+                                                 **({"tv_pair": round(sum(tvp[arm]) / 3, 5)} if pair else {})}
+                                           for arm in preds}}
 
 
 def main():
@@ -184,7 +226,7 @@ def main():
     with out.open("a") as fh:
         for seed in range(a, b):
             if seed not in done:
-                fh.write(json.dumps(run_world(path, seed)) + "\n")
+                fh.write(json.dumps(run_world(path, seed, cap2="--cap2" in sys.argv)) + "\n")
                 fh.flush()
 
 

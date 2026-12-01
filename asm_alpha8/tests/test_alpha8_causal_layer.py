@@ -322,3 +322,32 @@ def test_multilevel_mechanisms_world_model_and_plan():
     p = layer.simulate_do_dist({"x": 2}, "y", ["x", "y"])
     assert set(p) == {0, 1, 2} and abs(sum(p.values()) - 1) < 1e-9 and p[2] > 0.8
     assert layer.plan_dist("y", ["x", "y"], 2)[0] == {"x": 2}
+
+
+def test_passive_fusion_discounts_confounded_passive_data():
+    """CAP2: unconfounded passive records sharpen a multi-level mechanism; when a hidden h drives both x and y, passive
+    P(y | x) is biased, and 'safe' fusion stays near the designs while 'pool' follows the bias."""
+    import random
+    from asm.causal_layer import CausalLayer
+    import pytest
+    with pytest.raises(ValueError):
+        CausalLayer(passive_fusion="always")
+
+    def fit(confounded: bool, mode: str) -> float:
+        rnd, layer = random.Random(1), CausalLayer(passive_fusion=mode)
+        def draw(x=None):
+            h = rnd.randrange(3)
+            x = (h if confounded and rnd.random() < 0.9 else rnd.randrange(3)) if x is None else x
+            y = (h if confounded else x) if rnd.random() < 0.7 else rnd.randrange(3)
+            return {"x": x, "y": y}
+        for _ in range(1000):
+            layer.observe(draw())
+        for i in range(60):
+            rec = draw(i % 3)
+            layer.observe_design({"x": rec["x"]}, {"y": rec["y"]})
+        return layer.mechanism_dist("y", ["x"], {"x": 0})[0]
+
+    # unconfounded: the truth is P(y = 0 | do(x = 0)) = .8; with passive data the estimate is no worse
+    assert abs(fit(False, "safe") - 0.8) <= abs(fit(False, "off") - 0.8) + 0.02
+    # confounded: the truth is 1/3 (y ignores x); pooling follows the passive bias (about .7), 'safe' does not
+    assert fit(True, "pool") > 0.5 and abs(fit(True, "safe") - 1 / 3) < 0.15
