@@ -1,0 +1,10 @@
+andes_cp.jsonl claims 273 false 4 rate 0.0147 recall 0.384
+andes_q0.1.jsonl claims 290 false 7 rate 0.0241 recall 0.404
+andes_q0.2.jsonl claims 311 false 8 rate 0.0257 recall 0.4327
+lab_cp.jsonl claims 538 false 5 rate 0.0093 recall 0.4841
+lab_q0.1.jsonl claims 586 false 9 rate 0.0154 recall 0.5241
+lab_q0.2.jsonl claims 645 false 15 rate 0.0233 recall 0.5723
+link_cp.jsonl claims 37 false 0 rate 0.0 recall 0.3558
+link_q0.1.jsonl claims 39 false 0 rate 0.0 recall 0.375
+link_q0.2.jsonl claims 43 false 1 rate 0.0233 recall 0.4038
+win95_cp.jsonl claims 345 false 0 rate 0.0 recall 0.7084

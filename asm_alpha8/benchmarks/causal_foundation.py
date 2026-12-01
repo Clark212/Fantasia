@@ -10,6 +10,8 @@ Arms: asm (ASM's layer, choosing its own experiments); random_experiments (the s
 passive_only (no interventions); see (the correlation baseline: predicts P(Y | X = x), calls every association causal).
 Usage: python benchmarks/causal_foundation.py <out.jsonl> --worlds=a:b [--passive=N] [--budget=B] [--round=R]
        [--allocation=decision|precision] (EXT2: the asm arm's experiment allocation; 'decision' by default)
+       [--claim-prior=K] (EXT3: a ClaimPrior learned from K earlier worlds, seeds 900000..900000+K-1, with the asm arm's
+       procedure; every arm's layer then uses it) [--claim-q=Q] (its posterior threshold, .05 by default)
 """
 import itertools
 import json
@@ -79,14 +81,37 @@ def truth(w: dict, x: str, xv: int) -> dict:
     return out
 
 
-def run_world(seed: int, n_passive: int, budget: int, round_size: int, allocation: str = "decision") -> dict:
+def learn(w: dict, seed: int, layer: CausalLayer, n_passive: int, budget: int, round_size: int) -> CausalLayer:
+    """The asm arm's procedure: passive records, then ASM's own experiments (0.5.0)."""
+    obs, rnd = w["observed"], random.Random(seed * 7919 + 1)
+    for _ in range(n_passive):
+        layer.observe(sample(w, rnd))
+    for _ in range(budget // round_size):
+        x, xv = layer.next_experiment(obs, {v: [0, 1] for v in obs})
+        for _ in range(round_size):
+            rec = sample(w, rnd, do=(x, xv))
+            layer.observe_intervention(x, xv, {k: v for k, v in rec.items() if k != x})
+    return layer
+
+
+def claim_prior(k: int, n_passive: int, budget: int, round_size: int, allocation: str, q: float = 0.05):
+    """EXT3: a ClaimPrior from k earlier worlds of the same domain (seeds 900000...)."""
+    from asm.meta_learning import ClaimPrior
+    prior = ClaimPrior(q)
+    for seed in range(900000, 900000 + k):
+        w = world(seed)
+        prior.record(learn(w, seed, CausalLayer(allocation=allocation), n_passive, budget, round_size), w["observed"])
+    return prior
+
+
+def run_world(seed: int, n_passive: int, budget: int, round_size: int, allocation: str = "decision", prior=None) -> dict:
     w = world(seed)
     obs = w["observed"]
     true = {(x, xv): truth(w, x, xv) for x in obs for xv in (0, 1)}
     effect = {(x, y): abs(true[(x, 1)][y] - true[(x, 0)][y]) for x in obs for y in obs if x != y}
     out = {}
     for arm in ARMS:
-        rnd, layer = random.Random(seed * 7919 + 1), CausalLayer(allocation=allocation)  # same passive records for every arm
+        rnd, layer = random.Random(seed * 7919 + 1), CausalLayer(allocation=allocation, claim_prior=prior)  # same passive records
         for _ in range(n_passive):
             layer.observe(sample(w, rnd))
         pick = random.Random(seed * 7919 + 2)
@@ -129,10 +154,12 @@ def main():
     a, b = (int(x) for x in arg("worlds", "0:1").split(":"))
     n_passive, budget, round_size = int(arg("passive", "1000")), int(arg("budget", "400")), int(arg("round", "20"))
     done = {json.loads(line)["world"]["seed"] for line in out.open()} if out.exists() else set()
+    allocation, k = arg("allocation", "decision"), int(arg("claim-prior", "0"))
+    prior = claim_prior(k, n_passive, budget, round_size, allocation, float(arg("claim-q", "0.05"))) if k and any(s not in done for s in range(a, b)) else None
     with out.open("a") as fh:
         for seed in range(a, b):
             if seed not in done:
-                rec = run_world(seed, n_passive, budget, round_size, arg("allocation", "decision"))
+                rec = run_world(seed, n_passive, budget, round_size, allocation, prior)
                 fh.write(json.dumps(rec) + "\n")
                 fh.flush()
 

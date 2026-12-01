@@ -85,3 +85,23 @@ def test_off_by_default_and_through_the_engine(tmp_path):
     e.new_causal_system(["x", "y"])
     assert e.causal_population.tasks == 1 and e.causal.population is e.causal_population and not e.causal.design_rows
     e.close(save_snapshot=False)
+
+
+def test_claim_prior_learns_that_effects_are_rare_and_demands_more_evidence():
+    """EXT3: from earlier systems where most tested pairs have no effect, the learned prior requires stronger evidence
+    than a vague prior for the same contrast; with a vague prior a moderate contrast is accepted."""
+    from asm.meta_learning import ClaimPrior
+
+    class Past:
+        def __init__(self, stats):
+            self.stats = stats
+
+        def do_stats(self, variables):
+            return self.stats
+    rare = ClaimPrior(q=0.2)
+    for _ in range(20):  # 9 of 10 tested pairs without effect, 1 with a large one
+        rare.record(Past([(j % 3 / 100, 0.05) for j in range(9)] + [(0.5, 0.05)]), [])
+    vague = ClaimPrior(q=0.2)
+    assert rare.p_effect(0.12, 0.05) < vague.p_effect(0.12, 0.05) and rare.p_effect(0.5, 0.05) > 0.99
+    assert rare.fits([(0.02, 0.05), (0.01, 0.05), (0.5, 0.05)])
+    assert not ClaimPrior().tasks and CausalLayer().claim_prior is None

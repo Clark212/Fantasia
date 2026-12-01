@@ -77,7 +77,8 @@ from typing import Any
 class CausalLayer:
     def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
                  prior_strength: float = 20.0, controlled: bool = False, mechanism_model: str = "table",
-                 interactions: bool = False, population=None, allocation: str = "decision") -> None:
+                 interactions: bool = False, population=None, allocation: str = "decision", claim_prior=None) -> None:
+        self.claim_prior = claim_prior  # EXT3: a ClaimPrior learned from earlier systems (asm/meta_learning.py)
         if allocation not in ("decision", "precision"):
             raise ValueError("allocation must be 'decision' or 'precision'")
         self.allocation = allocation  # EXT2: 'precision' keeps testing a 'causal' pair until its interval is narrow
@@ -239,13 +240,30 @@ class CausalLayer:
                         best = (diff, half)
         return best
 
+    def do_stats(self, variables: list[str]) -> list[tuple[float, float]]:
+        """EXT3: (|do contrast|, its standard error) of every pair with interventional evidence."""
+        z = self._z(self.do)
+        return [(c[0], c[1] / z) for x in variables for y in variables if x != y
+                if (c := self._contrast(self.do, y, x)) is not None]
+
+    def _claim_prior_fits(self) -> bool:
+        key = ("claim_fit", sum(sum(c.values()) for c in self.do.values()))
+        if key not in self._fits:
+            names = sorted({k[0] for k in self.do} | {k[2] for k in self.do})
+            self._fits[key] = self.claim_prior.fits(self.do_stats(names))
+        return self._fits[key]
+
     def effect(self, x: str, y: str) -> dict:
         """The causal status of x -> y: causal, no_effect, undetermined (interventions inconclusive),
         associated_untested, not_associated (passive data only, no association), or unknown."""
         done = self._contrast(self.do, y, x)
         if done is not None:
             diff, half = done
-            status = "causal" if diff - half > 0 else "no_effect" if diff + half < self.negligible else "undetermined"
+            if self.claim_prior is not None and self.claim_prior.tasks and self._claim_prior_fits():
+                found = self.claim_prior.p_effect(diff, half / self._z(self.do)) >= 1 - self.claim_prior.q
+            else:
+                found = diff - half > 0
+            status = "causal" if found else "no_effect" if diff + half < self.negligible else "undetermined"
             return {"status": status, "do_difference": round(diff, 4), "interval": round(half, 4)}
         seen = self._contrast(self.see, y, x)
         if seen is None:

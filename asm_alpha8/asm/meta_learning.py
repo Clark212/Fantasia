@@ -131,3 +131,51 @@ class PopulationPrior:
         stat = sum(s for v, (s, _) in per_var.items() if v in keep) + sum(terms)
         df = sum(d for v, (_, d) in per_var.items() if v in keep) + len(terms)
         return chi2_sf(stat, df), p_var
+
+
+# EXT3: a claim prior learned from earlier systems of the same domain (per-claim false-claim control).
+EFFECT_GRID = [i / 20 for i in range(20)]  # effect magnitudes 0, .05, ..., .95
+EFFECT_VAGUE = [0.5] + [0.5 / 19] * 19
+
+
+def _effect_lik(d: float, se: float) -> list[float]:
+    """Density of an observed effect magnitude d at each grid magnitude (folded normal)."""
+    se = max(se, 1e-6)
+    return [(math.exp(-0.5 * ((d - g) / se) ** 2) + math.exp(-0.5 * ((d + g) / se) ** 2)) / se for g in EFFECT_GRID]
+
+
+class ClaimPrior:
+    """How often a tested pair has an effect, and how large effects are, learned by empirical Bayes (a grid prior over
+    effect magnitudes, EM) from the intervention contrasts of earlier systems (`CausalLayer.do`; never the truth).
+    `CausalLayer(claim_prior=...)` then calls x -> y causal when the posterior probability of a nonzero effect is at
+    least 1 - q, while the new system's own contrasts favour this prior over a vague one (Bayes factor > 1); otherwise
+    the Bonferroni test is kept."""
+
+    def __init__(self, q: float = 0.05) -> None:
+        self.q, self.stats, self.tasks, self.weights = float(q), [], 0, list(EFFECT_VAGUE)
+
+    def record(self, layer, variables: list[str]) -> None:
+        self.stats += layer.do_stats(list(variables))
+        self.tasks += 1
+        rows, g = [_effect_lik(d, se) for d, se in self.stats], list(EFFECT_VAGUE)
+        for _ in range(500):
+            acc = [0.0] * len(g)
+            for lik in rows:
+                post = [a * b for a, b in zip(g, lik)]
+                s = sum(post) or 1.0
+                acc = [a + x / s for a, x in zip(acc, post)]
+            g = [max(a / len(rows), 1e-12) for a in acc] if rows else g
+        self.weights = g
+
+    def p_effect(self, d: float, se: float) -> float:
+        post = [a * b for a, b in zip(self.weights, _effect_lik(d, se))]
+        return 1 - post[0] / (sum(post) or 1.0)
+
+    def fits(self, stats: list[tuple[float, float]]) -> bool:
+        """Do these contrasts favour the learned prior over the vague one?"""
+        lb = 0.0
+        for d, se in stats:
+            lik = _effect_lik(d, se)
+            lb += math.log(max(sum(w * x for w, x in zip(self.weights, lik)), 1e-300))
+            lb -= math.log(max(sum(w * x for w, x in zip(EFFECT_VAGUE, lik)), 1e-300))
+        return bool(stats) and lb > 0
