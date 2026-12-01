@@ -29,7 +29,11 @@
    - Planning works: regret .003 against .060 for the old binary stack.
    - Query error is level with that stack and slightly worse than "no effect": pigs' effects are small and rare.
    - The next fix: a claim-prior-style shrinkage for multi-level mechanisms.
-2. CAP2, safe use of observational data (held-out hailfinder).
+2. **CAP2, safe use of observational data** (`asm_alpha8/CAP2_SAFE_PASSIVE_DATA.md`): passed 7/7.
+   - `passive_fusion='safe'` (opt-in) weights passive cells by their error and discounts them by their bias.
+   - On hailfinder, query error falls from .056 to .039; it beats no effect, the binary stack and correlation.
+   - On a confounded mechanism it is safer than pooling.
+   - Only 8 distinct hailfinder worlds.
 3. CAP3, imperfect interventions.
 4. CAP4, richer code-repair edits.
 

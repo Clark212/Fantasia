@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="2202" viewBox="0 0 920 2202" role="img" aria-label="Each DEV step and how much of its pre-registered gate it reached">
-<rect x="0.5" y="0.5" width="919" height="2201" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="2248" viewBox="0 0 920 2248" role="img" aria-label="Each DEV step and how much of its pre-registered gate it reached">
+<rect x="0.5" y="0.5" width="919" height="2247" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="20.0" y="34.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#1f2328" text-anchor="start">Each DEV and its pre-registered gate</text>
 <text x="20.0" y="56.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">The bar is the share of the gate's threshold reached; a gate passed fills it. A version moves only when a pre-registered gate passes.</text>
 <text x="470.0" y="76.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#59636e" text-anchor="middle">0</text>
@@ -291,6 +291,12 @@
 <rect x="470" y="2125" width="260" height="14" rx="3" fill="#eaeef2"/>
 <rect x="470" y="2125" width="156.0" height="14" rx="3" fill="#cf222e"/>
 <text x="744.0" y="2136.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#cf222e" text-anchor="start">3 of 5 needed · not passed (pigs' effects are small and rare; no-effect is hard to beat on query error; planning passes)</text>
-<line x1="730" y1="82" x2="730" y2="2156" stroke="#1f2328" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="20.0" y="2184.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">Promoted: 0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.5.6, 0.5.7 b, 0.5.8, 0.5.9, 0.6.0 b, EXT1, EXT2, EXT3. Version after the latest DEV: v0.4.0-alpha.7.9 (promoted).</text>
+<text x="20.0" y="2175.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">CAP2</text>
+<text x="82.0" y="2175.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#1f2328" text-anchor="start">Safe use of observational data in multi-level mechanisms, held-out on hailfinder</text>
+<text x="82.0" y="2192.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#59636e" text-anchor="start">2026-12-01 · safe fusion beats design-only, no-effect,…</text>
+<rect x="470" y="2171" width="260" height="14" rx="3" fill="#eaeef2"/>
+<rect x="470" y="2171" width="260.0" height="14" rx="3" fill="#2da44e"/>
+<text x="744.0" y="2182.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#2da44e" text-anchor="start">7 of 7 needed · passed</text>
+<line x1="730" y1="82" x2="730" y2="2202" stroke="#1f2328" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="20.0" y="2230.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">Promoted: 0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.5.6, 0.5.7 b, 0.5.8, 0.5.9, 0.6.0 b, EXT1, EXT2, EXT3. Version after the latest DEV: v0.4.0-alpha.7.9 (promoted).</text>
 </svg>

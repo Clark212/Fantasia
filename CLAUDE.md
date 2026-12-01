@@ -24,7 +24,12 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - The new `CausalLayer` methods are `domain`, `mechanism_dist`, `simulate_do_dist` and `plan_dist`.
     - Planning passes (regret .003 against .060 for the binarized old stack).
     - Query error is level with binarized and worse than no-effect (−.0024): 86% of pigs' effects are < .01.
-  - **Next:** CAP2 (held-out hailfinder, `results/external_causal/CAP_HELDOUT_NETWORKS.md`), then CAP3 and CAP4.
+  - **CAP2** (`asm_alpha8/CAP2_SAFE_PASSIVE_DATA.md`, `multilevel_causal.py --cap2`): **passed 7/7** on hailfinder
+    plus a confounded lab family.
+    - `CausalLayer(passive_fusion='safe')` (opt-in) weights passive cells by MSE: λ = var_d/(var_d+var_p+b²).
+    - Query error falls from .056 to .039.
+    - Only 8 distinct hailfinder worlds.
+  - **Next:** CAP3 (imperfect interventions), then CAP4.
 - Earlier: **the generalization fixes are engine defaults (owner, 2026-12-01: "Build fixes in as defaults"); EXT5 not
   passed (2/5)** (`asm_alpha8/EXT5_DEFAULTS_HEPAR2.md`; `benchmarks/ext5_defaults.py`).
   - **Defaults now on in `ASMConfig`:** `causal_meta_learning`, `causal_meta_passive_bias`,

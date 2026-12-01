@@ -559,6 +559,20 @@
       "why": "pigs' effects are small and rare; no-effect is hard to beat on query error; planning passes",
       "promoted": false,
       "report": "asm_alpha8/CAP1_MULTILEVEL_VARIABLES.md"
+    },
+    {
+      "dev": "CAP2",
+      "date": "2026-12-01",
+      "title": "Safe use of observational data in multi-level mechanisms, held-out on hailfinder",
+      "gate": "safe fusion beats design-only, no-effect, binarized, correlation on tv; regret non-inferior; safer than pooling on a confounded mechanism",
+      "kind": "at_least",
+      "needed": 7,
+      "value_reached": 7,
+      "of": 400,
+      "passed": true,
+      "why": "query error .056 -> .039 on hailfinder; only 8 distinct hailfinder worlds",
+      "promoted": false,
+      "report": "asm_alpha8/CAP2_SAFE_PASSIVE_DATA.md"
     }
   ]
 }

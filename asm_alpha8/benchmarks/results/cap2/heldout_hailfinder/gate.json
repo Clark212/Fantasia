@@ -1,0 +1,75 @@
+{
+ "S1": {
+  "score": "tv",
+  "arm": "asm",
+  "base": "asm_safe",
+  "diff": 0.0166,
+  "lo": 0.0151,
+  "hi": 0.0181,
+  "passed": true
+ },
+ "S2": {
+  "score": "tv",
+  "arm": "marginal",
+  "base": "asm_safe",
+  "diff": 0.0554,
+  "lo": 0.0506,
+  "hi": 0.0602,
+  "passed": true
+ },
+ "S3": {
+  "score": "tv",
+  "arm": "binarized",
+  "base": "asm_safe",
+  "diff": 0.0413,
+  "lo": 0.0371,
+  "hi": 0.0454,
+  "passed": true
+ },
+ "S4": {
+  "score": "tv",
+  "arm": "correlation",
+  "base": "asm_safe",
+  "diff": 0.0682,
+  "lo": 0.0637,
+  "hi": 0.0726,
+  "passed": true
+ },
+ "S5": {
+  "score": "regret",
+  "arm": "asm",
+  "base": "asm_safe",
+  "diff": 0.0028,
+  "lo": 0.001,
+  "hi": 0.005,
+  "passed": true
+ },
+ "S6": {
+  "score": "tv_pair",
+  "arm": "asm_pool",
+  "base": "asm_safe",
+  "diff": 0.015,
+  "lo": 0.008,
+  "hi": 0.022,
+  "passed": true
+ },
+ "S7": {
+  "score": "tv",
+  "arm": "asm",
+  "base": "asm_safe",
+  "diff": 0.0143,
+  "lo": 0.013,
+  "hi": 0.0155,
+  "passed": true
+ },
+ "not_gated_pool_vs_safe_tv": {
+  "score": "tv",
+  "arm": "asm_pool",
+  "base": "asm_safe",
+  "diff": -0.0015,
+  "lo": -0.0028,
+  "hi": 0.0001,
+  "passed": false
+ },
+ "passed": true
+}
