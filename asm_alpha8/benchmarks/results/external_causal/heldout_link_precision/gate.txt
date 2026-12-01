@@ -1,0 +1,10 @@
+{
+ "criteria": {
+  "A1_beats_correlation": true,
+  "A2_interventions_help": true,
+  "B1_no_claims_from_passive_data": true,
+  "B2_false_claim_rate<=0.05": false,
+  "C_recall>=0.40": true
+ },
+ "passed": false
+}

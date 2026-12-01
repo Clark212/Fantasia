@@ -11,7 +11,7 @@
     "in_progress": [
       "0.4.9"
     ],
-    "in_progress_note": "open; EXT1 done: 2 of 11 pass on andes",
+    "in_progress_note": "open; EXT2 done: 0.5.2 and 0.5.8 replicate on link",
     "next": "0.6.1",
     "promoted_in_progress": [
       "0.5.0",
@@ -26,7 +26,7 @@
       "0.5.9",
       "0.6.0"
     ],
-    "lab_reached_rule": "each passed a pre-registered gate on fresh data, but only in lab worlds ASM's developers designed; by the owner's rule (2026-12-01, release discipline) a milestone counts as reached only after it also passes an independent evaluation on external tasks. Gates: 0.5.0 G50, 0.5.1 G51, 0.5.2 G52, 0.5.3 G53, 0.5.4 G54, 0.5.5 G55, 0.5.6 G56, 0.5.7 G57b, 0.5.8 G58, 0.5.9 G59 (2026-11-29/30), 0.6.0 G60b (2026-11-30); EXT1 (2026-12-01): on the expert network andes only 0.5.2 and 0.5.8 passed their gates and are reached",
+    "lab_reached_rule": "each passed a pre-registered gate on fresh data, but only in lab worlds ASM's developers designed; by the owner's rule (2026-12-01, release discipline) a milestone counts as reached only after it also passes an independent evaluation on external tasks. Gates: 0.5.0 G50, 0.5.1 G51, 0.5.2 G52, 0.5.3 G53, 0.5.4 G54, 0.5.5 G55, 0.5.6 G56, 0.5.7 G57b, 0.5.8 G58, 0.5.9 G59 (2026-11-29/30), 0.6.0 G60b (2026-11-30); EXT1 (2026-12-01): on the expert network andes only 0.5.2 and 0.5.8 passed their gates and are reached; EXT2 (2026-12-01): 0.5.2 and 0.5.8 replicated on link (reached on two networks); 0.5.0 with the optional-stopping fix still fails on link",
     "externally_validated": [
       "0.5.2",
       "0.5.8"
@@ -462,6 +462,20 @@
       "why": "9 milestone gates fail on andes; 0.5.2 and 0.5.8 pass",
       "promoted": true,
       "report": "asm_alpha8/EXT1_EXTERNAL_CAUSAL_EVALUATION.md"
+    },
+    {
+      "dev": "EXT2",
+      "date": "2026-12-01",
+      "title": "External replication on link + the optional-stopping fix for 0.5.0",
+      "gate": "each milestone's own gate on link; 0.5.2 and 0.5.8 must replicate; 0.5.0 with the fix on link and fresh lab worlds",
+      "kind": "at_least",
+      "needed": 3,
+      "value_reached": 2,
+      "of": 3,
+      "passed": false,
+      "why": "0.5.2 and 0.5.8 replicate on link; 0.5.0 with the fix still fails on link (false-claim rate .19)",
+      "promoted": true,
+      "report": "asm_alpha8/EXT2_EXTERNAL_REPLICATION.md"
     }
   ]
 }

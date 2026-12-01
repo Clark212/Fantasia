@@ -17,7 +17,23 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **EXT1, the external causal evaluation (2026-12-01): 2 of 11 milestone gates pass on andes**
+- Latest: **EXT2 (2026-12-01): 0.5.2 and 0.5.8 replicate on link (a second expert network) and stay reached; 0.5.0
+  with the optional-stopping fix still fails on link** (`asm_alpha8/EXT2_EXTERNAL_REPLICATION.md`; pre-registration
+  `benchmarks/preregistration/external_causal_v2_study.md`; records `benchmarks/results/external_causal/heldout_link*`,
+  `heldout_lab_precision`, `development_ext2`).
+  - **The fix:** `CausalLayer(allocation='precision')` / `ASMConfig.causal_allocation` (opt-in). A significant pair
+    stays open for experiments until its interval is narrower than negligible.
+    - On andes (seen) it cuts false claims from .064 to .036.
+    - On fresh lab worlds G50 passes (.008).
+    - On link it cuts them from .27 to .19, still above .05: link's true effects are rare, and the test controls error
+      per world, not per claim.
+  - **Also:** the PC baseline is now deterministic (sorted Meek edges, bfb3b65).
+  - **Rejected in development:** passive-edge rules for discovery recall. They cut lab precision from .94 to .68.
+  - **Link gates (default):** 0.5.2 and 0.5.8 pass. 0.5.1 is 1/5, 0.5.3 0/4, 0.5.5 6/14, 0.5.6 16/20, 0.5.7 16/20,
+    0.5.9 61/71 and 0.6.0 49/51; 0.5.4 cannot be computed.
+  - **Next:** the owner's call. Candidate work: a per-claim (false-discovery) claim rule and confounding-aware use of
+    passive structure, tested on a third fresh network. Or the other priorities.
+- **EXT1, the external causal evaluation (2026-12-01): 2 of 11 milestone gates pass on andes**
   (`asm_alpha8/EXT1_EXTERNAL_CAUSAL_EVALUATION.md`; pre-registration `benchmarks/preregistration/external_causal_study.md`;
   records `benchmarks/results/external_causal/`).
   - **The method:** `benchmarks/expert_worlds.py` cuts worlds from bnlearn BIF networks: 5-7 observed binary
@@ -334,7 +350,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff`, `belief_planner_prune_noops` and `transition_backoff_consistency` defaults (opt-in now).
     - whether to make `causal_meta_learning` and `causal_meta_passive_bias` defaults (0.6.0, opt-in now).
-  - Next: the owner's call after EXT1 (2026-12-01). 0.5.2 and 0.5.8 reached (externally validated); the other Stage 5 milestones and 0.6.0 lab-reached; 0.4.9 open.
+  - Next: the owner's call after EXT2 (2026-12-01). 0.5.2 and 0.5.8 reached (externally validated); the other Stage 5 milestones and 0.6.0 lab-reached; 0.4.9 open.
     Also on the map: cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal
     intervention (DEV35) on real bugs without passing M4's gate.

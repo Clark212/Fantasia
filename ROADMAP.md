@@ -31,6 +31,13 @@ published expert network, 2 of 11 milestone gates pass.**
 - Real networks favour the passive baseline, give 0.5.3's controlled designs no gain, and raise 0.5.0's false-claim
   rate.
 
+**EXT2, replication on link (2026-12-01; `asm_alpha8/EXT2_EXTERNAL_REPLICATION.md`):**
+- 0.5.2 and 0.5.8 pass on a second expert network, so both stay reached.
+- The optional-stopping fix (`causal_allocation='precision'`, opt-in) halves 0.5.0's false claims on andes and passes on
+  fresh lab worlds, but 0.5.0 still fails on link (false-claim rate .19 where true effects are rare).
+- **The gaps that recur on real networks:** passive evidence underused when confounding is weak; error control per
+  world rather than per claim; no gain from controlled designs.
+
 **First step (owner's choice): an external causal evaluation.** The data are public and made by others:
 - Sachs et al.'s real protein-signalling data with real interventions;
 - expert-built Bayesian networks from the bnlearn repository.
