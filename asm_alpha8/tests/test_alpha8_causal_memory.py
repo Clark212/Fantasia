@@ -50,11 +50,11 @@ def test_engine_keeps_causal_knowledge_and_population_across_restarts(tmp_path):
     e2.close(save_snapshot=False)
 
 
-def test_off_by_default(tmp_path):
-    assert ASMConfig().causal_memory is False
-    e = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9))
+def test_memory_off_keeps_nothing(tmp_path):
+    assert ASMConfig().causal_memory is True  # default since 2026-12-01
+    e = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9, causal_memory=False))
     feed(e, 1, rounds=1)
     e.close()
-    e2 = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9))
+    e2 = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9, causal_memory=False))
     assert not e2.causal.passive_rows
     e2.close(save_snapshot=False)

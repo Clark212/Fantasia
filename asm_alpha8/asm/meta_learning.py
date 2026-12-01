@@ -172,6 +172,20 @@ class ClaimPrior:
     def record(self, layer, variables: list[str]) -> None:
         self.stats += layer.do_stats(list(variables))
         self.tasks += 1
+        self._fit()
+
+    def state(self) -> dict:
+        return {"q": self.q, "stats": self.stats, "tasks": self.tasks}
+
+    @classmethod
+    def from_state(cls, state: dict):
+        prior = cls(state["q"])
+        prior.stats, prior.tasks = [tuple(s) for s in state["stats"]], state["tasks"]
+        if prior.tasks:
+            prior._fit()
+        return prior
+
+    def _fit(self) -> None:
         rows, g = [_effect_lik(d, se) for d, se in self.stats], list(EFFECT_VAGUE)
         for _ in range(500):
             acc = [0.0] * len(g)

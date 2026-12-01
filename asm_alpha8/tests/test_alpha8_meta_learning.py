@@ -77,9 +77,9 @@ def test_the_learned_passive_bias_lets_a_new_system_trust_its_passive_data():
     assert PopulationPrior().bias_prior is False
 
 
-def test_off_by_default_and_through_the_engine(tmp_path):
+def test_defaults_and_through_the_engine(tmp_path):
     from asm import ASMConfig, ASMEngine
-    assert CausalLayer().population is None and ASMConfig().causal_meta_learning is False
+    assert CausalLayer().population is None and ASMConfig().causal_meta_learning is True
     e = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9, causal_meta_learning=True))
     e.observe_design({"x": 1}, {"y": 1})
     e.new_causal_system(["x", "y"])

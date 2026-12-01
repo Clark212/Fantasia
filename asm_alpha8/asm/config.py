@@ -352,14 +352,20 @@ class ASMConfig:
     causal_interactions: bool = False  # 0.5.7: interaction-sensitive direct-cause tests
     causal_mechanism: str = "table"  # 0.5.4: 'table' | 'logistic' | 'select' (cross-validated choice per variable)
     # 0.6.0: learn a population prior from finished related systems (`new_causal_system`) and use it for the next one.
-    causal_meta_learning: bool = False
+    # Defaults on since 2026-12-01 (owner: build the generalization fixes in): meta-learning, its passive bias, precision
+    # allocation, causal memory and the claim prior. The CausalLayer class keeps its own (old) defaults, so batteries
+    # that build layers directly reproduce their committed records.
+    causal_meta_learning: bool = True
     # EXT2: 'precision' = next_causal_experiment keeps testing a significant pair until its interval is narrower than
     # causal_negligible (no optional stopping); 'decision' = as before
-    causal_allocation: str = "decision"
+    causal_allocation: str = "precision"
     # INT1: keep the causal layer and the population prior in the engine's memory (saved with the snapshot, restored
     # when the engine opens); off = in memory only, as before
-    causal_memory: bool = False
-    causal_meta_passive_bias: bool = False  # 0.6.0 b: also learn each variable's passive-data bias from those systems
+    causal_memory: bool = True
+    causal_meta_passive_bias: bool = True  # 0.6.0 b: also learn each variable's passive-data bias from those systems
+    # EXT3: a claim prior learned from finished systems (`new_causal_system`); a claim then needs P(effect) >= 1 - q
+    causal_claim_prior: bool = True
+    causal_claim_q: float = 0.2
     # Honesty guard for ProcedureCortex predictions outside the evidence range: 'abstain' (default since DEV3.3) | 'discount' | 'off' (pre-DEV3.2 behaviour).
     procedure_extrapolation_guard: str = "abstain"
     procedure_extrapolation_confidence_cap: float = 0.5
