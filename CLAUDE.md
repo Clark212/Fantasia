@@ -17,7 +17,15 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **the generalization fixes are engine defaults (owner, 2026-12-01: "Build fixes in as defaults"); EXT5 not
+- Latest: **the owner's "make more capabilities" (2026-12-01): all four chosen** (multi-level variables, safe
+  passive data, imperfect interventions, richer repair edits). Record and continue, one focused step each.
+  - **CAP1** (`asm_alpha8/CAP1_MULTILEVEL_VARIABLES.md`, `benchmarks/multilevel_causal.py` and `_analyze.py`): not
+    passed (3/5) on pigs.
+    - The new `CausalLayer` methods are `domain`, `mechanism_dist`, `simulate_do_dist` and `plan_dist`.
+    - Planning passes (regret .003 against .060 for the binarized old stack).
+    - Query error is level with binarized and worse than no-effect (−.0024): 86% of pigs' effects are < .01.
+  - **Next:** CAP2 (held-out hailfinder, `results/external_causal/CAP_HELDOUT_NETWORKS.md`), then CAP3 and CAP4.
+- Earlier: **the generalization fixes are engine defaults (owner, 2026-12-01: "Build fixes in as defaults"); EXT5 not
   passed (2/5)** (`asm_alpha8/EXT5_DEFAULTS_HEPAR2.md`; `benchmarks/ext5_defaults.py`).
   - **Defaults now on in `ASMConfig`:** `causal_meta_learning`, `causal_meta_passive_bias`,
     `causal_allocation='precision'`, `causal_memory`, and `causal_claim_prior` (q .2; the engine learns and stores the

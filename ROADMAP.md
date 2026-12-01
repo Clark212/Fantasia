@@ -24,6 +24,15 @@
 4. Establish independent evaluations: external tasks and evaluation sets that ASM's developers have not designed.
 5. Preserve release discipline: never promote a milestone simply because its experimental components work.
 
+**The owner's "make more capabilities" (2026-12-01; all four; record and continue):**
+1. **CAP1, multi-level variables** (`asm_alpha8/CAP1_MULTILEVEL_VARIABLES.md`): not passed (3/5) on pigs.
+   - Planning works: regret .003 against .060 for the old binary stack.
+   - Query error is level with that stack and slightly worse than "no effect": pigs' effects are small and rare.
+   - The next fix: a claim-prior-style shrinkage for multi-level mechanisms.
+2. CAP2, safe use of observational data (held-out hailfinder).
+3. CAP3, imperfect interventions.
+4. CAP4, richer code-repair edits.
+
 **EXT1, the external causal evaluation (2026-12-01; `asm_alpha8/EXT1_EXTERNAL_CAUSAL_EVALUATION.md`): on andes, a
 published expert network, 2 of 11 milestone gates pass.**
 - 0.5.2 Counterfactual Reasoning and 0.5.8 Causal Knowledge Revision are now reached.
