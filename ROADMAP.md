@@ -24,6 +24,13 @@
 4. Establish independent evaluations: external tasks and evaluation sets that ASM's developers have not designed.
 5. Preserve release discipline: never promote a milestone simply because its experimental components work.
 
+**EXT1, the external causal evaluation (2026-12-01; `asm_alpha8/EXT1_EXTERNAL_CAUSAL_EVALUATION.md`): on andes, a
+published expert network, 2 of 11 milestone gates pass.**
+- 0.5.2 Counterfactual Reasoning and 0.5.8 Causal Knowledge Revision are now reached.
+- 0.5.0, 0.5.1, 0.5.3-0.5.7, 0.5.9 and 0.6.0 stay lab-reached.
+- Real networks favour the passive baseline, give 0.5.3's controlled designs no gain, and raise 0.5.0's false-claim
+  rate.
+
 **First step (owner's choice): an external causal evaluation.** The data are public and made by others:
 - Sachs et al.'s real protein-signalling data with real interventions;
 - expert-built Bayesian networks from the bnlearn repository.

@@ -17,7 +17,21 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **the owner's priorities and release discipline (2026-12-01)** (`ROADMAP.md`, top):
+- Latest: **EXT1, the external causal evaluation (2026-12-01): 2 of 11 milestone gates pass on andes**
+  (`asm_alpha8/EXT1_EXTERNAL_CAUSAL_EVALUATION.md`; pre-registration `benchmarks/preregistration/external_causal_study.md`;
+  records `benchmarks/results/external_causal/`).
+  - **The method:** `benchmarks/expert_worlds.py` cuts worlds from bnlearn BIF networks: 5-7 observed binary
+    variables, hidden roots, truth from the network's tables. Selected with `ASM_EXPERT_NETWORK`.
+    `benchmarks/run_external_causal.sh` runs all 11 batteries; `external_causal_analyze.py` applies each gate unchanged.
+    No ASM change.
+  - **The result:**
+    - win95pts (development): 0.5.0, 0.5.7 and 0.5.8 pass;
+    - andes (held-out): 0.5.2 and 0.5.8 pass. They are now in `progress.json` `externally_validated`, so reached.
+    - The rest stay lab-reached. 0.5.4's gate cannot be computed: there are no confounded mechanisms in andes worlds.
+  - **What fails:** PC beats the world model, planning and closure counterfactuals on real networks; 0.5.3 gives no gain;
+    0.5.0's false-claim rate is above .05.
+  - **Next:** the owner's call (fix and re-test on a fresh network, or the other priorities).
+- **The owner's priorities and release discipline (2026-12-01)** (`ROADMAP.md`, top):
   - **The priorities:**
     1. generalization to unfamiliar real-world tasks;
     2. code repair beyond DEV35's limits;
@@ -320,8 +334,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff`, `belief_planner_prune_noops` and `transition_backoff_consistency` defaults (opt-in now).
     - whether to make `causal_meta_learning` and `causal_meta_passive_bias` defaults (0.6.0, opt-in now).
-  - Next: the external causal evaluation (owner, 2026-12-01), then the other priorities (`ROADMAP.md`). 0.5.0-0.6.0 lab-reached; 0.4.9 open. 0.5.0-0.5.9 reached
-    (Stage 5 closed in the lab).
+  - Next: the owner's call after EXT1 (2026-12-01). 0.5.2 and 0.5.8 reached (externally validated); the other Stage 5 milestones and 0.6.0 lab-reached; 0.4.9 open.
     Also on the map: cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal
     intervention (DEV35) on real bugs without passing M4's gate.

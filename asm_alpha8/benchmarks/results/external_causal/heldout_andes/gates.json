@@ -1,0 +1,113 @@
+{
+ "0.5.0": {
+  "run": true,
+  "records": 200,
+  "passed": false,
+  "met": 4,
+  "of": 5,
+  "failed": [
+   "B2_false_claim_rate<=0.05"
+  ]
+ },
+ "0.5.1": {
+  "run": true,
+  "records": 200,
+  "passed": false,
+  "met": 4,
+  "of": 5,
+  "failed": [
+   "A2_skeleton_f1_beats_pc"
+  ]
+ },
+ "0.5.2": {
+  "run": true,
+  "records": 200,
+  "passed": true,
+  "met": 4,
+  "of": 4,
+  "failed": []
+ },
+ "0.5.3": {
+  "run": true,
+  "records": 400,
+  "passed": false,
+  "met": 1,
+  "of": 4,
+  "failed": [
+   "A1_f1_gain",
+   "A2_counterfactual_gain_all",
+   "A3_counterfactual_gain_changing"
+  ]
+ },
+ "0.5.4": {
+  "run": true,
+  "records": 200,
+  "passed": false,
+  "error": "ZeroDivisionError: division by zero"
+ },
+ "0.5.5": {
+  "run": true,
+  "records": 200,
+  "passed": false,
+  "met": 12,
+  "of": 14,
+  "failed": [
+   "additive:mae_single:beats_passive_model",
+   "interaction:mae_single:beats_passive_model"
+  ]
+ },
+ "0.5.6": {
+  "run": true,
+  "records": 200,
+  "passed": false,
+  "met": 18,
+  "of": 20,
+  "failed": [
+   "additive:mech_changed:not_worse_than_target_only_by_0.02",
+   "interaction:mech_changed:not_worse_than_target_only_by_0.02"
+  ]
+ },
+ "0.5.7": {
+  "run": true,
+  "records": 200,
+  "passed": false,
+  "met": 16,
+  "of": 20,
+  "failed": [
+   "additive:regret_joint:beats_passive_model",
+   "additive:regret_single:beats_passive_model",
+   "interaction:regret_joint:beats_passive_model",
+   "interaction:regret_single:beats_passive_model"
+  ]
+ },
+ "0.5.8": {
+  "run": true,
+  "records": 300,
+  "passed": true,
+  "met": 22,
+  "of": 22,
+  "failed": []
+ },
+ "0.5.9": {
+  "run": true,
+  "records": 300,
+  "passed": false,
+  "met": 68,
+  "of": 71,
+  "failed": [
+   "additive:cf_changing:beats_passive_model",
+   "interaction:cf_changing:beats_passive_model",
+   "interaction:mae_joint:beats_no_interactions"
+  ]
+ },
+ "0.6.0": {
+  "run": true,
+  "records": 600,
+  "passed": false,
+  "met": 50,
+  "of": 51,
+  "failed": [
+   "B1_tight_related_400,160_beats_single"
+  ]
+ }
+}

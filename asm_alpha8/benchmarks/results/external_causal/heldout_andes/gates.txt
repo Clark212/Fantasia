@@ -1,0 +1,11 @@
+0.5.0 not passed 4/5 (200 records); failed: B2_false_claim_rate<=0.05
+0.5.1 not passed 4/5 (200 records); failed: A2_skeleton_f1_beats_pc
+0.5.2 PASSED 4/4 (200 records)
+0.5.3 not passed 1/4 (400 records); failed: A1_f1_gain, A2_counterfactual_gain_all, A3_counterfactual_gain_changing
+0.5.4 analysis error (200 records): ZeroDivisionError: division by zero
+0.5.5 not passed 12/14 (200 records); failed: additive:mae_single:beats_passive_model, interaction:mae_single:beats_passive_model
+0.5.6 not passed 18/20 (200 records); failed: additive:mech_changed:not_worse_than_target_only_by_0.02, interaction:mech_changed:not_worse_than_target_only_by_0.02
+0.5.7 not passed 16/20 (200 records); failed: additive:regret_joint:beats_passive_model, additive:regret_single:beats_passive_model, interaction:regret_joint:beats_passive_model, interaction:regret_single:beats_passive_model
+0.5.8 PASSED 22/22 (300 records)
+0.5.9 not passed 68/71 (300 records); failed: additive:cf_changing:beats_passive_model, interaction:cf_changing:beats_passive_model, interaction:mae_joint:beats_no_interactions
+0.6.0 not passed 50/51 (600 records); failed: B1_tight_related_400,160_beats_single
