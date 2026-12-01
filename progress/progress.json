@@ -490,6 +490,20 @@
       "why": "precision .389 (36 claims, recall .93): real interventions shift most proteins",
       "promoted": false,
       "report": "asm_alpha8/EXT4_SACHS_REAL_INTERVENTIONS.md"
+    },
+    {
+      "dev": "DEV36",
+      "date": "2026-12-01",
+      "title": "Causal repair with an overfit filter, on QuixBugs (external)",
+      "gate": "G36: filter beats DEV35 (correct, wrong, wrong share) and causal repair adds 2 correct to the workflow",
+      "kind": "at_least",
+      "needed": 5,
+      "value_reached": 2,
+      "of": 24,
+      "passed": false,
+      "why": "24 programs: workflow 2 correct/2 wrong; filter 1/2; causal adds nothing",
+      "promoted": false,
+      "report": "asm_alpha8/ALPHA8_CODING_DEV36_IMPLEMENTATION.md"
     }
   ]
 }

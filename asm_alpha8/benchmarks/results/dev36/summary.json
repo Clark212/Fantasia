@@ -1,0 +1,31 @@
+{
+ "programs": 28,
+ "included": 24,
+ "counts": {
+  "control": {
+   "correct": 2,
+   "wrong": 2
+  },
+  "causal": {
+   "correct": 2,
+   "wrong": 2
+  },
+  "filtered": {
+   "correct": 1,
+   "wrong": 2
+  },
+  "combined": {
+   "correct": 2,
+   "wrong": 2
+  }
+ },
+ "gate": {
+  "A1_filtered_correct>=causal": false,
+  "A2_filtered_wrong<=causal": true,
+  "A3_filtered_wrong_share<=.5": false,
+  "B1_combined_correct>=control+2": false,
+  "B2_combined_wrong<=control+1": true
+ },
+ "passed": false,
+ "met": 2
+}
