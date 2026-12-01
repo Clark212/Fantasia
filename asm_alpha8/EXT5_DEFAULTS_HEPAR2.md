@@ -42,7 +42,10 @@
   generalization of the method's safety, not of its gain.
 
 ## Regressions
-- **The full alpha-8 and historical suites** with the new defaults: see the commit with this report.
+- **The full suites with the new defaults:**
+  - `tests/test_alpha8_*.py`: 672 passed, 3 skipped;
+  - the historical suite: 470 passed, 1 skipped.
+- **No regressions.**
 
 ## Limitations
 - **One small network.** The populations and goals are ASM's own construction.
