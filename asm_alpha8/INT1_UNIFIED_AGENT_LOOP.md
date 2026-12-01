@@ -39,6 +39,9 @@
 - **Restoration:** exact in all 300 populations.
 - **no_meta equals no_memory:** across systems, memory pays off through the population prior, as development showed.
 
+## Regression
+`python3 -m pytest -q tests/test_alpha8_*.py` after the run: 672 passed, 3 skipped (+4 new tests in the 1-4 run).
+
 ## Release decision
 - **No roadmap milestone changes:** lab populations, and integration has no numbered milestone.
 - **The options stay opt-in:** `causal_memory`, `causal_meta_learning`, `causal_meta_passive_bias`.
