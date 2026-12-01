@@ -476,6 +476,20 @@
       "why": "0.5.2 and 0.5.8 replicate on link; 0.5.0 with the fix still fails on link (false-claim rate .19)",
       "promoted": true,
       "report": "asm_alpha8/EXT2_EXTERNAL_REPLICATION.md"
+    },
+    {
+      "dev": "EXT4",
+      "date": "2026-12-01",
+      "title": "Real interventional data: Sachs et al. protein signalling",
+      "gate": "ASM's claims vs the consensus network: precision >= .60, above correlation and PC, recall >= .30",
+      "kind": "at_least",
+      "needed": 3,
+      "value_reached": 1,
+      "of": 3,
+      "passed": false,
+      "why": "precision .389 (36 claims, recall .93): real interventions shift most proteins",
+      "promoted": false,
+      "report": "asm_alpha8/EXT4_SACHS_REAL_INTERVENTIONS.md"
     }
   ]
 }

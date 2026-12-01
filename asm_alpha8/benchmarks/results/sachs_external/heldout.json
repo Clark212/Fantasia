@@ -1,0 +1,223 @@
+{
+ "source": "Sachs et al. data",
+ "cells": 5400,
+ "targets": [
+  "Akt",
+  "Mek",
+  "PIP2",
+  "PKA",
+  "PKC"
+ ],
+ "arms": {
+  "asm": {
+   "claims": 36,
+   "correct": 14,
+   "precision": 0.3889,
+   "recall": 0.9333,
+   "true_pairs": 15,
+   "pairs": [
+    [
+     "Akt",
+     "Erk"
+    ],
+    [
+     "Akt",
+     "Jnk"
+    ],
+    [
+     "Akt",
+     "Mek"
+    ],
+    [
+     "Akt",
+     "P38"
+    ],
+    [
+     "Akt",
+     "PIP2"
+    ],
+    [
+     "Akt",
+     "PIP3"
+    ],
+    [
+     "Mek",
+     "Akt"
+    ],
+    [
+     "Mek",
+     "Erk"
+    ],
+    [
+     "Mek",
+     "Jnk"
+    ],
+    [
+     "Mek",
+     "PIP2"
+    ],
+    [
+     "Mek",
+     "PKA"
+    ],
+    [
+     "Mek",
+     "PKC"
+    ],
+    [
+     "Mek",
+     "Raf"
+    ],
+    [
+     "PIP2",
+     "Akt"
+    ],
+    [
+     "PIP2",
+     "Erk"
+    ],
+    [
+     "PIP2",
+     "P38"
+    ],
+    [
+     "PIP2",
+     "PIP3"
+    ],
+    [
+     "PIP2",
+     "Plcg"
+    ],
+    [
+     "PIP2",
+     "Raf"
+    ],
+    [
+     "PKA",
+     "Erk"
+    ],
+    [
+     "PKA",
+     "Jnk"
+    ],
+    [
+     "PKA",
+     "Mek"
+    ],
+    [
+     "PKA",
+     "P38"
+    ],
+    [
+     "PKA",
+     "PIP3"
+    ],
+    [
+     "PKA",
+     "PKC"
+    ],
+    [
+     "PKA",
+     "Raf"
+    ],
+    [
+     "PKC",
+     "Akt"
+    ],
+    [
+     "PKC",
+     "Erk"
+    ],
+    [
+     "PKC",
+     "Jnk"
+    ],
+    [
+     "PKC",
+     "Mek"
+    ],
+    [
+     "PKC",
+     "P38"
+    ],
+    [
+     "PKC",
+     "PIP2"
+    ],
+    [
+     "PKC",
+     "PIP3"
+    ],
+    [
+     "PKC",
+     "PKA"
+    ],
+    [
+     "PKC",
+     "Plcg"
+    ],
+    [
+     "PKC",
+     "Raf"
+    ]
+   ]
+  },
+  "correlation": {
+   "claims": 9,
+   "correct": 4,
+   "precision": 0.4444,
+   "recall": 0.2667,
+   "true_pairs": 15,
+   "pairs": [
+    [
+     "Akt",
+     "Erk"
+    ],
+    [
+     "Akt",
+     "PKA"
+    ],
+    [
+     "Mek",
+     "Raf"
+    ],
+    [
+     "PIP2",
+     "PIP3"
+    ],
+    [
+     "PIP2",
+     "Plcg"
+    ],
+    [
+     "PKA",
+     "Akt"
+    ],
+    [
+     "PKA",
+     "Erk"
+    ],
+    [
+     "PKC",
+     "Jnk"
+    ],
+    [
+     "PKC",
+     "P38"
+    ]
+   ]
+  },
+  "pc": {
+   "claims": 0,
+   "correct": 0,
+   "precision": null,
+   "recall": 0.0,
+   "true_pairs": 15,
+   "pairs": []
+  }
+ },
+ "asm_precision_ci95": [
+  0.3415,
+  0.4
+ ]
+}
