@@ -573,6 +573,20 @@
       "why": "query error .056 -> .039 on hailfinder; only 8 distinct hailfinder worlds",
       "promoted": false,
       "report": "asm_alpha8/CAP2_SAFE_PASSIVE_DATA.md"
+    },
+    {
+      "dev": "CAP3",
+      "date": "2026-12-01",
+      "title": "Imperfect (off-target) interventions: passive corroboration, held-out on insurance",
+      "gate": "fewer false edge claims and lower tv under off-target tools (insurance, lab); recall and tv kept with perfect tools",
+      "kind": "at_least",
+      "needed": 7,
+      "value_reached": 7,
+      "of": 600,
+      "passed": true,
+      "why": "small effect (tv .137 -> .124 vs .040 with perfect tools); worse on Sachs's real data",
+      "promoted": false,
+      "report": "asm_alpha8/CAP3_IMPERFECT_INTERVENTIONS.md"
     }
   ]
 }

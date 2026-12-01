@@ -34,7 +34,11 @@
    - On hailfinder, query error falls from .056 to .039; it beats no effect, the binary stack and correlation.
    - On a confounded mechanism it is safer than pooling.
    - Only 8 distinct hailfinder worlds.
-3. CAP3, imperfect interventions.
+3. **CAP3, imperfect interventions** (`asm_alpha8/CAP3_IMPERFECT_INTERVENTIONS.md`): passed 7/7, with a small effect.
+   - `corroborate=True` (opt-in) rejects design edges that lack passive association, and treats their targets as pushed.
+   - On insurance, false claims fall from 1.15 to .97 and tv from .137 to .124 (.040 with perfect tools).
+   - On Sachs's real data it makes things worse.
+   - The next step: a model of the intervention itself.
 4. CAP4, richer code-repair edits.
 
 **EXT1, the external causal evaluation (2026-12-01; `asm_alpha8/EXT1_EXTERNAL_CAUSAL_EVALUATION.md`): on andes, a

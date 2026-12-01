@@ -29,7 +29,13 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - `CausalLayer(passive_fusion='safe')` (opt-in) weights passive cells by MSE: λ = var_d/(var_d+var_p+b²).
     - Query error falls from .056 to .039.
     - Only 8 distinct hailfinder worlds.
-  - **Next:** CAP3 (imperfect interventions), then CAP4.
+  - **CAP3** (`asm_alpha8/CAP3_IMPERFECT_INTERVENTIONS.md`, `multilevel_causal.py --cap3=RATE`): **passed 7/7, a
+    small effect.**
+    - `CausalLayer(corroborate=True)` (opt-in).
+    - On insurance, tv falls from .137 to .124 (perfect tools .040).
+    - On Sachs, precision falls from .39 to .23.
+    - Pushes into passively associated variables stay undetected.
+  - **Next:** CAP4 (richer code-repair edits; held-out: the QuixBugs programs DEV36 did not run).
 - Earlier: **the generalization fixes are engine defaults (owner, 2026-12-01: "Build fixes in as defaults"); EXT5 not
   passed (2/5)** (`asm_alpha8/EXT5_DEFAULTS_HEPAR2.md`; `benchmarks/ext5_defaults.py`).
   - **Defaults now on in `ASMConfig`:** `causal_meta_learning`, `causal_meta_passive_bias`,

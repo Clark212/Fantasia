@@ -1,0 +1,66 @@
+{
+ "T1": {
+  "score": "false",
+  "arm": "asm_safe",
+  "base": "asm_corrob",
+  "diff": 0.185,
+  "lo": 0.13,
+  "hi": 0.245,
+  "passed": true
+ },
+ "T2": {
+  "score": "recall",
+  "arm": "asm_corrob",
+  "base": "asm_safe",
+  "diff": -0.009,
+  "lo": -0.0157,
+  "hi": -0.0033,
+  "passed": true
+ },
+ "T3": {
+  "score": "tv",
+  "arm": "asm_safe",
+  "base": "asm_corrob",
+  "diff": 0.013,
+  "lo": 0.009,
+  "hi": 0.0173,
+  "passed": true
+ },
+ "T4": {
+  "score": "false",
+  "arm": "asm_safe",
+  "base": "asm_corrob",
+  "diff": 0.34,
+  "lo": 0.26,
+  "hi": 0.425,
+  "passed": true
+ },
+ "T5": {
+  "score": "tv",
+  "arm": "asm_safe",
+  "base": "asm_corrob",
+  "diff": 0.0298,
+  "lo": 0.0218,
+  "hi": 0.0384,
+  "passed": true
+ },
+ "T6": {
+  "score": "tv",
+  "arm": "asm_safe",
+  "base": "asm_corrob",
+  "diff": 0.0001,
+  "lo": 0.0,
+  "hi": 0.0003,
+  "passed": true
+ },
+ "T7": {
+  "score": "recall",
+  "arm": "asm_corrob",
+  "base": "asm_safe",
+  "diff": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "passed": true
+ },
+ "passed": true
+}
