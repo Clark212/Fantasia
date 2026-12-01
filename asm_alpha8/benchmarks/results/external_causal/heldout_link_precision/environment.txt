@@ -1,0 +1,5 @@
+Linux vm 6.18.44-fc-v1045 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.13.18
+36108db07ad72ddba201676e78bde416d2123585
+Tue Dec  1 09:36:55 UTC 2026
+network: link.bif from https://www.bnlearn.com/bnrepository/link/link.bif.gz
