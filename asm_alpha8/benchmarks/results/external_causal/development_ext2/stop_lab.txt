@@ -1,0 +1,2 @@
+A claims 598 false 15 rate 0.0251 recall 0.5296
+B claims 608 false 13 rate 0.0214 recall 0.5405

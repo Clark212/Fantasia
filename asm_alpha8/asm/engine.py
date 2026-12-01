@@ -1048,7 +1048,7 @@ class ASMEngine:
         return CausalLayer(min_support=self.cfg.causal_min_support, alpha=self.cfg.causal_alpha,
                            negligible=self.cfg.causal_negligible, prior_strength=self.cfg.causal_prior_strength,
                            controlled=self.cfg.causal_controlled, mechanism_model=self.cfg.causal_mechanism,
-                           interactions=self.cfg.causal_interactions,
+                           interactions=self.cfg.causal_interactions, allocation=self.cfg.causal_allocation,
                            population=self.causal_population if self.cfg.causal_meta_learning else None)
 
     # 0.6.0 Meta-Learning Foundation.

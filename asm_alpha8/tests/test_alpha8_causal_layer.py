@@ -284,3 +284,21 @@ def test_revision_detects_a_changed_mechanism_and_keeps_the_rest():
 def test_revision_raises_no_alarm_without_a_change():
     c = drifting(change=False)
     assert c.revise(["x", "y", "z"]) == {} and c.prior is None
+
+
+def test_precision_allocation_keeps_testing_a_significant_but_imprecise_pair():
+    """EXT2: with allocation='precision', a pair that is significant but whose interval is wider than `negligible`
+    still counts as open, so experiments are not stopped by an early (possibly chance) significance."""
+    from asm.causal_layer import CausalLayer
+    out = {}
+    for allocation in ("decision", "precision"):
+        layer = CausalLayer(allocation=allocation, min_support=5)
+        for i in range(12):  # x shifts y strongly, but with few records: significant, wide interval
+            layer.observe_intervention("x", 1, {"y": 1})
+            layer.observe_intervention("x", 0, {"y": int(i < 1)})
+        for i in range(2000):  # passive records: x and y unassociated, so y -> x needs no experiment
+            layer.observe({"x": i % 2, "y": (i // 2) % 2})
+        assert layer.effect("x", "y")["status"] == "causal" and layer.effect("x", "y")["interval"] > layer.negligible
+        out[allocation] = layer.next_experiment(["x", "y"], {"x": [0, 1], "y": [0, 1]})[0]
+    assert out == {"decision": "y", "precision": "x"}
+    assert CausalLayer().allocation == "decision"

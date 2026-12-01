@@ -9,6 +9,7 @@ and say which links are causal. The truth is exact
 Arms: asm (ASM's layer, choosing its own experiments); random_experiments (the same layer, random experiments);
 passive_only (no interventions); see (the correlation baseline: predicts P(Y | X = x), calls every association causal).
 Usage: python benchmarks/causal_foundation.py <out.jsonl> --worlds=a:b [--passive=N] [--budget=B] [--round=R]
+       [--allocation=decision|precision] (EXT2: the asm arm's experiment allocation; 'decision' by default)
 """
 import itertools
 import json
@@ -78,14 +79,14 @@ def truth(w: dict, x: str, xv: int) -> dict:
     return out
 
 
-def run_world(seed: int, n_passive: int, budget: int, round_size: int) -> dict:
+def run_world(seed: int, n_passive: int, budget: int, round_size: int, allocation: str = "decision") -> dict:
     w = world(seed)
     obs = w["observed"]
     true = {(x, xv): truth(w, x, xv) for x in obs for xv in (0, 1)}
     effect = {(x, y): abs(true[(x, 1)][y] - true[(x, 0)][y]) for x in obs for y in obs if x != y}
     out = {}
     for arm in ARMS:
-        rnd, layer = random.Random(seed * 7919 + 1), CausalLayer()  # the same passive records for every arm
+        rnd, layer = random.Random(seed * 7919 + 1), CausalLayer(allocation=allocation)  # same passive records for every arm
         for _ in range(n_passive):
             layer.observe(sample(w, rnd))
         pick = random.Random(seed * 7919 + 2)
@@ -131,7 +132,7 @@ def main():
     with out.open("a") as fh:
         for seed in range(a, b):
             if seed not in done:
-                rec = run_world(seed, n_passive, budget, round_size)
+                rec = run_world(seed, n_passive, budget, round_size, arg("allocation", "decision"))
                 fh.write(json.dumps(rec) + "\n")
                 fh.flush()
 

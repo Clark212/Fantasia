@@ -77,7 +77,10 @@ from typing import Any
 class CausalLayer:
     def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
                  prior_strength: float = 20.0, controlled: bool = False, mechanism_model: str = "table",
-                 interactions: bool = False, population=None) -> None:
+                 interactions: bool = False, population=None, allocation: str = "decision") -> None:
+        if allocation not in ("decision", "precision"):
+            raise ValueError("allocation must be 'decision' or 'precision'")
+        self.allocation = allocation  # EXT2: 'precision' keeps testing a 'causal' pair until its interval is narrow
         self.population = population  # 0.6.0: a PopulationPrior learned from related systems (asm/meta_learning.py)
         self.interactions = bool(interactions)  # 0.5.7: interaction-sensitive direct-cause tests
         self._graphs: dict = {}  # (variables, records) -> causal_graph result
@@ -617,7 +620,12 @@ class CausalLayer:
     def next_experiment(self, variables: list[str], values: dict[str, list]) -> tuple[str, Any]:
         """The intervention that resolves the most: the variable with the most associations that are untested or
         inconclusive, set to its least-tested value. Ties go to the variable intervened on least."""
+        def open_(e: dict) -> bool:  # EXT2 'precision': a significant pair whose interval is still wide stays open,
+            # so a chance early significance is tested further instead of frozen (optional stopping)
+            return e["status"] in ("associated_untested", "undetermined", "unknown") or (
+                self.allocation == "precision" and e["status"] == "causal" and e["interval"] > self.negligible)
+
         def need(x: str) -> int:
-            return sum(self.effect(x, y)["status"] in ("associated_untested", "undetermined", "unknown") for y in variables if y != x)
+            return sum(open_(self.effect(x, y)) for y in variables if y != x)
         x = max(variables, key=lambda v: (need(v), -sum(self.experiments[(v, a)] for a in values[v]), v))
         return x, min(values[x], key=lambda a: (self.experiments[(x, a)], str(a)))
