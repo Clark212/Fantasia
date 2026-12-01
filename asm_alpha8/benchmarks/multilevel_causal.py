@@ -17,7 +17,8 @@ CAP2 (--cap2): arms asm_safe and asm_pool (`CausalLayer(passive_fusion=...)`), a
 whose true P(y | do(x = a)) differs from the true P(y | x = a) by more than .05.
 The network "lab" gives CAP2's lab family (`lab_world`), where pooling passive records is biased; tv_pair is the tv of
 P(child | do(parent)) for the confounded parent and child.
-Usage: python benchmarks/multilevel_causal.py <network.bif | lab> <out.jsonl> --worlds=a:b [--cap2]
+CAP3 (--cap3=RATE): imperfect tools (`tools`, `run_world_cap3`).
+Usage: python benchmarks/multilevel_causal.py <network.bif | lab> <out.jsonl> --worlds=a:b [--cap2 | --cap3=RATE]
 """
 import itertools
 import json
@@ -147,8 +148,21 @@ def truth(w: dict, setting: dict, given: dict | None = None) -> dict:
     return {y: [q / z for q in ps] for y, ps in out.items()} if z > 0 else None  # None: `given` is impossible
 
 
-def learn(w: dict, seed: int, binary: bool = False, **kw) -> CausalLayer:
+def tools(w: dict, seed: int, rate: float) -> dict:
+    """CAP3: imperfect tools. With probability `rate` the tool that sets x also pushes one other observed variable z:
+    {x: (z, [z's value for each of x's values])}; the push takes effect with probability .7 when z is not itself set."""
+    rnd, obs = random.Random(f"tools:{seed}"), w["observed"]
+    out = {}
+    for x in obs:
+        if rnd.random() < rate:
+            z = rnd.choice([v for v in obs if v != x])
+            out[x] = (z, [rnd.randrange(w["k"][z]) for _ in range(w["k"][x])])
+    return out
+
+
+def learn(w: dict, seed: int, binary: bool = False, tool: dict | None = None, **kw) -> CausalLayer:
     obs = w["observed"]
+    push = random.Random(seed * 7919 + 5)
     rnd, coin = random.Random(seed * 7919 + 1), random.Random(seed * 7919 + 3)
     conv = (lambda r: {v: int(x == 0) for v, x in r.items()}) if binary else (lambda r: r)  # noqa: E731
     layer = (CausalLayer(controlled=True, interactions=True, mechanism_model="fused") if binary else CausalLayer(**kw))
@@ -158,7 +172,12 @@ def learn(w: dict, seed: int, binary: bool = False, **kw) -> CausalLayer:
         targets, randomized = layer.next_design(obs)
         for _ in range(20):
             setting = {v: coin.randrange(w["k"][v]) for v in randomized}
-            rec = sample(w, rnd, setting)
+            forced = dict(setting)
+            for x in sorted(setting):  # CAP3: off-target pushes of imperfect tools (none when `tool` is None)
+                z, g = (tool or {}).get(x, (None, None))
+                if z is not None and z not in forced and push.random() < 0.7:
+                    forced[z] = g[setting[x]]
+            rec = sample(w, rnd, forced)
             layer.observe_design(conv(setting), {t: conv(rec)[t] for t in targets})
     return layer
 
@@ -219,6 +238,29 @@ def run_world(path: str, seed: int, n_goals: int = 3, cap2: bool = False) -> dic
                                            for arm in preds}}
 
 
+def run_world_cap3(path: str, seed: int, rate: float) -> dict:
+    """CAP3: arms asm_safe (CAP2's mechanisms, perfect-intervention assumption) and asm_corrob (`corroborate=True`) on
+    data from imperfect tools; asm_clean (asm_safe on perfect tools) as a reference. Scores: directed edges among the
+    observed variables against the world's direct edges (precision, recall), and tv over the clean do-queries."""
+    w = lab_world(seed) if path == "lab" else world(path, seed)
+    obs, tool = w["observed"], tools(w, seed, rate)
+    truth_edges = {(p, v) for v in obs for p in w["parents"][v] if p in obs}
+    true = {(x, a): truth(w, {x: a}) for x in obs for a in range(w["k"][x])}
+    layers = {"asm_safe": learn(w, seed, tool=tool, passive_fusion="safe"),
+              "asm_corrob": learn(w, seed, tool=tool, passive_fusion="safe", corroborate=True),
+              "asm_clean": learn(w, seed, passive_fusion="safe")}
+    arms = {}
+    for arm, lay in layers.items():
+        edges = set(lay.causal_graph(obs))
+        tv = [0.5 * sum(abs(lay.simulate_do_dist({x: a}, y, obs).get(b, 0.0) - t) for b, t in enumerate(true[(x, a)][y]))
+              for (x, a) in true for y in obs if y != x]
+        arms[arm] = {"tv": round(sum(tv) / len(tv), 5), "claims": len(edges), "correct": len(edges & truth_edges),
+                     "precision": round(len(edges & truth_edges) / len(edges), 5) if edges else None,
+                     "recall": round(len(edges & truth_edges) / len(truth_edges), 5) if truth_edges else None}
+    return {"world": seed, "network": w["network"], "observed": obs, "rate": rate, "true_edges": len(truth_edges),
+            "off_target": {x: z for x, (z, _) in tool.items()}, "arms": arms}
+
+
 def main():
     path, out = sys.argv[1], Path(sys.argv[2])
     a, b = (int(x) for x in next((x.split("=", 1)[1] for x in sys.argv if x.startswith("--worlds=")), "0:1").split(":"))
@@ -226,7 +268,9 @@ def main():
     with out.open("a") as fh:
         for seed in range(a, b):
             if seed not in done:
-                fh.write(json.dumps(run_world(path, seed, cap2="--cap2" in sys.argv)) + "\n")
+                rate = next((float(x.split("=", 1)[1]) for x in sys.argv if x.startswith("--cap3=")), None)
+                rec = run_world_cap3(path, seed, rate) if rate is not None else run_world(path, seed, cap2="--cap2" in sys.argv)
+                fh.write(json.dumps(rec) + "\n")
                 fh.flush()
 
 

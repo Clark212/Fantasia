@@ -351,3 +351,30 @@ def test_passive_fusion_discounts_confounded_passive_data():
     assert abs(fit(False, "safe") - 0.8) <= abs(fit(False, "off") - 0.8) + 0.02
     # confounded: the truth is 1/3 (y ignores x); pooling follows the passive bias (about .7), 'safe' does not
     assert fit(True, "pool") > 0.5 and abs(fit(True, "safe") - 1 / 3) < 0.15
+
+
+def test_corroboration_rejects_off_target_tool_effects():
+    """CAP3: x's tool also pushes z (an off-target effect) while x truly causes y; in passive data x and z are
+    independent. With `corroborate`, x -> z is not claimed and z is flagged as pushed by x; x -> y stays."""
+    import random
+    from asm.causal_layer import CausalLayer
+    rnd = random.Random(2)
+
+    def draw(x=None, push=False):
+        x = rnd.randrange(3) if x is None else x
+        y = x if rnd.random() < 0.8 else rnd.randrange(3)
+        z = x if push and rnd.random() < 0.7 else rnd.randrange(3)
+        return {"x": x, "y": y, "z": z}
+    layers = {c: CausalLayer(corroborate=c) for c in (False, True)}
+    for _ in range(600):
+        r = draw()
+        for lay in layers.values():
+            lay.observe(r)
+    for i in range(300):
+        r = draw(i % 3, push=True)
+        for lay in layers.values():
+            lay.observe_design({"x": r["x"]}, {"y": r["y"], "z": r["z"]})
+    names = ["x", "y", "z"]
+    assert {("x", "y"), ("x", "z")} <= set(layers[False].causal_graph(names))
+    edges = set(layers[True].causal_graph(names))
+    assert ("x", "y") in edges and ("x", "z") not in edges and layers[True].pushed["z"] == {"x"}

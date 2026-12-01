@@ -2,6 +2,8 @@
 intervals (10,000 resamples, seed 0).
 Usage: python benchmarks/multilevel_causal_analyze.py <records dir>                     (CAP1, writes summary.json)
        python benchmarks/multilevel_causal_analyze.py --cap2 <network dir> <lab dir>    (CAP2, writes <network dir>/gate.json)
+       python benchmarks/multilevel_causal_analyze.py --cap3 <network rate .5 dir> <lab rate .5 dir> <network rate 0 dir>
+                                                                                  (CAP3, writes <first dir>/gate.json)
 """
 import glob
 import json
@@ -33,8 +35,30 @@ def show(recs, name):
             print(" ", s, {a: round(sum(r["arms"][a][s] for r in recs) / len(recs), 4) for a in recs[0]["arms"]})
 
 
+def cap3(recs):
+    """Per-world false claims and recall (worlds with true edges only, as None otherwise) for the CAP3 records."""
+    for r in recs:
+        for a in r["arms"].values():
+            a["false"] = a["claims"] - a["correct"]
+    return recs
+
+
 def main():
-    if sys.argv[1] == "--cap2":
+    if sys.argv[1] == "--cap3":
+        off, lab, clean = (cap3(load(d)) for d in sys.argv[2:5])
+        for recs, d in ((off, sys.argv[2]), (lab, sys.argv[3]), (clean, sys.argv[4])):
+            print(d, len(recs), "worlds; distinct", len({tuple(r["observed"]) for r in recs}),
+                  {a: {s: round(sum(r["arms"][a][s] or 0 for r in recs) / len(recs), 4) for s in ("tv", "false", "recall")}
+                   for a in recs[0]["arms"]})
+        rec = lambda rs: [r for r in rs if r["true_edges"]]  # noqa: E731
+        # (records, score, arm, base[, margin]): arm - base must lie above 0 (or above -margin)
+        crit = [(off, "false", "asm_safe", "asm_corrob"), (rec(off), "recall", "asm_corrob", "asm_safe", 0.05),
+                (off, "tv", "asm_safe", "asm_corrob"), (lab, "false", "asm_safe", "asm_corrob"),
+                (lab, "tv", "asm_safe", "asm_corrob"), (clean, "tv", "asm_safe", "asm_corrob", 0.005),
+                (rec(clean), "recall", "asm_corrob", "asm_safe", 0.05)]
+        out = {f"T{i}": criterion(recs, s, arm, base, *m) for i, (recs, s, arm, base, *m) in enumerate(crit, 1)}
+        path = sys.argv[2] + "/gate.json"
+    elif sys.argv[1] == "--cap2":
         net, lab = load(sys.argv[2]), load(sys.argv[3])
         show(net, sys.argv[2]), show(lab, sys.argv[3])
         crit = [(net, "tv", "asm"), (net, "tv", "marginal"), (net, "tv", "binarized"), (net, "tv", "correlation"),

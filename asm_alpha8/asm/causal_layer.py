@@ -78,7 +78,9 @@ class CausalLayer:
     def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
                  prior_strength: float = 20.0, controlled: bool = False, mechanism_model: str = "table",
                  interactions: bool = False, population=None, allocation: str = "decision", claim_prior=None,
-                 passive_fusion: str = "off") -> None:
+                 passive_fusion: str = "off", corroborate: bool = False) -> None:
+        self.corroborate = bool(corroborate)  # CAP3: a direct cause must also be associated in the passive records
+        self.pushed: dict[str, set] = defaultdict(set)  # CAP3: y -> randomized x that shift y without passive support
         if passive_fusion not in ("off", "safe", "pool"):
             raise ValueError("passive_fusion must be 'off', 'safe' or 'pool'")
         self.passive_fusion = passive_fusion  # CAP2: passive records in multi-level mechanisms ('safe': discounted by their bias)
@@ -262,10 +264,10 @@ class CausalLayer:
         m = max(1, len({(x, y) for (x, _, y) in table}))
         return NormalDist().inv_cdf(1 - self.alpha / (2 * m))
 
-    def _contrast(self, table: dict, y: str, x: str) -> tuple[float, float] | None:
+    def _contrast(self, table: dict, y: str, x: str, z: float | None = None) -> tuple[float, float] | None:
         """(largest |P(y=v | x=a) - P(y=v | x=b)|, its Agresti-Caffo half-width) over x's values with enough support."""
         arms = [c for (xx, _, yy), c in table.items() if xx == x and yy == y and sum(c.values()) >= self.min_support]
-        z, best = self._z(table), None
+        z, best = z or self._z(table), None
         for i in range(len(arms)):
             for j in range(i + 1, len(arms)):
                 c1, c2 = arms[i], arms[j]
@@ -340,6 +342,13 @@ class CausalLayer:
             out.update({x: st for x, st in redo.items() if st != "untested"})  # too sparse to stratify: keep the status
             if not any(st == "direct" for st in redo.values()):
                 break
+        if self.corroborate:  # CAP3: an imperfect (off-target) intervention can shift y without x; a real direct cause
+            for x, st in out.items():  # of y is associated with it in passive data too (faithfulness), at 5% unadjusted
+                seen = self._contrast(self.see, y, x, z=1.96) if st == "direct" else None
+                if st == "direct" and seen is not None and seen[0] - seen[1] <= 0:
+                    out[x] = "undetermined"
+            self.pushed[y] = {x for x in candidates if x != y and out[x] == "undetermined"
+                              and (c := self._contrast(self.design, y, x)) is not None and c[0] - c[1] > 0}
         if self.interactions:
             m = max(1, len({(a, b) for (a, _, b) in self.design}))
             for x, st in out.items():
@@ -672,9 +681,13 @@ class CausalLayer:
     def mechanism_dist(self, v: str, parents: list[str], config: dict) -> dict:
         """P(v | do(parents = config)) over v's values: the design frequency in the configuration's cell, smoothed toward
         v's design distribution (2 pseudo-records); v's passive distribution when it was never a target."""
-        key = ("mdist", v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows))
+        pushers = frozenset(self.pushed.get(v, ()))
+        key = ("mdist", v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows), pushers)
         if key not in self._fits:
             dom, rows = self.domain(v), self._rows(v)
+            pushed = bool(pushers)  # CAP3: a tool pushes v directly, so its design records are not v's mechanism: use
+            if pushed:  # its passive records in their place
+                rows = [({p: r[p] for p in parents if p in r}, r[v]) for r in self._passive_since(self.since.get(v)) if v in r]
             src = Counter(val for _, val in rows) if rows else Counter(r[v] for r in self.passive_rows if v in r)
             base = {a: (src[a] + 1) / (sum(src.values()) + len(dom)) for a in dom}
             cells: dict = defaultdict(Counter)
@@ -682,7 +695,7 @@ class CausalLayer:
                 if all(p in st for p in parents):
                     cells[tuple(st[p] for p in parents)][val] += 1
             seen: dict = defaultdict(Counter)
-            if rows and self.passive_fusion != "off":
+            if rows and self.passive_fusion != "off" and not pushed:
                 for r in self._passive_since(self.since.get(v)):
                     if v in r and all(p in r for p in parents):
                         seen[tuple(r[p] for p in parents)][r[v]] += 1
