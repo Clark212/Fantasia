@@ -1,0 +1,3 @@
+{"program": "breadth_first_search", "visible": 3, "hidden": 2, "buggy_visible": [2, 3], "correct_visible": [3, 3], "correct_hidden": [2, 2], "status": "ok", "arms": {"control": null, "rich": null}, "reasons": {}}
+{"program": "kheapsort", "visible": 2, "hidden": 2, "buggy_visible": [1, 2], "correct_visible": [2, 2], "correct_hidden": [2, 2], "status": "ok", "arms": {"control": null, "rich": null}, "reasons": {}}
+{"program": "shortest_path_lengths", "visible": 2, "hidden": 2, "buggy_visible": [0, 2], "correct_visible": [2, 2], "correct_hidden": [2, 2], "status": "ok", "arms": {"control": null, "rich": null}, "reasons": {}}

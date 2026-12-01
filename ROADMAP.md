@@ -39,7 +39,9 @@
    - On insurance, false claims fall from 1.15 to .97 and tv from .137 to .124 (.040 with perfect tools).
    - On Sachs's real data it makes things worse.
    - The next step: a model of the intervention itself.
-4. CAP4, richer code-repair edits.
+4. **CAP4, richer code-repair edits** (`asm_alpha8/CAP4_RICHER_REPAIR_EDITS.md`): not passed (2/3).
+   - Expression edits (`rich_edits=True`, opt-in) doubled correct repairs on the seen QuixBugs programs (3 → 6).
+   - On the 11 unseen programs they added none (1 correct and 1 wrong in both arms).
 
 **EXT1, the external causal evaluation (2026-12-01; `asm_alpha8/EXT1_EXTERNAL_CAUSAL_EVALUATION.md`): on andes, a
 published expert network, 2 of 11 milestone gates pass.**

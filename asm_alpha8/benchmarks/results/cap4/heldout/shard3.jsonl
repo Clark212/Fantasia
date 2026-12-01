@@ -1,0 +1,3 @@
+{"program": "flatten", "visible": 4, "hidden": 3, "buggy_visible": [0, 4], "correct_visible": [4, 4], "correct_hidden": [3, 3], "status": "ok", "arms": {"control": null, "rich": null}, "reasons": {}}
+{"program": "shortest_path_length", "visible": 2, "hidden": 2, "buggy_visible": [1, 2], "correct_visible": [2, 2], "correct_hidden": [2, 2], "status": "ok", "arms": {"control": null, "rich": null}, "reasons": {}}
+{"program": "topological_ordering", "visible": 2, "hidden": 1, "buggy_visible": [0, 2], "correct_visible": [2, 2], "correct_hidden": [1, 1], "status": "ok", "arms": {"control": "wrong", "rich": "wrong"}, "reasons": {"control": ["name: 'ordered_nodes' -> 'nodes' at line 6"], "rich": ["name: 'ordered_nodes' -> 'nodes' at line 6"]}}

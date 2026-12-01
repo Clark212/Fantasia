@@ -1,0 +1,3 @@
+{"program": "detect_cycle", "visible": 3, "hidden": 3, "buggy_visible": [3, 3], "correct_visible": [3, 3], "correct_hidden": [3, 3], "status": "excluded"}
+{"program": "reverse_linked_list", "visible": 2, "hidden": 1, "buggy_visible": [1, 2], "correct_visible": [2, 2], "correct_hidden": [1, 1], "status": "ok", "arms": {"control": null, "rich": null}, "reasons": {}}
+{"program": "sqrt", "visible": 4, "hidden": 3, "buggy_visible": [0, 4], "correct_visible": [4, 4], "correct_hidden": [3, 3], "status": "ok", "arms": {"control": null, "rich": null}, "reasons": {}}

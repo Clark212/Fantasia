@@ -587,6 +587,20 @@
       "why": "small effect (tv .137 -> .124 vs .040 with perfect tools); worse on Sachs's real data",
       "promoted": false,
       "report": "asm_alpha8/CAP3_IMPERFECT_INTERVENTIONS.md"
+    },
+    {
+      "dev": "CAP4",
+      "date": "2026-12-01",
+      "title": "Richer code-repair edits inside expressions, held-out on 12 unused QuixBugs programs",
+      "gate": "rich edits: correct >= control + 1, wrong <= control, no correct repair lost",
+      "kind": "at_least",
+      "needed": 3,
+      "value_reached": 2,
+      "of": 11,
+      "passed": false,
+      "why": "held-out 1/1 correct/wrong in both arms; development 6 vs 3 correct did not carry over",
+      "promoted": false,
+      "report": "asm_alpha8/CAP4_RICHER_REPAIR_EDITS.md"
     }
   ]
 }
