@@ -329,3 +329,24 @@ def investigate(runner, root: Path, path: str, span: tuple, failing: list, passi
             return {"edits": [], "causes": [], "tried": 0, "sites": len(ss), "note": f"intervention run: {second['error']}"}
     return {"edits": edits(source, ss, second["causes"], first["record"], failing), "causes": second["causes"],
             "tried": second["tried"], "sites": len(ss), "note": ""}
+
+
+# DEV36: an overfit filter for causal edits. On DEV35's seen bugs, 57 edits passed the bug's tests and the project's
+# suite: the one correct edit moved a constant; every synthesised guard (29), swap (14) and flip (7) was wrong.
+ORDER = {"const": 0, "flip": 1, "swap": 2}
+
+
+def edit_kind(why: str) -> str:
+    """'guard', 'const', 'swap' or 'flip' from an edit's description (as written by `edits`)."""
+    if "guard" in why:
+        return "guard"
+    body = why.split(":", 1)[1].strip()
+    if body[:1].isdigit() or body[:1] == "-":
+        return "const"
+    return "swap" if body.startswith("`") and body.count("`") == 4 and "flip" not in why and " " not in body.split("`")[1] else "flip"
+
+
+def filtered(edits_: list) -> list:
+    """DEV36: drop synthesised guards (they fit the tests' own data) and try the rest by kind: constants, flips and
+    complements, then swaps (stable within a kind)."""
+    return sorted((e for e in edits_ if edit_kind(e[1]) != "guard"), key=lambda e: ORDER[edit_kind(e[1])])
