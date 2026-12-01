@@ -74,7 +74,7 @@ independent networks.**
 
 ## Regressions
 - None in ASM's defaults.
-- The full alpha-8 suite after the run is recorded below with this commit.
+- The full alpha-8 suite after the run (`python3 -m pytest -q tests/test_alpha8_*.py`): 668 passed, 3 skipped (+1 new test).
 
 ## Limitations
 - **Two networks.** Only the systems are external; the tasks and perturbations are ASM's own.
