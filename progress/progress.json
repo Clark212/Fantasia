@@ -11,7 +11,7 @@
     "in_progress": [
       "0.4.9"
     ],
-    "in_progress_note": "open; EXT2 done: 0.5.2 and 0.5.8 replicate on link",
+    "in_progress_note": "open; the owner's 1-4 run (EXT3, EXT4, DEV36, INT1)",
     "next": "0.6.1",
     "promoted_in_progress": [
       "0.5.0",
@@ -26,9 +26,9 @@
       "0.5.9",
       "0.6.0"
     ],
-    "lab_reached_rule": "each passed a pre-registered gate on fresh data, but only in lab worlds ASM's developers designed; by the owner's rule (2026-12-01, release discipline) a milestone counts as reached only after it also passes an independent evaluation on external tasks. Gates: 0.5.0 G50, 0.5.1 G51, 0.5.2 G52, 0.5.3 G53, 0.5.4 G54, 0.5.5 G55, 0.5.6 G56, 0.5.7 G57b, 0.5.8 G58, 0.5.9 G59 (2026-11-29/30), 0.6.0 G60b (2026-11-30); EXT1 (2026-12-01): on the expert network andes only 0.5.2 and 0.5.8 passed their gates and are reached; EXT2 (2026-12-01): 0.5.2 and 0.5.8 replicated on link (reached on two networks); 0.5.0 with the optional-stopping fix still fails on link",
+    "lab_reached_rule": "each passed a pre-registered gate on fresh data, but only in lab worlds ASM's developers designed; by the owner's rule (2026-12-01, release discipline) a milestone counts as reached only after it also passes an independent evaluation on external tasks. Gates: 0.5.0 G50, 0.5.1 G51, 0.5.2 G52, 0.5.3 G53, 0.5.4 G54, 0.5.5 G55, 0.5.6 G56, 0.5.7 G57b, 0.5.8 G58, 0.5.9 G59 (2026-11-29/30), 0.6.0 G60b (2026-11-30); EXT1 (2026-12-01): on the expert network andes only 0.5.2 and 0.5.8 passed their gates and are reached; EXT2 (2026-12-01): 0.5.2 and 0.5.8 replicated on link (reached on two networks); 0.5.0 with the optional-stopping fix still fails on link; EXT3 (2026-12-01): 0.5.0 reached with the learned claim prior (munin and fresh lab worlds); 0.5.8 replicated on munin; 0.5.2 failed on munin and returned to lab-reached",
     "externally_validated": [
-      "0.5.2",
+      "0.5.0",
       "0.5.8"
     ]
   },
@@ -504,6 +504,20 @@
       "why": "24 programs: workflow 2 correct/2 wrong; filter 1/2; causal adds nothing",
       "promoted": false,
       "report": "asm_alpha8/ALPHA8_CODING_DEV36_IMPLEMENTATION.md"
+    },
+    {
+      "dev": "EXT3",
+      "date": "2026-12-01",
+      "title": "Learned claim prior for 0.5.0; third expert network (munin)",
+      "gate": "0.5.0 with the claim prior: G50 on munin and fresh lab worlds; 0.5.2 and 0.5.8 must replicate on munin",
+      "kind": "at_least",
+      "needed": 4,
+      "value_reached": 3,
+      "of": 4,
+      "passed": false,
+      "why": "0.5.0 passes both (reached); 0.5.8 replicates; 0.5.2 fails on munin (returns to lab-reached)",
+      "promoted": true,
+      "report": "asm_alpha8/EXT3_CLAIM_PRIOR_MUNIN.md"
     }
   ]
 }

@@ -1,0 +1,118 @@
+{
+ "0.5.0": {
+  "run": true,
+  "records": 200,
+  "passed": true,
+  "met": 5,
+  "of": 5,
+  "failed": []
+ },
+ "0.5.1": {
+  "run": true,
+  "records": 200,
+  "passed": true,
+  "met": 5,
+  "of": 5,
+  "failed": []
+ },
+ "0.5.2": {
+  "run": true,
+  "records": 200,
+  "passed": false,
+  "met": 3,
+  "of": 4,
+  "failed": [
+   "A2_beats_no_abduction"
+  ]
+ },
+ "0.5.3": {
+  "run": true,
+  "records": 400,
+  "passed": true,
+  "met": 4,
+  "of": 4,
+  "failed": []
+ },
+ "0.5.4": {
+  "run": true,
+  "records": 200,
+  "passed": false,
+  "error": "ZeroDivisionError: division by zero"
+ },
+ "0.5.5": {
+  "run": true,
+  "records": 200,
+  "passed": true,
+  "met": 14,
+  "of": 14,
+  "failed": []
+ },
+ "0.5.6": {
+  "run": true,
+  "records": 200,
+  "passed": false,
+  "met": 18,
+  "of": 20,
+  "failed": [
+   "additive:mech_changed:not_worse_than_target_only_by_0.02",
+   "interaction:mech_changed:not_worse_than_target_only_by_0.02"
+  ]
+ },
+ "0.5.7": {
+  "run": true,
+  "records": 200,
+  "passed": false,
+  "met": 18,
+  "of": 20,
+  "failed": [
+   "additive:regret_joint:beats_layer_0_5_0",
+   "interaction:regret_joint:beats_layer_0_5_0"
+  ]
+ },
+ "0.5.8": {
+  "run": true,
+  "records": 300,
+  "passed": true,
+  "met": 22,
+  "of": 22,
+  "failed": []
+ },
+ "0.5.9": {
+  "run": true,
+  "records": 300,
+  "passed": false,
+  "met": 68,
+  "of": 71,
+  "failed": [
+   "interaction:cf_changing:beats_no_interactions",
+   "interaction:mae_joint:beats_no_interactions",
+   "interaction:regret_joint:beats_no_interactions"
+  ]
+ },
+ "0.6.0": {
+  "run": true,
+  "records": 600,
+  "passed": false,
+  "met": 34,
+  "of": 51,
+  "failed": [
+   "B1_loose_related_400,160_beats_single",
+   "B1_tight_related_400,160_beats_single",
+   "B2_loose_related_100,40_pooled_margin",
+   "B2_loose_related_200,80_pooled_margin",
+   "B2_loose_related_400,160_pooled_margin",
+   "B2_tight_related_100,40_pooled_margin",
+   "B2_tight_related_200,80_pooled_margin",
+   "B2_tight_related_400,160_pooled_margin",
+   "B3_loose_related_100,40_beats_pooled",
+   "B3_loose_related_200,80_beats_pooled",
+   "B3_loose_related_400,160_beats_pooled",
+   "C_loose_related_1000,400_no_harm",
+   "C_tight_related_1000,400_no_harm",
+   "D1_loose_foreign_100,40_margin",
+   "D1_loose_foreign_200,80_margin",
+   "D1_tight_foreign_100,40_margin",
+   "D1_tight_foreign_200,80_margin"
+  ]
+ }
+}
