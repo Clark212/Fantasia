@@ -17,7 +17,14 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **the owner's "1 to 4 in one go" (2026-12-01; "Record and continue", "One focused step each")**:
+- Latest: **the generalization fixes are engine defaults (owner, 2026-12-01: "Build fixes in as defaults"); EXT5 not
+  passed (2/5)** (`asm_alpha8/EXT5_DEFAULTS_HEPAR2.md`; `benchmarks/ext5_defaults.py`).
+  - **Defaults now on in `ASMConfig`:** `causal_meta_learning`, `causal_meta_passive_bias`,
+    `causal_allocation='precision'`, `causal_memory`, and `causal_claim_prior` (q .2; the engine learns and stores the
+    ClaimPrior). `CausalLayer` class defaults are unchanged, so battery records reproduce.
+  - **EXT5 (hepar2, unused):** no gain. The old defaults already plan almost perfectly (regret .025/.040); mae −.0005.
+    On andes (seen) the gain was large. Hard-coding answers was offered and declined.
+- **The owner's "1 to 4 in one go" (2026-12-01; "Record and continue", "One focused step each")**:
   - **EXT3** (`asm_alpha8/EXT3_CLAIM_PRIOR_MUNIN.md`):
     - **The method:** `ClaimPrior` (`asm/meta_learning.py`; `CausalLayer(claim_prior=...)`, opt-in). Earlier systems
       of the domain teach how rare and how large effects are; a claim needs posterior ≥ .8. Battery flags

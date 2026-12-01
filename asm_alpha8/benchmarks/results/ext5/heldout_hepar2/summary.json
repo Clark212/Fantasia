@@ -1,0 +1,64 @@
+{
+ "tight": {
+  "populations": 150,
+  "distinct_observed": 125,
+  "regret": {
+   "defaults": 0.02487,
+   "old_defaults": 0.02487
+  },
+  "regret_old_minus_new": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "mae_single": {
+   "defaults": 0.03085,
+   "old_defaults": 0.0313
+  },
+  "mae_single_old_minus_new": {
+   "mean": 0.00045,
+   "ci95": [
+    0.00016,
+    0.00081
+   ]
+  }
+ },
+ "loose": {
+  "populations": 150,
+  "distinct_observed": 125,
+  "regret": {
+   "defaults": 0.04129,
+   "old_defaults": 0.03966
+  },
+  "regret_old_minus_new": {
+   "mean": -0.00163,
+   "ci95": [
+    -0.00458,
+    0.0001
+   ]
+  },
+  "mae_single": {
+   "defaults": 0.03378,
+   "old_defaults": 0.03398
+  },
+  "mae_single_old_minus_new": {
+   "mean": 0.0002,
+   "ci95": [
+    -0.00035,
+    0.0007
+   ]
+  }
+ },
+ "criteria": {
+  "E_regret_tight": false,
+  "E_mae_tight": true,
+  "E_regret_loose": false,
+  "E_mae_loose": false,
+  "E5_restored": true
+ },
+ "passed": false,
+ "met": 2,
+ "of": 5
+}
