@@ -10,6 +10,26 @@
 - **DEV N**: one pre-registered development step inside an alpha: an experiment (a side track), not a milestone.
 - **Promotion**: a version counts as reached only when it passes a pre-registered gate on fresh data. Every alpha 8
   step so far (DEV1–DEV28) is experimental and not promoted.
+- **Lab-reached versus reached (owner, 2026-12-01, release discipline):**
+  - a milestone whose pre-registered gate passed only in lab worlds ASM's developers designed is **lab-reached**;
+  - it counts as **reached** only after it also passes an independent evaluation on external tasks and data that
+    ASM's developers did not design;
+  - a milestone is never promoted because its experimental components work.
+  - 0.5.0-0.6.0 are lab-reached.
+
+## The owner's priorities (2026-12-01)
+1. Strengthen generalization: move beyond controlled mathematical environments to unfamiliar real-world tasks.
+2. Improve autonomous code repair: address DEV35's limitations.
+3. Build a unified cognitive architecture: connect causal reasoning, meta-learning, memory and planning.
+4. Establish independent evaluations: external tasks and evaluation sets that ASM's developers have not designed.
+5. Preserve release discipline: never promote a milestone simply because its experimental components work.
+
+**First step (owner's choice): an external causal evaluation.** The data are public and made by others:
+- Sachs et al.'s real protein-signalling data with real interventions;
+- expert-built Bayesian networks from the bnlearn repository.
+
+The step measures what ASM's causal stack does outside its own lab worlds, against standard baselines. 0.6.1 Learning
+Strategy Selection waits.
 
 ## Foundation era — 0.0.x
 Establish the foundation of ASM.

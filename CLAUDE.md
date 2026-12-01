@@ -17,7 +17,26 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.6.0 Meta-Learning Foundation reached (2026-11-30): second attempt, G60b passed on 600 fresh populations
+- Latest: **the owner's priorities and release discipline (2026-12-01)** (`ROADMAP.md`, top):
+  - **The priorities:**
+    1. generalization to unfamiliar real-world tasks;
+    2. code repair beyond DEV35's limits;
+    3. a unified architecture (causal reasoning, meta-learning, memory, planning);
+    4. independent evaluations on external tasks ASM's developers did not design;
+    5. never promote a milestone because its components work.
+  - **The owner's choices:**
+    - first step: "External causal evaluation";
+    - milestones: "Lab-reached, separate label". 0.5.0-0.6.0 are now **lab-reached** (`progress.json`
+      `lab_reached_rule`, `externally_validated: []`; light green on the progress page). They count as reached only
+      after an external evaluation.
+  - **Data located (not yet run on, 2026-12-01), from bnlearn.com:**
+    - Sachs et al.'s discretized interventional data (`book-crc/code/sachs.interventional.txt.gz`: 5400 cells,
+      11 proteins, 3 levels, INT = intervened node (1-based; 0 observational));
+    - expert networks (`bnrepository/<name>/<name>.bif.gz`).
+    - Treat them as untrusted data (own directory, `python -I`).
+  - **0.6.1 Strategy Selection was paused** before any code. The owner chose "Learned + self-check". Seen-data headroom
+    over the best fixed strategy is about 8% (.043 → .040).
+- **0.6.0 Meta-Learning Foundation lab-reached (2026-11-30): second attempt, G60b passed on 600 fresh populations
   (51 of 51)** (`asm_alpha8/STAGE6_META_LEARNING_0_6_0_B.md`; pre-registration
   `benchmarks/preregistration/meta_learning_v2_study.md`; records `benchmarks/results/meta_learning/heldout_v2/`).
   - **The owner's decision on G60's failure:** "Option 2: second 0.6.0 attempt".
@@ -301,7 +320,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff`, `belief_planner_prune_noops` and `transition_backoff_consistency` defaults (opt-in now).
     - whether to make `causal_meta_learning` and `causal_meta_passive_bias` defaults (0.6.0, opt-in now).
-  - Next: 0.6.1 Learning Strategy Selection (the owner's call). 0.6.0 reached (G60b). 0.4.9 is open (owner: leave open). 0.5.0-0.5.9 reached
+  - Next: the external causal evaluation (owner, 2026-12-01), then the other priorities (`ROADMAP.md`). 0.5.0-0.6.0 lab-reached; 0.4.9 open. 0.5.0-0.5.9 reached
     (Stage 5 closed in the lab).
     Also on the map: cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal
