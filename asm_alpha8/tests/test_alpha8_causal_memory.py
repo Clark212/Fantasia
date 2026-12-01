@@ -1,0 +1,60 @@
+"""INT1: causal knowledge (the layer and the learned population prior) kept in the engine's memory across restarts."""
+import random
+
+import pytest
+
+pytest.importorskip("torch")
+from asm import ASMConfig, ASMEngine  # noqa: E402
+from asm.causal_layer import CausalLayer  # noqa: E402
+
+
+def feed(e, seed, n_passive=200, rounds=4):
+    rnd = random.Random(seed)
+    draw = lambda s=None: (lambda x: {"x": x, "y": int(rnd.random() < (0.8 if x else 0.2)), "z": int(rnd.random() < 0.5)})(  # noqa: E731
+        s["x"] if s and "x" in s else int(rnd.random() < 0.5))
+    for _ in range(n_passive):
+        e.observe_variables(draw())
+    for _ in range(rounds):
+        targets, randomized = e.next_causal_design(["x", "y", "z"])
+        for s in CausalLayer.assignments(randomized, 20, rnd):
+            rec = draw(s)
+            e.observe_design(s, {t: rec[t] for t in targets})
+
+
+def test_layer_state_round_trip_is_exact():
+    a = CausalLayer(controlled=True, mechanism_model="fused")
+    rnd = random.Random(0)
+    for i in range(300):
+        a.observe({"x": i % 2, "y": int(rnd.random() < 0.5)})
+        if i % 10 == 0:
+            a.observe_design({"x": i % 4 // 2}, {"y": int(rnd.random() < 0.7)})
+    a.observe_intervention("x", 1, {"y": 1})
+    b = CausalLayer.from_state(a.state())
+    assert b.state() == a.state()
+    assert b.simulate_do({"x": 1}, "y", ["x", "y"]) == a.simulate_do({"x": 1}, "y", ["x", "y"])
+    assert b.effect("x", "y") == a.effect("x", "y")
+
+
+def test_engine_keeps_causal_knowledge_and_population_across_restarts(tmp_path):
+    cfg = ASMConfig(snapshot_every_events=10 ** 9, causal_memory=True, causal_meta_learning=True,
+                    causal_controlled=True, causal_mechanism="fused")
+    e = ASMEngine(tmp_path / "w.db", config=cfg)
+    feed(e, 1)
+    e.new_causal_system(["x", "y", "z"])  # the first system goes into the population
+    feed(e, 2, n_passive=50, rounds=1)
+    before = (e.causal.state(), e.causal_population.tasks, e.simulate_intervention({"x": 1}, "y", ["x", "y", "z"]))
+    e.close()
+    e2 = ASMEngine(tmp_path / "w.db", config=cfg)
+    after = (e2.causal.state(), e2.causal_population.tasks, e2.simulate_intervention({"x": 1}, "y", ["x", "y", "z"]))
+    assert after == before and after[1] == 1 and e2.causal.population is e2.causal_population
+    e2.close(save_snapshot=False)
+
+
+def test_off_by_default(tmp_path):
+    assert ASMConfig().causal_memory is False
+    e = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9))
+    feed(e, 1, rounds=1)
+    e.close()
+    e2 = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9))
+    assert not e2.causal.passive_rows
+    e2.close(save_snapshot=False)

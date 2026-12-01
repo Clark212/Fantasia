@@ -108,6 +108,39 @@ class CausalLayer:
         self.design_n: Counter = Counter()  # y -> design records with y as a target
         self.design_rows: dict[str, list] = defaultdict(list)  # y -> [(randomized values, y's value)]
 
+    def state(self) -> dict:
+        """INT1: everything needed to rebuild this layer exactly (JSON-ready): its settings and its records. Not kept:
+        a transferred prior (0.5.6), a population or a claim prior; the caller restores those."""
+        return {"settings": {"min_support": self.min_support, "alpha": self.alpha, "negligible": self.negligible,
+                             "prior_strength": self.prior_strength, "controlled": self.controlled,
+                             "mechanism_model": self.mechanism_model, "interactions": self.interactions,
+                             "allocation": self.allocation},
+                "passive": [[t, r] for t, r in zip(self.passive_times, self.passive_rows)],
+                "design": {y: [[t, st, v] for t, (st, v) in zip(self.design_times[y], rows)] for y, rows in self.design_rows.items()},
+                "do": [[x, xv, y, list(c.items())] for (x, xv, y), c in self.do.items()],
+                "experiments": [[x, xv, n] for (x, xv), n in self.experiments.items()],
+                "since": self.since, "clock": self.clock}
+
+    @classmethod
+    def from_state(cls, state: dict, **extra) -> CausalLayer:
+        """Rebuild a layer from `state()` by replaying its records in time order."""
+        layer = cls(**state["settings"], **extra)
+        events = [(t, 0, r) for t, r in state["passive"]]
+        designs: dict = {}
+        for y, rows in state["design"].items():
+            for t, st, v in rows:
+                designs.setdefault(t, (st, {}))[1][y] = v
+        events += [(t, 1, d) for t, d in designs.items()]
+        for t, kind, data in sorted(events, key=lambda e: (e[0], e[1])):
+            layer.clock = t
+            layer.observe(data) if kind == 0 else layer.observe_design(*data)
+        for x, xv, y, items in state["do"]:
+            layer.do[(x, xv, y)] = Counter(dict((k, n) for k, n in items))
+        for x, xv, n in state["experiments"]:
+            layer.experiments[(x, xv)] = n
+        layer.since, layer.clock = dict(state["since"]), state["clock"]
+        return layer
+
     def observe(self, values: dict[str, Any]) -> None:
         """A passive record: nothing was set by ASM."""
         self.passive_rows.append(dict(values))

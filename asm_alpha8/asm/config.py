@@ -356,6 +356,9 @@ class ASMConfig:
     # EXT2: 'precision' = next_causal_experiment keeps testing a significant pair until its interval is narrower than
     # causal_negligible (no optional stopping); 'decision' = as before
     causal_allocation: str = "decision"
+    # INT1: keep the causal layer and the population prior in the engine's memory (saved with the snapshot, restored
+    # when the engine opens); off = in memory only, as before
+    causal_memory: bool = False
     causal_meta_passive_bias: bool = False  # 0.6.0 b: also learn each variable's passive-data bias from those systems
     # Honesty guard for ProcedureCortex predictions outside the evidence range: 'abstain' (default since DEV3.3) | 'discount' | 'off' (pre-DEV3.2 behaviour).
     procedure_extrapolation_guard: str = "abstain"

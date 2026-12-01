@@ -65,6 +65,7 @@ class ASMEngine:
     Simulated belief updates remain read-only.
     """
 
+    CAUSAL_KEY = "causal_memory_v1"  # INT1
     SNAPSHOT_KEY = "asm_snapshot_v0_4_0_alpha_7_9"
     ALPHA78_V04_SNAPSHOT_KEY = "asm_snapshot_v0_4_0_alpha_7_8"
     ALPHA77_V04_SNAPSHOT_KEY = "asm_snapshot_v0_4_0_alpha_7_7"
@@ -309,6 +310,11 @@ class ASMEngine:
         )
         self.causal_population = PopulationPrior(bias_prior=self.cfg.causal_meta_passive_bias)  # 0.6.0: finished related systems
         self.causal = self._new_causal_layer()
+        saved = self.memory.get_kv(self.CAUSAL_KEY) if self.cfg.causal_memory else None
+        if saved:  # INT1: causal knowledge restored from the engine's memory
+            self.causal_population = PopulationPrior.from_state(saved["population"])
+            self.causal = CausalLayer.from_state(saved["layer"], population=self.causal_population
+                                                 if self.cfg.causal_meta_learning else None)
         self.evidence_lineage = EvidenceLineageGraph(
             max_nodes=self.cfg.evidence_lineage_max_nodes,
             max_roots_per_item=self.cfg.evidence_lineage_max_roots_per_item,
@@ -2631,6 +2637,8 @@ class ASMEngine:
             self.SNAPSHOT_KEY,
             payload,
         )
+        if self.cfg.causal_memory:  # INT1
+            self.memory.set_kv(self.CAUSAL_KEY, {"layer": self.causal.state(), "population": self.causal_population.state()})
 
     def _load_snapshot(self) -> None:
         payload = self.memory.get_kv(self.SNAPSHOT_KEY)

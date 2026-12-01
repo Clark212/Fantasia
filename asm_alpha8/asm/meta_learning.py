@@ -45,8 +45,23 @@ class PopulationPrior:
     def tasks(self) -> int:
         return len(self.layers)
 
+    def state(self) -> dict:
+        """INT1: the population as JSON-ready data (the earlier systems' layers)."""
+        return {"alpha": self.alpha, "bias_prior": self.bias_prior, "layers": [layer.state() for layer in self.layers]}
+
+    @classmethod
+    def from_state(cls, state: dict):
+        from .causal_layer import CausalLayer
+        prior = cls(state["alpha"], state["bias_prior"])
+        prior.layers = [CausalLayer.from_state(s) for s in state["layers"]]
+        return prior
+
     def record(self, layer, variables: list[str]) -> None:
-        """Add a finished task of the population."""
+        """Add a finished task of the population. A detached copy is kept (INT1: a layer that itself borrows from this
+        population, as the engine's current layer does, would otherwise refer back to it)."""
+        if getattr(layer, "population", None) is not None:
+            from .causal_layer import CausalLayer
+            layer = CausalLayer.from_state(layer.state())
         layer.causal_graph(list(variables))
         self.layers.append(layer)
         self._cache = {}
