@@ -80,7 +80,7 @@
 
 ## Regressions
 - **New code and a new option only;** CAP records reproduce.
-- **The causal-layer and strategy tests pass (26).** The full suites run before the next step.
+- **The full suites after the run:** alpha-8 681 passed, 3 skipped; historical 470 passed, 1 skipped.
 
 ## Limitations
 - **Simulated shifts and tools.**
