@@ -70,7 +70,7 @@ All 28 intervals lie on the passing side.
 
 ## Regressions
 - **New class and opt-in use only.** CAP1 records reproduce.
-- **The full suites run before the next step.**
+- **Full suites after the run:** alpha-8 683 passed, 3 skipped; historical 470 passed, 1 skipped.
 
 ## Release decision
 - **0.6.3 is reached,** and externally validated (win95pts). The version stays 0.4.0-alpha.7.9.
