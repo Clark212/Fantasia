@@ -395,6 +395,7 @@ class CausalLayer:
         not confidently reject are kept too."""
         key = (tuple(variables), sum(len(r) for r in self.design_rows.values()), len(self.passive_rows), id(self.prior),
                id(self.population), self.population.tasks if self.population else 0)
+        self._pop_variables = list(variables)  # 0.6.3: mechanism_dist's guards need the system's variables
         if key not in self._graphs:
             status = {y: self.direct_causes(y, variables) for y in variables}
             own = {(x, y) for y in variables for x, st in status[y].items() if st == "direct"}
@@ -729,7 +730,23 @@ class CausalLayer:
 
     def mechanism_dist(self, v: str, parents: list[str], config: dict) -> dict:
         """P(v | do(parents = config)) over v's values: the design frequency in the configuration's cell, smoothed toward
-        v's design distribution (2 pseudo-records); v's passive distribution when it was never a target."""
+        v's design distribution (2 pseudo-records); v's passive distribution when it was never a target. 0.6.3: with a
+        MultiPopulationPrior (asm/meta_learning.py) that the system belongs to, combined by precision with the earlier
+        systems' pooled distribution for the cell."""
+        dist, var = self._own_dist(v, parents, config)
+        pop = self.population
+        if pop is None or not hasattr(pop, "cell_dist") or not pop.tasks or not getattr(self, "_pop_variables", None):
+            return dist
+        belongs, keep = self._borrowing(self._pop_variables)
+        pooled = pop.cell_dist(v, parents, tuple(config.get(p) for p in parents), self.domain(v)) if belongs and v not in keep else None
+        if pooled is None:
+            return dist
+        mean, tau2, var_mean = pooled
+        w = var / (var + tau2 + var_mean) if var + tau2 + var_mean > 0 else 0.0
+        return {a: w * mean.get(a, 0.0) + (1 - w) * q for a, q in dist.items()}
+
+    def _own_dist(self, v: str, parents: list[str], config: dict) -> tuple[dict, float]:
+        """(the system's own P(v | do(parents = config)), its sampling variance summed over values)."""
         pushers = frozenset(self.pushed.get(v, ()))
         key = ("mdist", v, tuple(parents), len(self.design_rows[v]), len(self.passive_rows), pushers)
         if key not in self._fits:
@@ -752,17 +769,18 @@ class CausalLayer:
             self._fits[key] = (dom, base, cells, bool(rows), seen, bias)
         dom, base, cells, designed, seen, bias = self._fits[key]
         if not designed:
-            return dict(base)
+            return dict(base), 1.0  # no design record: as uncertain as can be
         cfg = tuple(config.get(p) for p in parents)
         c, s = cells.get(cfg, Counter()), seen.get(cfg, Counter())
         n, m = sum(c.values()), sum(s.values())
         d = {a: (c[a] + 2 * base[a]) / (n + 2) for a in dom}
+        var_d = sum(q * (1 - q) for q in d.values()) / (n + 3)
         if not m:
-            return d
+            return d, var_d
         p = {a: s[a] / m for a in dom}
-        var_d, var_p = sum(q * (1 - q) for q in d.values()) / (n + 3), sum(q * (1 - q) for q in p.values()) / m
+        var_p = sum(q * (1 - q) for q in p.values()) / m
         lam = var_d / (var_d + var_p + bias) if var_d + var_p + bias > 0 else 0.0
-        return {a: lam * p[a] + (1 - lam) * d[a] for a in dom}
+        return {a: lam * p[a] + (1 - lam) * d[a] for a in dom}, (1 - lam) ** 2 * var_d + lam ** 2 * (var_p + bias)
 
     @staticmethod
     def _bias2(cells: dict, seen: dict, dom: list) -> float:

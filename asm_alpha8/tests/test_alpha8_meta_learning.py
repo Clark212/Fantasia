@@ -105,3 +105,35 @@ def test_claim_prior_learns_that_effects_are_rare_and_demands_more_evidence():
     assert rare.p_effect(0.12, 0.05) < vague.p_effect(0.12, 0.05) and rare.p_effect(0.5, 0.05) > 0.99
     assert rare.fits([(0.02, 0.05), (0.01, 0.05), (0.5, 0.05)])
     assert not ClaimPrior().tasks and CausalLayer().claim_prior is None
+
+
+def test_multi_population_prior_lends_to_related_systems_and_refuses_foreign_ones():
+    """0.6.3: a MultiPopulationPrior from earlier systems where y copies x (3 values) lends that mechanism to a new
+    system with few records; a foreign system (y = 2 - x) is refused by the guards."""
+    import random
+    from asm.causal_layer import CausalLayer
+    from asm.meta_learning import MultiPopulationPrior
+
+    def system(seed, flip=False, n_passive=300, n_design=150):
+        rnd, layer = random.Random(seed), CausalLayer(passive_fusion="safe")
+        f = (lambda x: 2 - x) if flip else (lambda x: x)
+        for _ in range(n_passive):
+            x = rnd.randrange(3)
+            layer.observe({"x": x, "y": f(x) if rnd.random() < 0.85 else rnd.randrange(3)})
+        for i in range(n_design):
+            x = i % 3
+            layer.observe_design({"x": x}, {"y": f(x) if rnd.random() < 0.85 else rnd.randrange(3)})
+            layer.observe_design({"y": rnd.randrange(3)}, {"x": rnd.randrange(3)})
+        return layer
+    prior = MultiPopulationPrior(passive_guard=True)
+    for s in range(5):
+        prior.record(system(s), ["x", "y"])
+    assert ("x", "y") in prior.consensus(["x", "y"])
+    new = system(10, n_passive=30, n_design=4)
+    new.population = prior
+    assert new._borrowing(["x", "y"])[0]
+    assert new.simulate_do_dist({"x": 2}, "y", ["x", "y"])[2] > 0.6
+    foreign = system(11, flip=True, n_passive=60, n_design=12)
+    foreign.population = prior
+    belongs, keep = foreign._borrowing(["x", "y"])
+    assert not belongs or "y" in keep

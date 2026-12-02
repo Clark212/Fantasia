@@ -17,6 +17,7 @@ The guards, from the new system's own design records (cells grouped by the conse
 from __future__ import annotations
 
 import math
+from collections import Counter
 from statistics import NormalDist
 
 
@@ -208,3 +209,114 @@ class ClaimPrior:
             lb += math.log(max(sum(w * x for w, x in zip(self.weights, lik)), 1e-300))
             lb -= math.log(max(sum(w * x for w, x in zip(EFFECT_VAGUE, lik)), 1e-300))
         return bool(stats) and lb > 0
+
+
+class MultiPopulationPrior:
+    """0.6.3 Learning From Few Examples: 0.6.0's population prior for variables with any number of values. From
+    earlier related systems (finished CausalLayers): a consensus graph (edges in at least half of them) and, per
+    mechanism cell, the random-effects (DerSimonian-Laird) pooled distribution of the variable's values. A new system
+    borrows it in `CausalLayer.mechanism_dist` and `causal_graph`, unless the guards (`misfit`, chi-square at `alpha`,
+    Bonferroni over variables) say a variable, or the whole system, does not belong."""
+
+    def __init__(self, alpha: float = 0.01, guards: bool = True, passive_guard: bool = False) -> None:
+        self.alpha, self.guards = float(alpha), bool(guards)
+        self.passive_guard = bool(passive_guard)  # also test the system's passive records (more power, few examples)
+        self.layers: list = []
+        self.bias_prior = False  # the binary path's passive-bias prior does not apply
+        self._cache: dict = {}
+
+    @property
+    def tasks(self) -> int:
+        return len(self.layers)
+
+    def record(self, layer, variables: list[str]) -> None:
+        layer.causal_graph(list(variables))
+        self.layers.append(layer)
+        self._cache = {}
+
+    def consensus(self, variables: list[str]) -> set:
+        key = ("graph", tuple(variables))
+        if key not in self._cache:
+            votes: dict = {}
+            for layer in self.layers:
+                for e in layer.causal_graph(list(variables)):
+                    votes[e] = votes.get(e, 0) + 1
+            self._cache[key] = {e for e, n in votes.items() if 2 * n >= len(self.layers)}
+        return self._cache[key]
+
+    def cell_dist(self, v: str, parents: list[str], cfg: tuple, dom: list):
+        """({value: pooled P(v = value | do(parents = cfg))}, mean between-system variance, mean variance of the mean),
+        or None when no earlier system saw the cell."""
+        key = ("cell", v, tuple(parents), cfg)
+        if key not in self._cache:
+            obs = {a: [] for a in dom}
+            for layer in self.layers:
+                c = Counter(val for st, val in layer._rows(v) if all(p in st for p in parents)
+                            and tuple(st[p] for p in parents) == cfg)
+                n = sum(c.values())
+                if n:
+                    for a in dom:
+                        p = (c[a] + 0.5) / (n + 0.5 * len(dom))
+                        obs[a].append((p, p * (1 - p) / n))
+            if not obs[dom[0]]:
+                self._cache[key] = None
+            else:
+                pooled = {a: PopulationPrior._pool(o) for a, o in obs.items()}
+                z = sum(m for m, _, _ in pooled.values())
+                self._cache[key] = ({a: m / z for a, (m, _, _) in pooled.items()},
+                                    sum(t for _, t, _ in pooled.values()) / len(dom),
+                                    sum(s for _, _, s in pooled.values()) / len(dom))
+        return self._cache[key]
+
+    def misfit(self, layer, variables: list[str]) -> tuple[float, dict]:
+        """(p-value that the system belongs, {variable: Bonferroni p-value}). Record by record, so it works with one
+        record per cell (few examples): each own design record's surprise -log m(value) under the pooled cell
+        distribution m, against its expectation (m's entropy) and variance if the system belonged; one-sided z-tests,
+        per variable (Bonferroni) and over the variables not rejected. No guards: 1."""
+        if not self.guards:
+            return 1.0, {v: 1.0 for v in variables}
+        edges, stats = self.consensus(variables), {}
+        for v in variables:
+            parents, dom = sorted(a for a, b in edges if b == v), layer.domain(v)
+            excess = var = 0.0
+            for st, val in layer._rows(v):
+                if not all(p in st for p in parents):
+                    continue
+                pop = self.cell_dist(v, parents, tuple(st[p] for p in parents), dom)
+                if pop is None:
+                    continue
+                m = {a: max(q, 1e-6) for a, q in pop[0].items()}
+                h = -sum(q * math.log(q) for q in m.values())
+                excess += -math.log(m.get(val, 1e-6)) - h
+                var += sum(q * math.log(q) ** 2 for q in m.values()) - h * h
+            stats[v] = (excess, var)
+        z = lambda e, s: e / math.sqrt(s) if s > 0 else 0.0  # noqa: E731
+        p_var = {v: 1 - NormalDist().cdf(z(e, s)) for v, (e, s) in stats.items()}
+        if self.passive_guard:  # and the passive frequencies, against the earlier systems' pooled passive distribution
+            p_var = {v: min(p, self._passive_p(layer, v)) * 2 for v, p in p_var.items()}  # (Bonferroni over the two)
+        p_var = {v: min(1.0, p * len(variables)) for v, p in p_var.items()}
+        keep = {v for v, p in p_var.items() if p >= self.alpha}
+        e, s = sum(stats[v][0] for v in keep), sum(stats[v][1] for v in keep)
+        return 1 - NormalDist().cdf(z(e, s)), p_var
+
+    def _passive_p(self, layer, v: str) -> float:
+        """p-value that v's passive frequencies match the earlier systems' (random effects: the between-system variance
+        is allowed for, so a related system's natural spread is not a misfit)."""
+        dom = layer.domain(v)
+        key = ("passive", v, tuple(dom))
+        if key not in self._cache:
+            obs = {a: [] for a in dom}
+            for past in self.layers:
+                c = Counter(r[v] for r in past.passive_rows if v in r)
+                n = sum(c.values())
+                if n:
+                    for a in dom:
+                        q = (c[a] + 0.5) / (n + 0.5 * len(dom))
+                        obs[a].append((q, q * (1 - q) / n))
+            self._cache[key] = {a: PopulationPrior._pool(o) for a, o in obs.items()} if obs[dom[0]] else None
+        pooled, c = self._cache[key], Counter(r[v] for r in layer.passive_rows if v in r)
+        n = sum(c.values())
+        if pooled is None or not n:
+            return 1.0
+        stat = sum((c[a] / n - m) ** 2 / (m * (1 - m) / n + t + s + 1e-9) for a, (m, t, s) in pooled.items())
+        return chi2_sf(stat, len(dom) - 1)
