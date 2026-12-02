@@ -78,7 +78,10 @@ class CausalLayer:
     def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
                  prior_strength: float = 20.0, controlled: bool = False, mechanism_model: str = "table",
                  interactions: bool = False, population=None, allocation: str = "decision", claim_prior=None,
-                 passive_fusion: str = "off", corroborate: bool = False) -> None:
+                 passive_fusion: str = "off", corroborate: bool = False, design_priority: str = "coverage") -> None:
+        if design_priority not in ("coverage", "value"):
+            raise ValueError("design_priority must be 'coverage' or 'value'")
+        self.design_priority = design_priority  # 0.6.2: which variable the next design targets first
         self.corroborate = bool(corroborate)  # CAP3: a direct cause must also be associated in the passive records
         self.pushed: dict[str, set] = defaultdict(set)  # CAP3: y -> randomized x that shift y without passive support
         if passive_fusion not in ("off", "safe", "pool", "none"):
@@ -121,7 +124,7 @@ class CausalLayer:
                              "prior_strength": self.prior_strength, "controlled": self.controlled,
                              "mechanism_model": self.mechanism_model, "interactions": self.interactions,
                              "allocation": self.allocation, "passive_fusion": self.passive_fusion,
-                             "corroborate": self.corroborate},
+                             "corroborate": self.corroborate, "design_priority": self.design_priority},
                 "passive": [[t, r] for t, r in zip(self.passive_times, self.passive_rows)],
                 "design": {y: [[t, st, v] for t, (st, v) in zip(self.design_times[y], rows)] for y, rows in self.design_rows.items()},
                 "do": [[x, xv, y, list(c.items())] for (x, xv, y), c in self.do.items()],
@@ -449,15 +452,60 @@ class CausalLayer:
 
     def next_design(self, variables: list[str]) -> tuple[list[str], list[str]]:
         """(targets, randomized): the least-covered variable first, then every variable that passive data show to be
-        unassociated with all targets chosen so far (in either direction), least covered first; the rest is randomized."""
+        unassociated with all targets chosen so far (in either direction), least covered first; the rest is randomized.
+        0.6.2 'value': the whole choice uses half of min_support (where to look next is a heuristic, not a claim; it did
+        better in development), and once every variable has that many design records the most valuable goes first.
+        The lenient causal graphs it builds are set aside, so the model's own answers keep the full support."""
+        if self.design_priority == "value":
+            saved, graphs = self.min_support, self._graphs
+            self.min_support, self._graphs = max(2, saved // 2), {}
+            try:
+                return self._next_design(variables)
+            finally:
+                self.min_support, self._graphs = saved, graphs
+        return self._next_design(variables)
+
+    def _next_design(self, variables: list[str]) -> tuple[list[str], list[str]]:
         def apart(a: str, b: str) -> bool:
             return all((c := self._contrast(self.see, v, u)) is not None and c[0] + c[1] < self.negligible
                        for u, v in ((a, b), (b, a)))
+        order = sorted(variables, key=lambda v: (self.design_n[v], v))
+        if self.design_priority == "value" and all(self.design_n[v] >= self.min_support for v in variables):
+            value = self.design_values(variables)
+            order = sorted(variables, key=lambda v: (-value[v], self.design_n[v], v))
         targets = []
-        for v in sorted(variables, key=lambda v: (self.design_n[v], v)):
+        for v in order:
             if not targets or all(apart(v, t) for t in targets):
                 targets.append(v)
         return targets, [v for v in variables if v not in targets]
+
+    def design_values(self, variables: list[str]) -> dict[str, float]:
+        """0.6.2 adaptive priorities: the value of more design records with v as a target. The uncertainty left in v's
+        mechanism (mean over its parent configurations of the sampling variance of its value frequencies; a
+        configuration never seen counts as 1), weighted by 1 + the number of variables v reaches in the discovered
+        graph (the queries it affects), plus the share of v's candidate causes still undetermined (discovery)."""
+        edges = self.causal_graph(variables)
+        kids = {v: [b for a, b in edges if a == v] for v in variables}
+        out = {}
+        for v in variables:
+            parents = sorted(a for a, b in edges if b == v)
+            cells: dict = defaultdict(Counter)
+            for st, val in self._rows(v):
+                if all(p in st for p in parents):
+                    cells[tuple(st[p] for p in parents)][val] += 1
+            n_cfg = math.prod(len(self.domain(p)) for p in parents)
+            var = sum(sum(c[a] / n * (1 - c[a] / n) for a in c) / (n + 1) for c in cells.values() if (n := sum(c.values())))
+            var = (var + max(0, n_cfg - len(cells))) / max(1, n_cfg)
+            reach, stack = set(), list(kids[v])
+            while stack:
+                u = stack.pop()
+                if u not in reach:
+                    reach.add(u)
+                    stack += kids[u]
+            status = self.direct_causes(v, variables)
+            open_ = sum(st == "undetermined" for u, st in status.items() if u != v) / max(1, len(variables) - 1)
+            out[v] = (1 + len(reach)) * var + open_
+        return out
 
     @staticmethod
     def _table(rows: list, parents: list[str]):

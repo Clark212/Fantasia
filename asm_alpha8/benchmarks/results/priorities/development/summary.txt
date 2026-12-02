@@ -1,0 +1,8 @@
+alarm      tv cov-val (0.0248, 0.0167) | reg cov-val (0.1286, 0.0761) | tv rnd-val (0.0106, 0.0008) | reg rnd-val (0.0987, 0.0382) | worst cond lower -0.0074
+child      tv cov-val (0.0135, 0.0048) | reg cov-val (0.011, -0.0157) | tv rnd-val (0.0107, 0.0037) | reg rnd-val (0.0148, -0.0034) | worst cond lower -0.0032
+hailfinder tv cov-val (0.0167, 0.01) | reg cov-val (0.0502, 0.0145) | tv rnd-val (0.0109, 0.0041) | reg rnd-val (0.0478, 0.0096) | worst cond lower -0.0068
+hepar2     tv cov-val (0.0008, -0.008) | reg cov-val (-0.0053, -0.023) | tv rnd-val (0.0058, -0.0004) | reg rnd-val (-0.0059, -0.0208) | worst cond lower -0.0167
+lab        tv cov-val (0.0066, -0.0003) | reg cov-val (0.0147, -0.0008) | tv rnd-val (0.0058, -0.0011) | reg rnd-val (0.0075, -0.012) | worst cond lower -0.0126
+munin      tv cov-val (0.0137, 0.0032) | reg cov-val (0.1115, 0.0668) | tv rnd-val (0.01, -0.0009) | reg rnd-val (0.085, 0.0404) | worst cond lower -0.0585
+pigs       tv cov-val (0.0005, -0.0045) | reg cov-val (0.0151, 0.0052) | tv rnd-val (0.0025, -0.0042) | reg rnd-val (0.0078, -0.0031) | worst cond lower -0.0189
+water      tv cov-val (0.0059, 0.0008) | reg cov-val (0.0346, 0.017) | tv rnd-val (0.0122, 0.003) | reg rnd-val (0.0099, -0.02) | worst cond lower -0.0179

@@ -378,3 +378,31 @@ def test_corroboration_rejects_off_target_tool_effects():
     assert {("x", "y"), ("x", "z")} <= set(layers[False].causal_graph(names))
     edges = set(layers[True].causal_graph(names))
     assert ("x", "y") in edges and ("x", "z") not in edges and layers[True].pushed["z"] == {"x"}
+
+
+def test_value_priority_targets_the_uncertain_variable_and_keeps_the_model_strict():
+    """0.6.2: with design_priority='value', the next design targets the most valuable variable (scored at half of
+    min_support, the lenient level the choice uses); the lenient graphs built for the choice are not cached into the
+    model's own answers, and min_support is restored."""
+    import random
+    from asm.causal_layer import CausalLayer
+    import pytest
+    with pytest.raises(ValueError):
+        CausalLayer(design_priority="greedy")
+    rnd = random.Random(3)
+    layer = CausalLayer(design_priority="value")
+    for _ in range(300):
+        a, b = rnd.randrange(3), rnd.randrange(3)
+        layer.observe({"a": a, "b": b, "y": (a + b) % 3 if rnd.random() < 0.9 else rnd.randrange(3)})
+    for i in range(60):  # a and b well covered as targets; y as a target only sparsely
+        a, b = rnd.randrange(3), rnd.randrange(3)
+        layer.observe_design({"b": b, "y": rnd.randrange(3)}, {"a": rnd.randrange(3)})
+        layer.observe_design({"a": a, "y": rnd.randrange(3)}, {"b": rnd.randrange(3)})
+        if i % 6 == 0:
+            layer.observe_design({"a": a, "b": b}, {"y": (a + b) % 3 if rnd.random() < 0.9 else rnd.randrange(3)})
+    lenient = CausalLayer.from_state(layer.state(), min_support=10)
+    values = lenient.design_values(["a", "b", "y"])
+    graphs_before = dict(layer._graphs)
+    targets, _ = layer.next_design(["a", "b", "y"])
+    assert targets[0] == max(values, key=values.get)
+    assert layer._graphs == graphs_before and layer.min_support == 20

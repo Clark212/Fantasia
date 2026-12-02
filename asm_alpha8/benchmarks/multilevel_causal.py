@@ -161,14 +161,15 @@ def tools(w: dict, seed: int, rate: float) -> dict:
 
 
 def learn(w: dict, seed: int, binary: bool = False, tool: dict | None = None, passive_w: dict | None = None,
-          **kw) -> CausalLayer:
+          rounds: int = 20, layer: CausalLayer | None = None, **kw) -> CausalLayer:
     obs = w["observed"]
     push = random.Random(seed * 7919 + 5)
     rnd, coin = random.Random(seed * 7919 + 1), random.Random(seed * 7919 + 3)
     conv = (lambda r: {v: int(x == 0) for v, x in r.items()}) if binary else (lambda r: r)  # noqa: E731
-    layer = (CausalLayer(controlled=True, interactions=True, mechanism_model="fused") if binary else CausalLayer(**kw))
-    for _ in range(20):
-        for _ in range(50):
+    if layer is None:
+        layer = (CausalLayer(controlled=True, interactions=True, mechanism_model="fused") if binary else CausalLayer(**kw))
+    for _ in range(rounds):  # 0.6.2: fewer rounds = a smaller design budget (20 records each); passive stays 1000
+        for _ in range(1000 // rounds):
             layer.observe(conv(sample(passive_w or w, rnd)))  # 0.6.1: passive records may come from another environment
         targets, randomized = layer.next_design(obs)
         for _ in range(20):
