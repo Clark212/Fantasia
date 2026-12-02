@@ -28,8 +28,8 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **Lab:** 11/11 (tv +.008, regret +.023, every condition).
   - **andes (external):** never worse (8/8 per condition), but no gain (P1-P3). Little headroom: error .025, regret
     .027.
-  - **Next (the owner's call):** accept and go to 0.6.3; a second attempt on a harder network or a smaller budget; or
-    make 'value' the default (it never lost).
+  - **The owner's decision (2026-12-02): "a".** 0.6.2 is recorded as not reached and left open (`progress.json`
+    `open`); next is 0.6.3 Learning From Few Examples.
 - Earlier: **0.6.1 third attempt (G61c, 2026-12-02; the owner's "a"): 21 of 22, not reached; stopped for the owner**
   (`asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_C.md`; pre-registration
   `benchmarks/preregistration/strategy_hardening_v3_study.md`; records `results/strategy_hardening/heldout_v3_*`,

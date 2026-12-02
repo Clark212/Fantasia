@@ -333,6 +333,7 @@ gate G61 not passed (16 of 22), so 0.6.1 is not reached.**
 - **The method:** ASM chooses its next experiments by their value (`design_priority='value'`, opt-in).
 - **Lab:** it lowers error and regret, in every condition.
 - **andes (external):** never worse, but no gain. Its worlds leave little to learn.
+- **The owner's decision (2026-12-02):** accept. 0.6.2 stays open (not reached), and the work goes on to 0.6.3.
 Learn how to learn more effectively.
 
 **0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;
