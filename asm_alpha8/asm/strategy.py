@@ -33,8 +33,36 @@ def task_features(layer: CausalLayer, variables: list[str], population=None) -> 
     return base + (math.log1p(population.tasks), sum(tau) / len(tau) if tau else 0.0, -math.log10(max(p, 1e-12)))
 
 
-def holdout_losses(layer: CausalLayer, variables: list[str], strategies: dict, frac: float = 0.25, seed: int = 0) -> dict:
-    """{strategy: [squared error per held-back design outcome]}, every strategy on the same held-back records."""
+def passive_features(layer: CausalLayer, variables: list[str]) -> tuple:
+    """0.6.1 hardening: (log design records, log passive records, mean squared passive-vs-design bias over the
+    variables with discovered parents, share of variables a tool pushes without passive support, mean values per
+    variable, mean total variation between each discovered root's passive distribution and its own design records as
+    a target). The bias, the pushes and the root shift are the evidence that passive data or interventions cannot be
+    taken at face value."""
+    probe = CausalLayer.from_state(layer.state(), passive_fusion="safe", corroborate=True)
+    edges = probe.causal_graph(variables)
+    bias = []
+    for v in variables:
+        parents = sorted(a for a, b in edges if b == v)
+        if parents:
+            probe.mechanism_dist(v, parents, {})
+            bias += [f[5] for k, f in probe._fits.items() if k[0] == "mdist" and k[1] == v]
+    pushed = sum(bool(probe.pushed.get(v)) for v in variables) / max(1, len(variables))
+    shift = []  # roots of the discovered graph: passive distribution against their own design records as a target
+    for v in variables:
+        design = [val for _, val in layer._rows(v)]
+        passive = [r[v] for r in layer.passive_rows if v in r]
+        if design and passive and not any(b == v for _, b in edges):
+            shift.append(0.5 * sum(abs(design.count(a) / len(design) - passive.count(a) / len(passive)) for a in layer.domain(v)))
+    return (math.log1p(sum(len(r) for r in layer.design_rows.values())), math.log1p(len(layer.passive_rows)),
+            sum(bias) / len(bias) if bias else 0.0, pushed, sum(len(layer.domain(v)) for v in variables) / max(1, len(variables)),
+            sum(shift) / len(shift) if shift else 0.0)
+
+
+def holdout_losses(layer: CausalLayer, variables: list[str], strategies: dict, frac: float = 0.25, seed: int = 0,
+                   dist: bool = False) -> dict:
+    """{strategy: [loss per held-back design outcome]}, every strategy on the same held-back records: squared error of
+    P(target = 1 | do(setting)), or with `dist` (any values) the Brier score of P(target | do(setting))."""
     state = layer.state()
     times = sorted({t for rows in state["design"].values() for t, _, _ in rows})
     held = set(random.Random(seed).sample(times, max(1, int(len(times) * frac)))) if times else set()
@@ -44,7 +72,11 @@ def holdout_losses(layer: CausalLayer, variables: list[str], strategies: dict, f
     for name, configure in strategies.items():
         fit = CausalLayer.from_state(train)
         configure(fit)
-        out[name] = [(fit.simulate_do(st, y, variables) - (v == 1)) ** 2 for y, st, v in tests]
+        if dist:
+            out[name] = [sum((q - (a == v)) ** 2 for a, q in fit.simulate_do_dist(st, y, variables).items())
+                         for y, st, v in tests]
+        else:
+            out[name] = [(fit.simulate_do(st, y, variables) - (v == 1)) ** 2 for y, st, v in tests]
     return out
 
 

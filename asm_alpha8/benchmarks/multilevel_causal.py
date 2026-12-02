@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from asm.causal_layer import CausalLayer  # noqa: E402
 from expert_worlds import ancestors, parse_bif  # noqa: E402
 
-MAX_STATES, MAX_HIDDEN = 4, 2
+MAX_STATES, MAX_HIDDEN = 4, 2  # 0.6.1's battery may raise MAX_STATES (child needs 6)
 
 
 def network(path: str) -> tuple[dict, dict, dict]:
@@ -160,7 +160,8 @@ def tools(w: dict, seed: int, rate: float) -> dict:
     return out
 
 
-def learn(w: dict, seed: int, binary: bool = False, tool: dict | None = None, **kw) -> CausalLayer:
+def learn(w: dict, seed: int, binary: bool = False, tool: dict | None = None, passive_w: dict | None = None,
+          **kw) -> CausalLayer:
     obs = w["observed"]
     push = random.Random(seed * 7919 + 5)
     rnd, coin = random.Random(seed * 7919 + 1), random.Random(seed * 7919 + 3)
@@ -168,7 +169,7 @@ def learn(w: dict, seed: int, binary: bool = False, tool: dict | None = None, **
     layer = (CausalLayer(controlled=True, interactions=True, mechanism_model="fused") if binary else CausalLayer(**kw))
     for _ in range(20):
         for _ in range(50):
-            layer.observe(conv(sample(w, rnd)))
+            layer.observe(conv(sample(passive_w or w, rnd)))  # 0.6.1: passive records may come from another environment
         targets, randomized = layer.next_design(obs)
         for _ in range(20):
             setting = {v: coin.randrange(w["k"][v]) for v in randomized}

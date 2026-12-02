@@ -81,9 +81,9 @@ class CausalLayer:
                  passive_fusion: str = "off", corroborate: bool = False) -> None:
         self.corroborate = bool(corroborate)  # CAP3: a direct cause must also be associated in the passive records
         self.pushed: dict[str, set] = defaultdict(set)  # CAP3: y -> randomized x that shift y without passive support
-        if passive_fusion not in ("off", "safe", "pool"):
-            raise ValueError("passive_fusion must be 'off', 'safe' or 'pool'")
-        self.passive_fusion = passive_fusion  # CAP2: passive records in multi-level mechanisms ('safe': discounted by their bias)
+        if passive_fusion not in ("off", "safe", "pool", "none"):
+            raise ValueError("passive_fusion must be 'off', 'safe', 'pool' or 'none'")
+        self.passive_fusion = passive_fusion  # CAP2: passive records in multi-level mechanisms ('safe': discounted by their bias; 'none': no passive data)
         self.claim_prior = claim_prior  # EXT3: a ClaimPrior learned from earlier systems (asm/meta_learning.py)
         if allocation not in ("decision", "precision"):
             raise ValueError("allocation must be 'decision' or 'precision'")
@@ -749,6 +749,14 @@ class CausalLayer:
             ready = [v for v in sorted(rest - set(order)) if all(p in setting or p in roots or p in order for p in parents[v])]
             order.append((ready or sorted(rest - set(order)))[0])
         configs = Counter(tuple(r[v] for v in roots) for r in self.passive_rows if all(v in r for v in roots)) if roots else Counter({(): 1})
+        if roots and self.passive_fusion == "none":  # 0.6.1: no passive data at all; a root's own design records as a
+            dists = []  # target (nothing set it) show its current distribution; roots are then taken as independent
+            for v in roots:
+                c = Counter(val for _, val in self._rows(v)) or Counter(r[v] for r in self.passive_rows if v in r)
+                dists.append(c)
+            configs = Counter()
+            for combo in itertools.product(*[sorted(c) for c in dists]):
+                configs[combo] = math.prod(c[a] / sum(c.values()) for c, a in zip(dists, combo))
         total, out = sum(configs.values()), Counter()
         for cfg, n in configs.items():
             branches = [({**dict(zip(roots, cfg)), **setting}, 1.0)]
