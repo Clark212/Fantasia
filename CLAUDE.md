@@ -17,7 +17,20 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.6.1 Learning Strategy Selection + Generalization Hardening (2026-12-02): gate G61 not passed (16 of 22);
+- Latest: **0.6.1 second attempt (G61b, 2026-12-02; the owner's option (a)): 20 of 22, not reached; stopped for the
+  owner** (`asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_B.md`; pre-registration
+  `benchmarks/preregistration/strategy_hardening_v2_study.md`; records `results/strategy_hardening/heldout_v2_*`,
+  `development_v2/`).
+  - **The fix:** `passive_features` feature 6.
+    - Likely roots are found by a lenient test instead of the discovered graph.
+    - The shift is the squared distance less sampling variances.
+    - Experience: practice plus child.
+  - **munin (external, up to 6 states) and lab:** every per-condition criterion passes (clean, off-target, shifted,
+    both).
+  - **H1 against 'none' ties on both** (+.0008, +.0028): rare wrong pooling under a shift costs a lot.
+  - **Next (the owner's call):** an uncertainty-aware (asymmetric) choice and a third attempt on a fresh network; or
+    accept and go to 0.6.2.
+- Earlier: **0.6.1 Learning Strategy Selection + Generalization Hardening (2026-12-02): gate G61 not passed (16 of 22);
   not reached; stopped for the owner's decision** (`asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1.md`; pre-registration
   `benchmarks/preregistration/strategy_hardening_study.md`; battery `benchmarks/strategy_hardening.py` and `_analyze.py`;
   records `benchmarks/results/strategy_hardening/`).

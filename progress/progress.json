@@ -615,6 +615,20 @@
       "why": "lab 11/11; child 5/11: shift signal unreliable on an unfamiliar network, over-protects",
       "promoted": false,
       "report": "asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1.md"
+    },
+    {
+      "dev": "0.6.1b",
+      "date": "2026-12-02",
+      "title": "0.6.1 second attempt: noise-corrected, graph-free shift test (munin external)",
+      "gate": "G61b: G61's 22 criteria on munin and fresh lab worlds",
+      "kind": "at_least",
+      "needed": 22,
+      "value_reached": 20,
+      "of": 300,
+      "passed": false,
+      "why": "every per-condition criterion passes; ties 'never use passive data' overall on both sets",
+      "promoted": false,
+      "report": "asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_B.md"
     }
   ]
 }

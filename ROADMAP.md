@@ -317,6 +317,10 @@ gate G61 not passed (16 of 22), so 0.6.1 is not reached.**
 - **Result:** ASM's learned choice of how far to trust passive data and interventions passes every lab criterion.
   On child (external) it passes the negative-transfer and compositional criteria, but loses to plain pooling overall.
   Its shift and push signals depend on the discovered graph, which is less reliable on an unfamiliar network.
+- **Second attempt (G61b, 2026-12-02; `asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_B.md`): 20 of 22, not reached.**
+  - The fix: a noise-corrected, graph-free shift test.
+  - On munin (external) and fresh lab worlds, every per-condition criterion passes.
+  - ASM's choice only ties "never use passive data" overall: its rare wrong pooling under a shift is expensive.
 Learn how to learn more effectively.
 
 **0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;

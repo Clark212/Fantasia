@@ -1,6 +1,7 @@
 """Gate G61 (0.6.1) over strategy_hardening.py records, as pre-registered (benchmarks/preregistration/
 strategy_hardening_study.md): paired differences over worlds, 95% bootstrap intervals (10,000 resamples, seed 0).
-Usage: python benchmarks/strategy_hardening_analyze.py <child dir> <lab dir>   (writes <child dir>/gate.json)"""
+Usage: python benchmarks/strategy_hardening_analyze.py <external dir> <lab dir>   (writes <external dir>/gate.json; the
+external set is named by the directory's last _part, e.g. heldout_child -> child)"""
 import glob
 import json
 import random
@@ -18,7 +19,7 @@ def ci(d):
 
 def main():
     out, n_pass, n = {}, 0, 0
-    for name, d in (("child", sys.argv[1]), ("lab", sys.argv[2])):
+    for name, d in ((sys.argv[1].rstrip("/").rsplit("_", 1)[-1], sys.argv[1]), ("lab", sys.argv[2])):  # e.g. child, munin
         recs = [json.loads(line) for f in sorted(glob.glob(d + "/*.jsonl")) for line in open(f)]
         allc = lambda arm: [sum(r["conditions"][c][arm] for c in r["conditions"]) / 4 for r in recs]  # noqa: E731
         cond = lambda c, arm: [r["conditions"][c][arm] for r in recs]  # noqa: E731
