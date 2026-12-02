@@ -1,0 +1,96 @@
+"""0.6.1 Learning Strategy Selection: which way of learning a new causal system to trust.
+
+ASM has several (learn alone; transfer from the last related system, 0.5.6; the 0.6.0 population prior; ...). Which
+one predicts best depends on the task: how much data the new system has, how much related systems differ, whether the
+new one belongs with them. ASM chooses in two steps:
+  learned     `StrategySelector` remembers, for earlier tasks, their features (`task_features`) and each strategy's
+              loss, and predicts each strategy's loss on a new task from its nearest earlier tasks;
+  self-check  `holdout_losses` refits the new task's layer without a quarter of its design records and scores each
+              strategy's predictions of those records (squared error of P(target = 1 | do(setting))). The learned
+              choice is replaced only by a strategy that beats it there clearly (paired mean minus z standard errors > 0).
+A strategy is a function that configures a CausalLayer in place (sets `prior`, `population`, ...). No ground truth is
+used anywhere: losses come from held-back records, the new task's or an earlier task's.
+"""
+from __future__ import annotations
+
+import math
+import random
+
+from .causal_layer import CausalLayer
+
+
+def task_features(layer: CausalLayer, variables: list[str], population=None) -> tuple:
+    """(log design records, log passive records, log earlier tasks, mean between-task variance of the population's
+    mechanisms, -log10 of the p-value that the task belongs to the population); zeros where there is no population."""
+    n_design = sum(len(r) for r in layer.design_rows.values())
+    base = (math.log1p(n_design), math.log1p(len(layer.passive_rows)))
+    if population is None or not population.tasks:
+        return base + (0.0, 0.0, 0.0)
+    edges = population.consensus(variables)
+    tau = [c[1] for v in variables for parents in [sorted(a for a, b in edges if b == v)]
+           for cfg in layer._cells(layer._rows(v), parents) if (c := population.cell(v, parents, cfg)) is not None]
+    p = population.misfit(layer, variables)[0]
+    return base + (math.log1p(population.tasks), sum(tau) / len(tau) if tau else 0.0, -math.log10(max(p, 1e-12)))
+
+
+def holdout_losses(layer: CausalLayer, variables: list[str], strategies: dict, frac: float = 0.25, seed: int = 0) -> dict:
+    """{strategy: [squared error per held-back design outcome]}, every strategy on the same held-back records."""
+    state = layer.state()
+    times = sorted({t for rows in state["design"].values() for t, _, _ in rows})
+    held = set(random.Random(seed).sample(times, max(1, int(len(times) * frac)))) if times else set()
+    train = dict(state, design={y: [r for r in rows if r[0] not in held] for y, rows in state["design"].items()})
+    tests = [(y, st, v) for y, rows in state["design"].items() for t, st, v in rows if t in held]
+    out = {}
+    for name, configure in strategies.items():
+        fit = CausalLayer.from_state(train)
+        configure(fit)
+        out[name] = [(fit.simulate_do(st, y, variables) - (v == 1)) ** 2 for y, st, v in tests]
+    return out
+
+
+class StrategySelector:
+    """Learned + self-check strategy choice (module docstring). `k` nearest earlier tasks; `z` for the override."""
+
+    def __init__(self, k: int = 15, z: float = 2.0) -> None:
+        self.k, self.z = int(k), float(z)
+        self.memory: list = []  # [(features, {strategy: loss})]
+
+    def state(self) -> dict:
+        return {"k": self.k, "z": self.z, "memory": [[list(f), dict(l)] for f, l in self.memory]}
+
+    @classmethod
+    def from_state(cls, state: dict) -> StrategySelector:
+        sel = cls(state["k"], state["z"])
+        sel.memory = [(tuple(f), dict(l)) for f, l in state["memory"]]
+        return sel
+
+    def record(self, features: tuple, losses: dict) -> None:
+        self.memory.append((tuple(features), dict(losses)))
+
+    def predict(self, features: tuple, names: list[str]) -> dict:
+        """{strategy: mean loss over the k nearest earlier tasks (features standardized)}; {} without experience."""
+        mem = [(f, l) for f, l in self.memory if all(n in l for n in names)]
+        if not mem:
+            return {}
+        cols = list(zip(*[f for f, _ in mem]))
+        sd = [(sum((x - sum(c) / len(c)) ** 2 for x in c) / len(c)) ** 0.5 or 1.0 for c in cols]
+        dist = lambda f: sum(((a - b) / s) ** 2 for a, b, s in zip(f, features, sd))  # noqa: E731
+        near = sorted(mem, key=lambda m: dist(m[0]))[: self.k]
+        return {n: sum(l[n] for _, l in near) / len(near) for n in names}
+
+    def choose(self, features: tuple, names: list[str], check: dict | None = None) -> tuple[str, dict]:
+        """(the chosen strategy, {'learned': ..., 'predicted': ..., 'overridden': bool}). Without experience the
+        learned choice is the first name; `check` = `holdout_losses` output, or None for learned only."""
+        predicted = self.predict(features, names)
+        learned = min(names, key=lambda n: (predicted[n], names.index(n))) if predicted else names[0]
+        choice = learned
+        if check and check.get(learned):
+            best = None
+            for n in names:
+                d = [a - b for a, b in zip(check[learned], check[n])]
+                mean = sum(d) / len(d)
+                se = (sum((x - mean) ** 2 for x in d) / max(1, len(d) - 1) / len(d)) ** 0.5
+                if n != learned and mean - self.z * se > 0 and (best is None or mean > best[1]):
+                    best = (n, mean)
+            choice = best[0] if best else learned
+        return choice, {"learned": learned, "predicted": predicted, "overridden": choice != learned}
