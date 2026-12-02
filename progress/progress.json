@@ -601,6 +601,20 @@
       "why": "held-out 1/1 correct/wrong in both arms; development 6 vs 3 correct did not carry over",
       "promoted": false,
       "report": "asm_alpha8/CAP4_RICHER_REPAIR_EDITS.md"
+    },
+    {
+      "dev": "0.6.1",
+      "date": "2026-12-02",
+      "title": "Learning Strategy Selection + Generalization Hardening (six axes; child external)",
+      "gate": "G61: learned strategy choice beats every fixed strategy and today's default per condition, on lab and child",
+      "kind": "at_least",
+      "needed": 22,
+      "value_reached": 16,
+      "of": 300,
+      "passed": false,
+      "why": "lab 11/11; child 5/11: shift signal unreliable on an unfamiliar network, over-protects",
+      "promoted": false,
+      "report": "asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1.md"
     }
   ]
 }

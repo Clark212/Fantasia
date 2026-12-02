@@ -302,6 +302,21 @@ Controlled Experimentation · 0.5.4 Intervention Learning · 0.5.5 Causal World 
 0.5.7 Causal Planning · 0.5.8 Causal Knowledge Revision · 0.5.9 Causal Stage Closure
 
 ## Stage 6 — Meta-learning — 0.6.x
+
+**0.6.1 Learning Strategy Selection + Generalization Hardening (2026-12-02; `asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1.md`):
+gate G61 not passed (16 of 22), so 0.6.1 is not reached.**
+- **The owner's Stage 6 plan:**
+  - 0.6.1 Strategy Selection + Generalization Hardening;
+  - 0.6.2 Adaptive Learning Rates and Priorities;
+  - 0.6.3 Few Examples;
+  - 0.6.4 Transfer;
+  - 0.6.5-0.6.8 validate generalization across increasingly complex learning;
+  - 0.6.9 Meta-Learning and Generalization Stage Closure.
+- **The six mandatory generalization gates** apply from 0.6.1 on: structural, environmental, intervention,
+  compositional, negative-transfer protection, external replication.
+- **Result:** ASM's learned choice of how far to trust passive data and interventions passes every lab criterion.
+  On child (external) it passes the negative-transfer and compositional criteria, but loses to plain pooling overall.
+  Its shift and push signals depend on the discovered graph, which is less reliable on an unfamiliar network.
 Learn how to learn more effectively.
 
 **0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;

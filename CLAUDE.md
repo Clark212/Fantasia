@@ -17,7 +17,31 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **the owner's "make more capabilities" (2026-12-01): all four chosen** (multi-level variables, safe
+- Latest: **0.6.1 Learning Strategy Selection + Generalization Hardening (2026-12-02): gate G61 not passed (16 of 22);
+  not reached; stopped for the owner's decision** (`asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1.md`; pre-registration
+  `benchmarks/preregistration/strategy_hardening_study.md`; battery `benchmarks/strategy_hardening.py` and `_analyze.py`;
+  records `benchmarks/results/strategy_hardening/`).
+  - **The owner's plan and rules (2026-12-02):**
+    - the Stage 6 table (0.6.1 strategy selection + generalization hardening ... 0.6.9 meta-learning and
+      generalization closure);
+    - the **six mandatory generalization gates** from 0.6.1 on (structural, environmental, intervention,
+      compositional, negative transfer, external replication; earlier milestones re-checked at 0.6.9);
+    - "Wider strategies".
+  - **The first design** (choosing own/single/pooled/meta) failed in development: meta is near the ceiling
+    (`results/strategy_selection/development/`).
+  - **The method:**
+    - `asm/strategy.py`: `StrategySelector`, `passive_features`, `holdout_losses`, `task_features`;
+    - new `CausalLayer(passive_fusion='none')`;
+    - six strategies (none/safe/pool × corroborate), chosen by a learned selector from stored practice experience;
+    - the self-check misled in development, so it was reported, not gated.
+  - **The result:**
+    - lab 11/11: beats every fixed strategy and the default per condition;
+    - child (external) 5/11: negative transfer and compositional pass, but it loses to pooling overall (.183 against
+      .171). The root-shift signal does not separate on child (missed parents), and pushes are rarely detected.
+  - **Runs need PYTHONHASHSEED=0** (set iteration). EXT5 shares the quirk.
+  - **Next (the owner's call):** a graph-free shift test and a re-run on a fresh external network; or go to 0.6.2; or
+    wider practice experience.
+- Earlier: **the owner's "make more capabilities" (2026-12-01): all four chosen** (multi-level variables, safe
   passive data, imperfect interventions, richer repair edits). Record and continue, one focused step each.
   - **CAP1** (`asm_alpha8/CAP1_MULTILEVEL_VARIABLES.md`, `benchmarks/multilevel_causal.py` and `_analyze.py`): not
     passed (3/5) on pigs.

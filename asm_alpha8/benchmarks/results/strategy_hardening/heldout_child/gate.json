@@ -1,0 +1,295 @@
+{
+ "child": {
+  "worlds": 150,
+  "distinct": 57,
+  "means_all": {
+   "none": 0.1906,
+   "safe": 0.188,
+   "pool": 0.1709,
+   "none+corrob": 0.1916,
+   "safe+corrob": 0.187,
+   "pool+corrob": 0.171,
+   "select": 0.1833,
+   "select_check": 0.1897,
+   "check_only": 0.1982,
+   "oracle": 0.1541
+  },
+  "means_by_condition": {
+   "same,0.0": {
+    "none": 0.1518,
+    "safe": 0.1061,
+    "pool": 0.104,
+    "none+corrob": 0.1518,
+    "safe+corrob": 0.1061,
+    "pool+corrob": 0.104,
+    "select": 0.1214,
+    "select_check": 0.123,
+    "check_only": 0.1391,
+    "oracle": 0.1037
+   },
+   "same,0.5": {
+    "none": 0.1983,
+    "safe": 0.1877,
+    "pool": 0.1276,
+    "none+corrob": 0.1998,
+    "safe+corrob": 0.1852,
+    "pool+corrob": 0.1273,
+    "select": 0.1909,
+    "select_check": 0.2045,
+    "check_only": 0.2139,
+    "oracle": 0.1273
+   },
+   "shifted,0.0": {
+    "none": 0.1816,
+    "safe": 0.2026,
+    "pool": 0.2217,
+    "none+corrob": 0.1821,
+    "safe+corrob": 0.2036,
+    "pool+corrob": 0.2221,
+    "select": 0.1865,
+    "select_check": 0.1855,
+    "check_only": 0.1859,
+    "oracle": 0.1751
+   },
+   "shifted,0.5": {
+    "none": 0.2307,
+    "safe": 0.2557,
+    "pool": 0.2303,
+    "none+corrob": 0.2328,
+    "safe+corrob": 0.2531,
+    "pool+corrob": 0.2307,
+    "select": 0.2342,
+    "select_check": 0.2458,
+    "check_only": 0.2537,
+    "oracle": 0.2101
+   }
+  },
+  "criteria": {
+   "H1 none": {
+    "diff": 0.0074,
+    "lo": 0.0054,
+    "hi": 0.0093,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H1 safe": {
+    "diff": 0.0048,
+    "lo": -0.0012,
+    "hi": 0.0108,
+    "margin": 0.0,
+    "passed": false
+   },
+   "H1 pool": {
+    "diff": -0.0124,
+    "lo": -0.0169,
+    "hi": -0.008,
+    "margin": 0.0,
+    "passed": false
+   },
+   "H1 none+corrob": {
+    "diff": 0.0084,
+    "lo": 0.0064,
+    "hi": 0.0104,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H1 safe+corrob": {
+    "diff": 0.0038,
+    "lo": -0.0021,
+    "hi": 0.0097,
+    "margin": 0.0,
+    "passed": false
+   },
+   "H1 pool+corrob": {
+    "diff": -0.0122,
+    "lo": -0.0168,
+    "hi": -0.0079,
+    "margin": 0.0,
+    "passed": false
+   },
+   "H2 clean: safe": {
+    "diff": -0.0153,
+    "lo": -0.0202,
+    "hi": -0.0108,
+    "margin": 0.01,
+    "passed": false
+   },
+   "H3 intervention: safe": {
+    "diff": -0.0032,
+    "lo": -0.0165,
+    "hi": 0.0102,
+    "margin": 0.0,
+    "passed": false
+   },
+   "H4 negative transfer: safe": {
+    "diff": 0.0161,
+    "lo": 0.0106,
+    "hi": 0.0217,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H4 negative transfer: pool": {
+    "diff": 0.0352,
+    "lo": 0.0305,
+    "hi": 0.04,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H5 compositional: safe": {
+    "diff": 0.0216,
+    "lo": 0.0122,
+    "hi": 0.0309,
+    "margin": 0.0,
+    "passed": true
+   }
+  }
+ },
+ "lab": {
+  "worlds": 150,
+  "distinct": 1,
+  "means_all": {
+   "none": 0.1142,
+   "safe": 0.1554,
+   "pool": 0.1319,
+   "none+corrob": 0.1178,
+   "safe+corrob": 0.1471,
+   "pool+corrob": 0.1306,
+   "select": 0.1097,
+   "select_check": 0.1246,
+   "check_only": 0.1427,
+   "oracle": 0.0971
+  },
+  "means_by_condition": {
+   "same,0.0": {
+    "none": 0.0567,
+    "safe": 0.0476,
+    "pool": 0.0415,
+    "none+corrob": 0.0567,
+    "safe+corrob": 0.0474,
+    "pool+corrob": 0.0415,
+    "select": 0.0446,
+    "select_check": 0.0449,
+    "check_only": 0.0503,
+    "oracle": 0.0399
+   },
+   "same,0.5": {
+    "none": 0.116,
+    "safe": 0.1782,
+    "pool": 0.0941,
+    "none+corrob": 0.1258,
+    "safe+corrob": 0.1588,
+    "pool+corrob": 0.0907,
+    "select": 0.1076,
+    "select_check": 0.1475,
+    "check_only": 0.1794,
+    "oracle": 0.0901
+   },
+   "shifted,0.0": {
+    "none": 0.1133,
+    "safe": 0.1547,
+    "pool": 0.1863,
+    "none+corrob": 0.1132,
+    "safe+corrob": 0.156,
+    "pool+corrob": 0.1866,
+    "select": 0.1132,
+    "select_check": 0.112,
+    "check_only": 0.1148,
+    "oracle": 0.1028
+   },
+   "shifted,0.5": {
+    "none": 0.1709,
+    "safe": 0.241,
+    "pool": 0.2055,
+    "none+corrob": 0.1753,
+    "safe+corrob": 0.2263,
+    "pool+corrob": 0.2037,
+    "select": 0.1733,
+    "select_check": 0.1939,
+    "check_only": 0.2263,
+    "oracle": 0.1556
+   }
+  },
+  "criteria": {
+   "H1 none": {
+    "diff": 0.0046,
+    "lo": 0.0027,
+    "hi": 0.0064,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H1 safe": {
+    "diff": 0.0457,
+    "lo": 0.04,
+    "hi": 0.0514,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H1 pool": {
+    "diff": 0.0222,
+    "lo": 0.018,
+    "hi": 0.0265,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H1 none+corrob": {
+    "diff": 0.0081,
+    "lo": 0.0056,
+    "hi": 0.0107,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H1 safe+corrob": {
+    "diff": 0.0375,
+    "lo": 0.0321,
+    "hi": 0.0428,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H1 pool+corrob": {
+    "diff": 0.0209,
+    "lo": 0.0168,
+    "hi": 0.0252,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H2 clean: safe": {
+    "diff": 0.003,
+    "lo": 0.0012,
+    "hi": 0.0048,
+    "margin": 0.01,
+    "passed": true
+   },
+   "H3 intervention: safe": {
+    "diff": 0.0706,
+    "lo": 0.0576,
+    "hi": 0.084,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H4 negative transfer: safe": {
+    "diff": 0.0415,
+    "lo": 0.0316,
+    "hi": 0.0516,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H4 negative transfer: pool": {
+    "diff": 0.0731,
+    "lo": 0.0647,
+    "hi": 0.0817,
+    "margin": 0.0,
+    "passed": true
+   },
+   "H5 compositional: safe": {
+    "diff": 0.0678,
+    "lo": 0.0569,
+    "hi": 0.0785,
+    "margin": 0.0,
+    "passed": true
+   }
+  }
+ },
+ "passed": false,
+ "criteria_passed": 16,
+ "criteria": 22
+}
