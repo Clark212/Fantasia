@@ -16,7 +16,10 @@ Arms, scored by tv over the clean do-queries (CAP1):
                 practice set (the gated arm);
   select_check  the learned choice, overridden by `holdout_losses(dist=True)` on the task's own held-back design
                 records, used only when no tool push was detected (pushed records are not clean interventions);
-  check_only    the lowest held-back loss;  oracle  the best in hindsight (truth).
+  check_only    the lowest held-back loss;  oracle  the best in hindsight (truth);
+  select_test   (0.6.1 c, third attempt) the learned choice, restricted to the strategies that use no passive data
+                when `shift_test` (asm/strategy.py) rejects at SHIFT_ALPHA: a calibrated test instead of learned
+                features decides that passive data are from another environment.
 In development the self-check misled: held-back design records test the mechanisms, not how far passive data (the
 roots' distributions) can be trusted. The gated arm is therefore the learned choice.
 Runs set PYTHONHASHSEED=0 (set iteration in the layer makes results depend on Python's hash seed).
@@ -34,10 +37,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import multilevel_causal as M  # noqa: E402
-from asm.strategy import StrategySelector, holdout_losses, passive_features  # noqa: E402
+from asm.strategy import StrategySelector, holdout_losses, passive_features, shift_test  # noqa: E402
 
 NAMES = [f"{f}{'+corrob' if c else ''}" for c in (False, True) for f in ("none", "safe", "pool")]
 CONDITIONS = [(env, rate) for env in ("same", "shifted") for rate in (0.0, 0.5)]
+SHIFT_ALPHA = 0.01  # 0.6.1 c: `shift_test` below this, passive data are treated as from another environment
 
 
 def shifted(w: dict, seed: int) -> dict:
@@ -78,14 +82,16 @@ def run_world(path: str, seed: int, sel: StrategySelector | None, practice: bool
             strats[n](layer)
             tv[n] = tv_of(layer, w, true)
         feats = passive_features(layer, obs)
-        rec = {**tv, "oracle": min(tv.values()), "features": [round(f, 5) for f in feats]}
+        shift_p = shift_test(layer, obs)
+        rec = {**tv, "oracle": min(tv.values()), "features": [round(f, 5) for f in feats], "shift_p": shift_p}
         if not practice:
             check = holdout_losses(layer, obs, strats, seed=seed, dist=True)
             # the self-check scores fit to the task's own design records; when a tool pushes variables those records
             # are not clean interventions, so the check is used only when no push was detected (feature 4)
             chosen, info = sel.choose(feats, NAMES, check if feats[3] == 0 else None)
             best_check = min(NAMES, key=lambda n: (sum(check[n]) / max(1, len(check[n])), NAMES.index(n)))
-            rec.update(select=tv[info["learned"]], select_check=tv[chosen], check_only=tv[best_check], learned=info["learned"],
+            guarded = sel.choose(feats, [n for n in NAMES if n.startswith("none")])[0] if shift_p < SHIFT_ALPHA else info["learned"]
+            rec.update(select_test=tv[guarded], chosen_test=guarded, select=tv[info["learned"]], select_check=tv[chosen], check_only=tv[best_check], learned=info["learned"],
                        chosen_with_check=chosen, check_best=best_check, overridden=info["overridden"])
         out["conditions"][f"{env},{rate}"] = rec
     return out

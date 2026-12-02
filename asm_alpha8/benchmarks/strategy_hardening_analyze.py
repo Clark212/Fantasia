@@ -9,6 +9,7 @@ import sys
 
 FIXED = ["none", "safe", "pool", "none+corrob", "safe+corrob", "pool+corrob"]
 ARMS = FIXED + ["select", "select_check", "check_only", "oracle"]
+GATED = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--arm=")), "select")  # G61c: --arm=select_test
 
 
 def ci(d):
@@ -23,16 +24,18 @@ def main():
         recs = [json.loads(line) for f in sorted(glob.glob(d + "/*.jsonl")) for line in open(f)]
         allc = lambda arm: [sum(r["conditions"][c][arm] for c in r["conditions"]) / 4 for r in recs]  # noqa: E731
         cond = lambda c, arm: [r["conditions"][c][arm] for r in recs]  # noqa: E731
-        out[name] = {"worlds": len(recs), "distinct": len({tuple(r["observed"]) for r in recs}),
-                     "means_all": {a: round(sum(allc(a)) / len(recs), 4) for a in ARMS},
-                     "means_by_condition": {c: {a: round(sum(cond(c, a)) / len(recs), 4) for a in ARMS}
+        arms = ARMS + (["select_test"] if GATED == "select_test" else [])
+        out[name] = {"gated_arm": GATED, "worlds": len(recs), "distinct": len({tuple(r["observed"]) for r in recs}),
+                     "means_all": {a: round(sum(allc(a)) / len(recs), 4) for a in arms},
+                     "means_by_condition": {c: {a: round(sum(cond(c, a)) / len(recs), 4) for a in arms}
                                             for c in recs[0]["conditions"]}, "criteria": {}}
-        crit = [(f"H1 {f}", allc(f), allc("select"), 0.0) for f in FIXED]
-        crit += [("H2 clean: safe", cond("same,0.0", "safe"), cond("same,0.0", "select"), 0.01),
-                 ("H3 intervention: safe", cond("same,0.5", "safe"), cond("same,0.5", "select"), 0.0),
-                 ("H4 negative transfer: safe", cond("shifted,0.0", "safe"), cond("shifted,0.0", "select"), 0.0),
-                 ("H4 negative transfer: pool", cond("shifted,0.0", "pool"), cond("shifted,0.0", "select"), 0.0),
-                 ("H5 compositional: safe", cond("shifted,0.5", "safe"), cond("shifted,0.5", "select"), 0.0)]
+        g = GATED
+        crit = [(f"H1 {f}", allc(f), allc(g), 0.0) for f in FIXED]
+        crit += [("H2 clean: safe", cond("same,0.0", "safe"), cond("same,0.0", g), 0.01),
+                 ("H3 intervention: safe", cond("same,0.5", "safe"), cond("same,0.5", g), 0.0),
+                 ("H4 negative transfer: safe", cond("shifted,0.0", "safe"), cond("shifted,0.0", g), 0.0),
+                 ("H4 negative transfer: pool", cond("shifted,0.0", "pool"), cond("shifted,0.0", g), 0.0),
+                 ("H5 compositional: safe", cond("shifted,0.5", "safe"), cond("shifted,0.5", g), 0.0)]
         for label, base, sel, margin in crit:
             m, lo, hi = ci([b - s for b, s in zip(base, sel)])
             ok = lo > -margin if margin else lo > 0

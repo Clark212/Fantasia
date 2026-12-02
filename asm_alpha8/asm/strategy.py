@@ -48,20 +48,46 @@ def passive_features(layer: CausalLayer, variables: list[str]) -> tuple:
             probe.mechanism_dist(v, parents, {})
             bias += [f[5] for k, f in probe._fits.items() if k[0] == "mdist" and k[1] == v]
     pushed = sum(bool(probe.pushed.get(v)) for v in variables) / max(1, len(variables))
-    shift = []  # likely roots: passive distribution against their own design records as a target. A variable counts as
-    for v in variables:  # a root only if no randomized variable shifts it even at 5% unadjusted (0.6.1 a: the
-        design = [val for _, val in layer._rows(v)]  # discovered graph, at its family-wise level, misses parents
-        passive = [r[v] for r in layer.passive_rows if v in r]  # on unfamiliar networks, and their randomization
-        moved = any((c := layer._contrast(layer.design, v, u, z=1.96)) is not None and c[0] - c[1] > 0  # then looks
-                    for u in variables if u != v)  # like a shift)
-        if len(design) > 1 and passive and not moved:  # squared distance less both sampling variances (as CAP2's bias):
-            d = {a: design.count(a) / len(design) for a in layer.domain(v)}  # zero on average without a shift, for
-            p = {a: passive.count(a) / len(passive) for a in layer.domain(v)}  # any number of values or records
-            shift.append(sum((d[a] - p[a]) ** 2 - d[a] * (1 - d[a]) / (len(design) - 1) - p[a] * (1 - p[a]) / len(passive)
-                             for a in d))
+    shift = []  # squared distance less both sampling variances (as CAP2's bias): zero on average without a shift, for
+    for v, design, passive in _likely_roots(layer, variables):  # any number of values or records
+        d = {a: design.count(a) / len(design) for a in layer.domain(v)}
+        p = {a: passive.count(a) / len(passive) for a in layer.domain(v)}
+        shift.append(sum((d[a] - p[a]) ** 2 - d[a] * (1 - d[a]) / (len(design) - 1) - p[a] * (1 - p[a]) / len(passive)
+                         for a in d))
     return (math.log1p(sum(len(r) for r in layer.design_rows.values())), math.log1p(len(layer.passive_rows)),
             sum(bias) / len(bias) if bias else 0.0, pushed, sum(len(layer.domain(v)) for v in variables) / max(1, len(variables)),
             sum(shift) / len(shift) if shift else 0.0)
+
+
+def _likely_roots(layer: CausalLayer, variables: list[str]):
+    """(v, its design values as a target, its passive values) for each likely root: a variable every other variable was
+    randomized against with enough records to test, none shifting it even at 5% unadjusted (0.6.1 a: the discovered graph, at its family-wise level, misses parents on
+    unfamiliar networks, and their randomization then looks like a shift)."""
+    for v in variables:
+        design = [val for _, val in layer._rows(v)]
+        passive = [r[v] for r in layer.passive_rows if v in r]
+        moved = any((c := layer._contrast(layer.design, v, u, z=1.96)) is None or c[0] - c[1] > 0  # untestable (too
+                    for u in variables if u != v)  # few records per value) counts as possibly moved (0.6.1 c)
+        if len(design) > 1 and passive and not moved:
+            yield v, design, passive
+
+
+def shift_test(layer: CausalLayer, variables: list[str]) -> float:
+    """0.6.1 c: the p-value (Bonferroni over the likely roots) that passive records and the task's own design records
+    show the same distribution for every likely root; 1.0 without any. A small value says the passive data come from
+    another environment, with error control that does not depend on earlier tasks."""
+    from .meta_learning import chi2_sf
+    ps = []
+    for v, design, passive in _likely_roots(layer, variables):
+        stat, vals = 0.0, [a for a in layer.domain(v) if design.count(a) + passive.count(a)]
+        for a in vals:
+            tot = design.count(a) + passive.count(a)
+            for obs, n in ((design.count(a), len(design)), (passive.count(a), len(passive))):
+                e = n * tot / (len(design) + len(passive))
+                stat += (obs - e) ** 2 / e
+        if len(vals) > 1:
+            ps.append(chi2_sf(stat, len(vals) - 1))
+    return min(1.0, min(ps) * len(ps)) if ps else 1.0
 
 
 def holdout_losses(layer: CausalLayer, variables: list[str], strategies: dict, frac: float = 0.25, seed: int = 0,
