@@ -13,8 +13,8 @@
     "in_progress": [
       "0.4.9"
     ],
-    "in_progress_note": "0.6.1 and 0.6.2 not reached (open, owner's decisions 2026-12-02); next 0.6.3 Learning From Few Examples",
-    "next": "0.6.3",
+    "in_progress_note": "0.6.3 reached (G63, external win95pts, 2026-12-02); 0.6.1 and 0.6.2 open; next 0.6.4 Transfer Learning",
+    "next": "0.6.4",
     "promoted_in_progress": [
       "0.5.0",
       "0.5.1",
@@ -26,12 +26,14 @@
       "0.5.7",
       "0.5.8",
       "0.5.9",
-      "0.6.0"
+      "0.6.0",
+      "0.6.3"
     ],
-    "lab_reached_rule": "each passed a pre-registered gate on fresh data, but only in lab worlds ASM's developers designed; by the owner's rule (2026-12-01, release discipline) a milestone counts as reached only after it also passes an independent evaluation on external tasks. Gates: 0.5.0 G50, 0.5.1 G51, 0.5.2 G52, 0.5.3 G53, 0.5.4 G54, 0.5.5 G55, 0.5.6 G56, 0.5.7 G57b, 0.5.8 G58, 0.5.9 G59 (2026-11-29/30), 0.6.0 G60b (2026-11-30); EXT1 (2026-12-01): on the expert network andes only 0.5.2 and 0.5.8 passed their gates and are reached; EXT2 (2026-12-01): 0.5.2 and 0.5.8 replicated on link (reached on two networks); 0.5.0 with the optional-stopping fix still fails on link; EXT3 (2026-12-01): 0.5.0 reached with the learned claim prior (munin and fresh lab worlds); 0.5.8 replicated on munin; 0.5.2 failed on munin and returned to lab-reached",
+    "lab_reached_rule": "each passed a pre-registered gate on fresh data, but only in lab worlds ASM's developers designed; by the owner's rule (2026-12-01, release discipline) a milestone counts as reached only after it also passes an independent evaluation on external tasks. Gates: 0.5.0 G50, 0.5.1 G51, 0.5.2 G52, 0.5.3 G53, 0.5.4 G54, 0.5.5 G55, 0.5.6 G56, 0.5.7 G57b, 0.5.8 G58, 0.5.9 G59 (2026-11-29/30), 0.6.0 G60b (2026-11-30); EXT1 (2026-12-01): on the expert network andes only 0.5.2 and 0.5.8 passed their gates and are reached; EXT2 (2026-12-01): 0.5.2 and 0.5.8 replicated on link (reached on two networks); 0.5.0 with the optional-stopping fix still fails on link; EXT3 (2026-12-01): 0.5.0 reached with the learned claim prior (munin and fresh lab worlds); 0.5.8 replicated on munin; 0.5.2 failed on munin and returned to lab-reached; 0.6.3 G63 (2026-12-02) passed with win95pts (external) in the gate: reached",
     "externally_validated": [
       "0.5.0",
-      "0.5.8"
+      "0.5.8",
+      "0.6.3"
     ]
   },
   "alpha8_plan": {
@@ -659,6 +661,20 @@
       "why": "lab 11/11; andes never worse but no gain (little headroom: error .025, regret .027)",
       "promoted": false,
       "report": "asm_alpha8/STAGE6_ADAPTIVE_PRIORITIES_0_6_2.md"
+    },
+    {
+      "dev": "0.6.3",
+      "date": "2026-12-02",
+      "title": "Learning From Few Examples: a multi-level prior from past systems (win95pts external)",
+      "gate": "G63: related/changed gain, foreign protected, every condition, on win95pts and lab",
+      "kind": "at_least",
+      "needed": 28,
+      "value_reached": 28,
+      "of": 160,
+      "passed": true,
+      "why": "related error -.006 to -.022, regret -.034 to -.093; foreign within .006 of own",
+      "promoted": true,
+      "report": "asm_alpha8/STAGE6_FEW_EXAMPLES_0_6_3.md"
     }
   ]
 }

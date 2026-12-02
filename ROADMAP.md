@@ -334,6 +334,14 @@ gate G61 not passed (16 of 22), so 0.6.1 is not reached.**
 - **Lab:** it lowers error and regret, in every condition.
 - **andes (external):** never worse, but no gain. Its worlds leave little to learn.
 - **The owner's decision (2026-12-02):** accept. 0.6.2 stays open (not reached), and the work goes on to 0.6.3.
+
+**0.6.3 Learning From Few Examples reached (2026-12-02; `asm_alpha8/STAGE6_FEW_EXAMPLES_0_6_3.md`): gate G63 passed (28
+of 28) on win95pts (external) and fresh lab worlds.**
+- **The method:** with only 40-80 experiments, a new system borrows a prior learned from earlier related systems
+  (`MultiPopulationPrior`, any number of values).
+- **Related and changed systems:** error and regret fall in every condition.
+- **Foreign systems:** the guards hold the cost to ≤ .006.
+- **Next:** 0.6.4 Transfer Learning.
 Learn how to learn more effectively.
 
 **0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;

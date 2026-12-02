@@ -17,7 +17,22 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.6.2 Adaptive Priorities (2026-12-02; the owner's "Adaptive priorities"): gate G62 not passed (19 of 22);
+- Latest: **0.6.3 Learning From Few Examples reached (2026-12-02; the owner's "Prior from past systems"): gate G63
+  passed (28 of 28) on win95pts (external) and fresh lab worlds** (`asm_alpha8/STAGE6_FEW_EXAMPLES_0_6_3.md`;
+  pre-registration `benchmarks/preregistration/few_examples_study.md`; battery `benchmarks/few_examples.py`,
+  `few_examples_analyze.py`; records `benchmarks/results/few_examples/`).
+  - **The method:** `asm/meta_learning.py` `MultiPopulationPrior`.
+    - A consensus graph, and random-effects pooled cell distributions over any number of values.
+    - Guards: a record-level surprise z-test on design records, and `passive_guard` (a random-effects chi-square on
+      passive frequencies).
+    - `CausalLayer.mechanism_dist` combines `_own_dist` and the pooled cell by precision.
+  - **The result:**
+    - related systems: error −.006 to −.022, regret −.034 to −.093, every condition;
+    - changed systems gain;
+    - foreign systems within .006 of own (unguarded up to .033 worse).
+  - **Recording:** in `progress.json` `promoted_in_progress` and `externally_validated`; `main` is fast-forwarded.
+  - **Next:** 0.6.4 Transfer Learning (the owner's call on scope). 0.6.1 and 0.6.2 stay open.
+- Earlier: **0.6.2 Adaptive Priorities (2026-12-02; the owner's "Adaptive priorities"): gate G62 not passed (19 of 22);
   not reached; stopped for the owner** (`asm_alpha8/STAGE6_ADAPTIVE_PRIORITIES_0_6_2.md`; pre-registration
   `benchmarks/preregistration/priorities_study.md`; battery `benchmarks/priority_battery.py`, `priority_analyze.py`;
   records `benchmarks/results/priorities/`).

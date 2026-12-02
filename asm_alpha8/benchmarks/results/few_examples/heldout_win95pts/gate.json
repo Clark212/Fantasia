@@ -1,0 +1,391 @@
+{
+ "win95pts": {
+  "populations": 80,
+  "criteria": {
+   "Q1 tight related tv": {
+    "diff": 0.0141,
+    "lo": 0.0093,
+    "hi": 0.0193,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q2 tight related regret": {
+    "diff": 0.0926,
+    "lo": 0.0504,
+    "hi": 0.1392,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q3 tight changed tv": {
+    "diff": 0.0076,
+    "lo": 0.0041,
+    "hi": 0.0116,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q4 tight foreign tv non-inferior": {
+    "diff": -0.0056,
+    "lo": -0.01,
+    "hi": -0.0021,
+    "margin": 0.02,
+    "passed": true
+   },
+   "Q5 tight foreign tv vs unguarded": {
+    "diff": 0.0288,
+    "lo": 0.019,
+    "hi": 0.0392,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q1 loose related tv": {
+    "diff": 0.0056,
+    "lo": 0.0031,
+    "hi": 0.0082,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q2 loose related regret": {
+    "diff": 0.0431,
+    "lo": 0.0168,
+    "hi": 0.0751,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q3 loose changed tv": {
+    "diff": 0.0042,
+    "lo": 0.0007,
+    "hi": 0.008,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q4 loose foreign tv non-inferior": {
+    "diff": -0.0044,
+    "lo": -0.0081,
+    "hi": -0.0011,
+    "margin": 0.02,
+    "passed": true
+   },
+   "Q5 loose foreign tv vs unguarded": {
+    "diff": 0.0063,
+    "lo": 0.0021,
+    "hi": 0.0113,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q6 related tv same,0.0 non-inferior": {
+    "diff": 0.0151,
+    "lo": 0.0105,
+    "hi": 0.0204,
+    "margin": 0.005,
+    "passed": true
+   },
+   "Q6 related tv same,0.5 non-inferior": {
+    "diff": 0.0101,
+    "lo": 0.0062,
+    "hi": 0.0145,
+    "margin": 0.005,
+    "passed": true
+   },
+   "Q6 related tv shifted,0.0 non-inferior": {
+    "diff": 0.0083,
+    "lo": 0.0057,
+    "hi": 0.011,
+    "margin": 0.005,
+    "passed": true
+   },
+   "Q6 related tv shifted,0.5 non-inferior": {
+    "diff": 0.006,
+    "lo": 0.0037,
+    "hi": 0.0085,
+    "margin": 0.005,
+    "passed": true
+   }
+  },
+  "means": {
+   "tight": {
+    "related": {
+     "own": {
+      "tv": 0.1402,
+      "regret": 0.1661
+     },
+     "meta": {
+      "tv": 0.1261,
+      "regret": 0.0736
+     },
+     "pooled": {
+      "tv": 0.1078,
+      "regret": 0.0228
+     }
+    },
+    "changed": {
+     "own": {
+      "tv": 0.127,
+      "regret": 0.1091
+     },
+     "meta": {
+      "tv": 0.1194,
+      "regret": 0.071
+     },
+     "pooled": {
+      "tv": 0.1167,
+      "regret": 0.0301
+     }
+    },
+    "foreign": {
+     "own": {
+      "tv": 0.1012,
+      "regret": 0.0402
+     },
+     "meta": {
+      "tv": 0.1068,
+      "regret": 0.0393
+     },
+     "pooled": {
+      "tv": 0.1356,
+      "regret": 0.0426
+     }
+    }
+   },
+   "loose": {
+    "related": {
+     "own": {
+      "tv": 0.1024,
+      "regret": 0.1022
+     },
+     "meta": {
+      "tv": 0.0967,
+      "regret": 0.0591
+     },
+     "pooled": {
+      "tv": 0.0968,
+      "regret": 0.0564
+     }
+    },
+    "changed": {
+     "own": {
+      "tv": 0.1015,
+      "regret": 0.076
+     },
+     "meta": {
+      "tv": 0.0973,
+      "regret": 0.0593
+     },
+     "pooled": {
+      "tv": 0.0976,
+      "regret": 0.0503
+     }
+    },
+    "foreign": {
+     "own": {
+      "tv": 0.1012,
+      "regret": 0.0402
+     },
+     "meta": {
+      "tv": 0.1056,
+      "regret": 0.0331
+     },
+     "pooled": {
+      "tv": 0.1119,
+      "regret": 0.0366
+     }
+    }
+   }
+  }
+ },
+ "lab": {
+  "populations": 80,
+  "criteria": {
+   "Q1 tight related tv": {
+    "diff": 0.022,
+    "lo": 0.0176,
+    "hi": 0.0266,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q2 tight related regret": {
+    "diff": 0.0557,
+    "lo": 0.033,
+    "hi": 0.0807,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q3 tight changed tv": {
+    "diff": 0.015,
+    "lo": 0.0102,
+    "hi": 0.0203,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q4 tight foreign tv non-inferior": {
+    "diff": -0.0051,
+    "lo": -0.0075,
+    "hi": -0.0029,
+    "margin": 0.02,
+    "passed": true
+   },
+   "Q5 tight foreign tv vs unguarded": {
+    "diff": 0.0326,
+    "lo": 0.0237,
+    "hi": 0.0416,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q1 loose related tv": {
+    "diff": 0.012,
+    "lo": 0.0085,
+    "hi": 0.0156,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q2 loose related regret": {
+    "diff": 0.0343,
+    "lo": 0.0157,
+    "hi": 0.0559,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q3 loose changed tv": {
+    "diff": 0.0084,
+    "lo": 0.0051,
+    "hi": 0.012,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q4 loose foreign tv non-inferior": {
+    "diff": -0.0046,
+    "lo": -0.0072,
+    "hi": -0.0021,
+    "margin": 0.02,
+    "passed": true
+   },
+   "Q5 loose foreign tv vs unguarded": {
+    "diff": 0.0115,
+    "lo": 0.0062,
+    "hi": 0.0174,
+    "margin": 0.0,
+    "passed": true
+   },
+   "Q6 related tv same,0.0 non-inferior": {
+    "diff": 0.0199,
+    "lo": 0.016,
+    "hi": 0.0239,
+    "margin": 0.005,
+    "passed": true
+   },
+   "Q6 related tv same,0.5 non-inferior": {
+    "diff": 0.0159,
+    "lo": 0.0121,
+    "hi": 0.0199,
+    "margin": 0.005,
+    "passed": true
+   },
+   "Q6 related tv shifted,0.0 non-inferior": {
+    "diff": 0.0177,
+    "lo": 0.0141,
+    "hi": 0.0213,
+    "margin": 0.005,
+    "passed": true
+   },
+   "Q6 related tv shifted,0.5 non-inferior": {
+    "diff": 0.0145,
+    "lo": 0.0115,
+    "hi": 0.0178,
+    "margin": 0.005,
+    "passed": true
+   }
+  },
+  "means": {
+   "tight": {
+    "related": {
+     "own": {
+      "tv": 0.1354,
+      "regret": 0.0892
+     },
+     "meta": {
+      "tv": 0.1134,
+      "regret": 0.0335
+     },
+     "pooled": {
+      "tv": 0.0968,
+      "regret": 0.0115
+     }
+    },
+    "changed": {
+     "own": {
+      "tv": 0.1351,
+      "regret": 0.0786
+     },
+     "meta": {
+      "tv": 0.1201,
+      "regret": 0.0517
+     },
+     "pooled": {
+      "tv": 0.1113,
+      "regret": 0.0319
+     }
+    },
+    "foreign": {
+     "own": {
+      "tv": 0.1318,
+      "regret": 0.0685
+     },
+     "meta": {
+      "tv": 0.1369,
+      "regret": 0.0721
+     },
+     "pooled": {
+      "tv": 0.1694,
+      "regret": 0.0711
+     }
+    }
+   },
+   "loose": {
+    "related": {
+     "own": {
+      "tv": 0.1172,
+      "regret": 0.0725
+     },
+     "meta": {
+      "tv": 0.1052,
+      "regret": 0.0382
+     },
+     "pooled": {
+      "tv": 0.1029,
+      "regret": 0.0322
+     }
+    },
+    "changed": {
+     "own": {
+      "tv": 0.1192,
+      "regret": 0.0633
+     },
+     "meta": {
+      "tv": 0.1108,
+      "regret": 0.0435
+     },
+     "pooled": {
+      "tv": 0.1111,
+      "regret": 0.0383
+     }
+    },
+    "foreign": {
+     "own": {
+      "tv": 0.1318,
+      "regret": 0.0685
+     },
+     "meta": {
+      "tv": 0.1364,
+      "regret": 0.0693
+     },
+     "pooled": {
+      "tv": 0.1479,
+      "regret": 0.0679
+     }
+    }
+   }
+  }
+ },
+ "passed": true,
+ "criteria_passed": 28,
+ "criteria": 28
+}
