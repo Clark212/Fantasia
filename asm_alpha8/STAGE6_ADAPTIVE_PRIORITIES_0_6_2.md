@@ -47,7 +47,7 @@
 
 ## Regressions
 - **Opt-in; the default is unchanged.** CAP1 records reproduce.
-- **Tests:** causal-layer, memory and strategy tests pass (31). The full suites run before the next step.
+- **Full suites after the run:** alpha-8 682 passed, 3 skipped; historical 470 passed, 1 skipped.
 
 ## Limitations
 - **The conditions and budgets are ASM's own simulation choices.**
