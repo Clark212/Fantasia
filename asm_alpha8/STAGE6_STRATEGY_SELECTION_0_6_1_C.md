@@ -56,7 +56,7 @@
 | external replication | 10 of 11 on hepar2 |
 
 ## Regressions
-- **New code and opt-in arms only.** The full suites run before the next step.
+- **New code and opt-in arms only.** Full suites after the run:
 
 ## Next step (the owner's call)
 - **(a) A third reference that separates a push from a shift:**
