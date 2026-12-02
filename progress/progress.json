@@ -629,6 +629,20 @@
       "why": "every per-condition criterion passes; ties 'never use passive data' overall on both sets",
       "promoted": false,
       "report": "asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_B.md"
+    },
+    {
+      "dev": "0.6.1c",
+      "date": "2026-12-02",
+      "title": "0.6.1 third attempt: calibrated shift test guards the choice (hepar2 external)",
+      "gate": "G61c: G61's 22 criteria for the shift-test-guarded choice, hepar2 and fresh lab",
+      "kind": "at_least",
+      "needed": 22,
+      "value_reached": 21,
+      "of": 300,
+      "passed": false,
+      "why": "H3 on hepar2: off-target pushes look like a passive shift (level with the default)",
+      "promoted": false,
+      "report": "asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_C.md"
     }
   ]
 }

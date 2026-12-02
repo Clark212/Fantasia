@@ -17,7 +17,20 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.6.1 second attempt (G61b, 2026-12-02; the owner's option (a)): 20 of 22, not reached; stopped for the
+- Latest: **0.6.1 third attempt (G61c, 2026-12-02; the owner's "a"): 21 of 22, not reached; stopped for the owner**
+  (`asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_C.md`; pre-registration
+  `benchmarks/preregistration/strategy_hardening_v3_study.md`; records `results/strategy_hardening/heldout_v3_*`,
+  `development_v3/`).
+  - **The fix:**
+    - `asm/strategy.py` `shift_test` (chi-square, Bonferroni over likely roots);
+    - the battery arm `select_test` keeps only the no-passive strategies when the test rejects at .01;
+    - the analysis runs with `--arm=select_test`;
+    - a defect fixed in `_likely_roots`: untestable pairs no longer count as "unmoved".
+  - **hepar2 (external) and lab:** it beats all six fixed strategies overall, plus clean, shifted and compositional.
+  - **The miss:** H3 on hepar2. With off-target tools it is level with the default. A push with no visible effect
+    looks like a passive shift; telling them apart needs a third reference (fresh passive records or a second tool).
+  - **Next (the owner's call):** a battery with a third reference and a fourth attempt; or accept and go to 0.6.2.
+- Earlier: **0.6.1 second attempt (G61b, 2026-12-02; the owner's option (a)): 20 of 22, not reached; stopped for the
   owner** (`asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_B.md`; pre-registration
   `benchmarks/preregistration/strategy_hardening_v2_study.md`; records `results/strategy_hardening/heldout_v2_*`,
   `development_v2/`).
