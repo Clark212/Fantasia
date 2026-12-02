@@ -7,12 +7,13 @@
     "open": {
       "0.3.5": "generalization to unseen data is not yet shown (ROADMAP.md)",
       "0.4.9": "not promoted: G49 passed; G49b failed on three-door two-step worlds; G49c (2026-11-30) fixed those (.968 of the oracle) but failed one-step replication (A3, 17 of 19); the owner decides",
-      "0.6.1": "not reached after three attempts (G61 16/22 child, G61b 20/22 munin, G61c 21/22 hepar2); the owner's decision (2026-12-02): accept and go to 0.6.2. Limit: an off-target push with no visible effect looks like a passive shift"
+      "0.6.1": "not reached after three attempts (G61 16/22 child, G61b 20/22 munin, G61c 21/22 hepar2); the owner's decision (2026-12-02): accept and go to 0.6.2. Limit: an off-target push with no visible effect looks like a passive shift",
+      "0.6.2": "not reached: G62 19 of 22 (2026-12-02); lab 11/11, andes never worse but no gain; the owner decides"
     },
     "in_progress": [
       "0.4.9"
     ],
-    "in_progress_note": "0.6.1 not reached, recorded and left open (owner, 2026-12-02); next 0.6.2 Adaptive Learning Rates and Priorities",
+    "in_progress_note": "0.6.1 and 0.6.2 not reached (open); stopped for the owner after G62",
     "next": "0.6.2",
     "promoted_in_progress": [
       "0.5.0",
@@ -644,6 +645,20 @@
       "why": "H3 on hepar2: off-target pushes look like a passive shift (level with the default)",
       "promoted": false,
       "report": "asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_C.md"
+    },
+    {
+      "dev": "0.6.2",
+      "date": "2026-12-02",
+      "title": "Adaptive Priorities: value-based choice of the next experiments (andes external)",
+      "gate": "G62: lower tv and regret than today's rule and random, never worse per condition, on andes and lab",
+      "kind": "at_least",
+      "needed": 22,
+      "value_reached": 19,
+      "of": 300,
+      "passed": false,
+      "why": "lab 11/11; andes never worse but no gain (little headroom: error .025, regret .027)",
+      "promoted": false,
+      "report": "asm_alpha8/STAGE6_ADAPTIVE_PRIORITIES_0_6_2.md"
     }
   ]
 }

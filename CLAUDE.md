@@ -17,7 +17,20 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.6.1 third attempt (G61c, 2026-12-02; the owner's "a"): 21 of 22, not reached; stopped for the owner**
+- Latest: **0.6.2 Adaptive Priorities (2026-12-02; the owner's "Adaptive priorities"): gate G62 not passed (19 of 22);
+  not reached; stopped for the owner** (`asm_alpha8/STAGE6_ADAPTIVE_PRIORITIES_0_6_2.md`; pre-registration
+  `benchmarks/preregistration/priorities_study.md`; battery `benchmarks/priority_battery.py`, `priority_analyze.py`;
+  records `benchmarks/results/priorities/`).
+  - **The method:** `CausalLayer(design_priority='value')`, opt-in.
+    - `design_values`: mechanism uncertainty × (1 + reach) + undetermined causes.
+    - The choice uses half of `min_support`, and its lenient graphs are set aside.
+    - Kept in `state()`.
+  - **Lab:** 11/11 (tv +.008, regret +.023, every condition).
+  - **andes (external):** never worse (8/8 per condition), but no gain (P1-P3). Little headroom: error .025, regret
+    .027.
+  - **Next (the owner's call):** accept and go to 0.6.3; a second attempt on a harder network or a smaller budget; or
+    make 'value' the default (it never lost).
+- Earlier: **0.6.1 third attempt (G61c, 2026-12-02; the owner's "a"): 21 of 22, not reached; stopped for the owner**
   (`asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_C.md`; pre-registration
   `benchmarks/preregistration/strategy_hardening_v3_study.md`; records `results/strategy_hardening/heldout_v3_*`,
   `development_v3/`).

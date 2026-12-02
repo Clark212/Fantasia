@@ -1,0 +1,287 @@
+{
+ "andes": {
+  "worlds": 150,
+  "distinct": 126,
+  "means": {
+   "same,0.0": {
+    "coverage": {
+     "tv": 0.0247,
+     "regret": 0.0272
+    },
+    "value": {
+     "tv": 0.0254,
+     "regret": 0.0355
+    },
+    "random": {
+     "tv": 0.0229,
+     "regret": 0.0275
+    }
+   },
+   "same,0.5": {
+    "coverage": {
+     "tv": 0.0443,
+     "regret": 0.0335
+    },
+    "value": {
+     "tv": 0.0347,
+     "regret": 0.037
+    },
+    "random": {
+     "tv": 0.0414,
+     "regret": 0.0344
+    }
+   },
+   "shifted,0.0": {
+    "coverage": {
+     "tv": 0.149,
+     "regret": 0.028
+    },
+    "value": {
+     "tv": 0.1495,
+     "regret": 0.0349
+    },
+    "random": {
+     "tv": 0.1462,
+     "regret": 0.0282
+    }
+   },
+   "shifted,0.5": {
+    "coverage": {
+     "tv": 0.1535,
+     "regret": 0.0349
+    },
+    "value": {
+     "tv": 0.1536,
+     "regret": 0.0365
+    },
+    "random": {
+     "tv": 0.1529,
+     "regret": 0.0351
+    }
+   }
+  },
+  "criteria": {
+   "P1 tv vs coverage": {
+    "diff": 0.0021,
+    "lo": -0.0003,
+    "hi": 0.0043,
+    "margin": 0.0,
+    "passed": false
+   },
+   "P2 regret vs coverage": {
+    "diff": -0.0051,
+    "lo": -0.0119,
+    "hi": 0.0012,
+    "margin": 0.0,
+    "passed": false
+   },
+   "P3 tv vs random": {
+    "diff": 0.0,
+    "lo": -0.0023,
+    "hi": 0.0024,
+    "margin": 0.0,
+    "passed": false
+   },
+   "P4 tv same,0.0 non-inferior": {
+    "diff": -0.0008,
+    "lo": -0.0024,
+    "hi": 0.0009,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P4 tv same,0.5 non-inferior": {
+    "diff": 0.0096,
+    "lo": 0.0038,
+    "hi": 0.0154,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P4 tv shifted,0.0 non-inferior": {
+    "diff": -0.0005,
+    "lo": -0.0025,
+    "hi": 0.0015,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P4 tv shifted,0.5 non-inferior": {
+    "diff": -0.0002,
+    "lo": -0.0036,
+    "hi": 0.0032,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P5 regret same,0.0 non-inferior": {
+    "diff": -0.0083,
+    "lo": -0.0163,
+    "hi": -0.001,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P5 regret same,0.5 non-inferior": {
+    "diff": -0.0035,
+    "lo": -0.0125,
+    "hi": 0.0048,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P5 regret shifted,0.0 non-inferior": {
+    "diff": -0.0069,
+    "lo": -0.0141,
+    "hi": -0.0,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P5 regret shifted,0.5 non-inferior": {
+    "diff": -0.0016,
+    "lo": -0.0101,
+    "hi": 0.0064,
+    "margin": 0.02,
+    "passed": true
+   }
+  }
+ },
+ "lab": {
+  "worlds": 150,
+  "distinct": 1,
+  "means": {
+   "same,0.0": {
+    "coverage": {
+     "tv": 0.074,
+     "regret": 0.1259
+    },
+    "value": {
+     "tv": 0.0679,
+     "regret": 0.1058
+    },
+    "random": {
+     "tv": 0.0689,
+     "regret": 0.1147
+    }
+   },
+   "same,0.5": {
+    "coverage": {
+     "tv": 0.1086,
+     "regret": 0.1414
+    },
+    "value": {
+     "tv": 0.0946,
+     "regret": 0.119
+    },
+    "random": {
+     "tv": 0.1122,
+     "regret": 0.1246
+    }
+   },
+   "shifted,0.0": {
+    "coverage": {
+     "tv": 0.2023,
+     "regret": 0.1403
+    },
+    "value": {
+     "tv": 0.1936,
+     "regret": 0.109
+    },
+    "random": {
+     "tv": 0.1933,
+     "regret": 0.1173
+    }
+   },
+   "shifted,0.5": {
+    "coverage": {
+     "tv": 0.2148,
+     "regret": 0.1478
+    },
+    "value": {
+     "tv": 0.2105,
+     "regret": 0.1297
+    },
+    "random": {
+     "tv": 0.2209,
+     "regret": 0.1214
+    }
+   }
+  },
+  "criteria": {
+   "P1 tv vs coverage": {
+    "diff": 0.0083,
+    "lo": 0.0046,
+    "hi": 0.012,
+    "margin": 0.0,
+    "passed": true
+   },
+   "P2 regret vs coverage": {
+    "diff": 0.023,
+    "lo": 0.0116,
+    "hi": 0.0353,
+    "margin": 0.0,
+    "passed": true
+   },
+   "P3 tv vs random": {
+    "diff": 0.0072,
+    "lo": 0.0024,
+    "hi": 0.0119,
+    "margin": 0.0,
+    "passed": true
+   },
+   "P4 tv same,0.0 non-inferior": {
+    "diff": 0.0061,
+    "lo": 0.0035,
+    "hi": 0.0088,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P4 tv same,0.5 non-inferior": {
+    "diff": 0.014,
+    "lo": 0.0055,
+    "hi": 0.0227,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P4 tv shifted,0.0 non-inferior": {
+    "diff": 0.0087,
+    "lo": 0.0054,
+    "hi": 0.012,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P4 tv shifted,0.5 non-inferior": {
+    "diff": 0.0042,
+    "lo": -0.0012,
+    "hi": 0.0096,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P5 regret same,0.0 non-inferior": {
+    "diff": 0.0202,
+    "lo": 0.0038,
+    "hi": 0.0371,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P5 regret same,0.5 non-inferior": {
+    "diff": 0.0224,
+    "lo": 0.0081,
+    "hi": 0.038,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P5 regret shifted,0.0 non-inferior": {
+    "diff": 0.0313,
+    "lo": 0.0158,
+    "hi": 0.0477,
+    "margin": 0.02,
+    "passed": true
+   },
+   "P5 regret shifted,0.5 non-inferior": {
+    "diff": 0.018,
+    "lo": 0.0061,
+    "hi": 0.0316,
+    "margin": 0.02,
+    "passed": true
+   }
+  }
+ },
+ "passed": false,
+ "criteria_passed": 19,
+ "criteria": 22
+}
