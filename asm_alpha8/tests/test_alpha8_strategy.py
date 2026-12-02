@@ -35,7 +35,7 @@ def test_none_uses_no_passive_data_for_roots():
 
 def test_features_show_the_shift_and_holdout_scores_every_strategy():
     same, moved = passive_features(_layer(0.0), ["x", "y"]), passive_features(_layer(0.9), ["x", "y"])
-    assert len(same) == 6 and moved[5] > same[5] + 0.3
+    assert len(same) == 6 and moved[5] > same[5] + 0.2 and abs(same[5]) < 0.02
     strategies = {f: (lambda f: lambda lay: setattr(lay, "passive_fusion", f))(f) for f in ("none", "pool")}
     losses = holdout_losses(_layer(0.0), ["x", "y"], strategies, dist=True)
     assert set(losses) == {"none", "pool"} and len(losses["none"]) == len(losses["pool"]) > 0

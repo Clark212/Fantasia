@@ -1,0 +1,36 @@
+dev_alarm.jsonl 40
+   same,0.0 {'none': 0.0855, 'safe': 0.0647, 'pool': 0.0596, 'none+corrob': 0.0855, 'safe+corrob': 0.0639, 'pool+corrob': 0.0593, 'select': 0.066, 'select_check': 0.0796, 'check_only': 0.0819, 'oracle': 0.0591}
+   same,0.5 {'none': 0.1576, 'safe': 0.2542, 'pool': 0.1299, 'none+corrob': 0.1905, 'safe+corrob': 0.1962, 'pool+corrob': 0.1192, 'select': 0.1457, 'select_check': 0.1568, 'check_only': 0.2019, 'oracle': 0.119}
+   shifted,0.0 {'none': 0.2012, 'safe': 0.2403, 'pool': 0.3139, 'none+corrob': 0.2013, 'safe+corrob': 0.24, 'pool+corrob': 0.3139, 'select': 0.1967, 'select_check': 0.196, 'check_only': 0.1954, 'oracle': 0.1876}
+   shifted,0.5 {'none': 0.284, 'safe': 0.3445, 'pool': 0.3354, 'none+corrob': 0.2937, 'safe+corrob': 0.3282, 'pool+corrob': 0.3345, 'select': 0.2884, 'select_check': 0.2943, 'check_only': 0.307, 'oracle': 0.2643}
+   all {'none': 0.1821, 'safe': 0.2259, 'pool': 0.2097, 'none+corrob': 0.1927, 'safe+corrob': 0.2071, 'pool+corrob': 0.2067, 'select': 0.1742, 'select_check': 0.1817, 'check_only': 0.1965, 'oracle': 0.1575}
+dev_child.jsonl 150
+   same,0.0 {'none': 0.1518, 'safe': 0.1061, 'pool': 0.104, 'none+corrob': 0.1518, 'safe+corrob': 0.1061, 'pool+corrob': 0.104, 'select': 0.1153, 'select_check': 0.1189, 'check_only': 0.1391, 'oracle': 0.1037}
+   same,0.5 {'none': 0.1983, 'safe': 0.1877, 'pool': 0.1276, 'none+corrob': 0.1998, 'safe+corrob': 0.1852, 'pool+corrob': 0.1273, 'select': 0.18, 'select_check': 0.2004, 'check_only': 0.2139, 'oracle': 0.1273}
+   shifted,0.0 {'none': 0.1816, 'safe': 0.2026, 'pool': 0.2217, 'none+corrob': 0.1821, 'safe+corrob': 0.2036, 'pool+corrob': 0.2221, 'select': 0.2009, 'select_check': 0.1946, 'check_only': 0.1859, 'oracle': 0.1751}
+   shifted,0.5 {'none': 0.2307, 'safe': 0.2557, 'pool': 0.2303, 'none+corrob': 0.2328, 'safe+corrob': 0.2531, 'pool+corrob': 0.2307, 'select': 0.2366, 'select_check': 0.247, 'check_only': 0.2537, 'oracle': 0.2101}
+   all {'none': 0.1906, 'safe': 0.188, 'pool': 0.1709, 'none+corrob': 0.1916, 'safe+corrob': 0.187, 'pool+corrob': 0.171, 'select': 0.1832, 'select_check': 0.1902, 'check_only': 0.1982, 'oracle': 0.1541}
+dev_hailfinder.jsonl 40
+   same,0.0 {'none': 0.0704, 'safe': 0.0365, 'pool': 0.0357, 'none+corrob': 0.0715, 'safe+corrob': 0.0356, 'pool+corrob': 0.0355, 'select': 0.0359, 'select_check': 0.0367, 'check_only': 0.05, 'oracle': 0.0332}
+   same,0.5 {'none': 0.1253, 'safe': 0.1711, 'pool': 0.0811, 'none+corrob': 0.1485, 'safe+corrob': 0.1239, 'pool+corrob': 0.0701, 'select': 0.098, 'select_check': 0.1095, 'check_only': 0.1645, 'oracle': 0.0701}
+   shifted,0.0 {'none': 0.1068, 'safe': 0.1667, 'pool': 0.1855, 'none+corrob': 0.1043, 'safe+corrob': 0.1698, 'pool+corrob': 0.1861, 'select': 0.1468, 'select_check': 0.1399, 'check_only': 0.1175, 'oracle': 0.1014}
+   shifted,0.5 {'none': 0.1719, 'safe': 0.251, 'pool': 0.2042, 'none+corrob': 0.1782, 'safe+corrob': 0.2232, 'pool+corrob': 0.2015, 'select': 0.1969, 'select_check': 0.1917, 'check_only': 0.217, 'oracle': 0.1596}
+   all {'none': 0.1186, 'safe': 0.1563, 'pool': 0.1266, 'none+corrob': 0.1256, 'safe+corrob': 0.1381, 'pool+corrob': 0.1233, 'select': 0.1194, 'select_check': 0.1195, 'check_only': 0.1373, 'oracle': 0.0911}
+dev_lab.jsonl 40
+   same,0.0 {'none': 0.0507, 'safe': 0.0441, 'pool': 0.0361, 'none+corrob': 0.0534, 'safe+corrob': 0.0454, 'pool+corrob': 0.0374, 'select': 0.0416, 'select_check': 0.0415, 'check_only': 0.0457, 'oracle': 0.0357}
+   same,0.5 {'none': 0.1209, 'safe': 0.1784, 'pool': 0.0836, 'none+corrob': 0.1316, 'safe+corrob': 0.1562, 'pool+corrob': 0.0776, 'select': 0.1022, 'select_check': 0.1634, 'check_only': 0.1931, 'oracle': 0.0772}
+   shifted,0.0 {'none': 0.1092, 'safe': 0.162, 'pool': 0.1917, 'none+corrob': 0.1094, 'safe+corrob': 0.1614, 'pool+corrob': 0.1916, 'select': 0.1148, 'select_check': 0.1116, 'check_only': 0.1145, 'oracle': 0.105}
+   shifted,0.5 {'none': 0.1732, 'safe': 0.2537, 'pool': 0.2046, 'none+corrob': 0.1829, 'safe+corrob': 0.2393, 'pool+corrob': 0.2057, 'select': 0.1849, 'select_check': 0.2216, 'check_only': 0.2401, 'oracle': 0.1556}
+   all {'none': 0.1135, 'safe': 0.1596, 'pool': 0.129, 'none+corrob': 0.1193, 'safe+corrob': 0.1506, 'pool+corrob': 0.1281, 'select': 0.1109, 'select_check': 0.1345, 'check_only': 0.1483, 'oracle': 0.0934}
+dev_pigs.jsonl 40
+   same,0.0 {'none': 0.0463, 'safe': 0.0288, 'pool': 0.0225, 'none+corrob': 0.047, 'safe+corrob': 0.027, 'pool+corrob': 0.0222, 'select': 0.0229, 'select_check': 0.0229, 'check_only': 0.0316, 'oracle': 0.022}
+   same,0.5 {'none': 0.0987, 'safe': 0.1522, 'pool': 0.0605, 'none+corrob': 0.1172, 'safe+corrob': 0.1067, 'pool+corrob': 0.0494, 'select': 0.0777, 'select_check': 0.0857, 'check_only': 0.158, 'oracle': 0.0494}
+   shifted,0.0 {'none': 0.0922, 'safe': 0.1145, 'pool': 0.1382, 'none+corrob': 0.0875, 'safe+corrob': 0.1192, 'pool+corrob': 0.1395, 'select': 0.1127, 'select_check': 0.1084, 'check_only': 0.097, 'oracle': 0.0823}
+   shifted,0.5 {'none': 0.147, 'safe': 0.2057, 'pool': 0.155, 'none+corrob': 0.1562, 'safe+corrob': 0.1816, 'pool+corrob': 0.1532, 'select': 0.1489, 'select_check': 0.1476, 'check_only': 0.1916, 'oracle': 0.1285}
+   all {'none': 0.096, 'safe': 0.1253, 'pool': 0.094, 'none+corrob': 0.102, 'safe+corrob': 0.1086, 'pool+corrob': 0.0911, 'select': 0.0905, 'select_check': 0.0911, 'check_only': 0.1196, 'oracle': 0.0705}
+dev_water.jsonl 40
+   same,0.0 {'none': 0.0438, 'safe': 0.0266, 'pool': 0.0228, 'none+corrob': 0.0446, 'safe+corrob': 0.0269, 'pool+corrob': 0.0235, 'select': 0.0238, 'select_check': 0.0238, 'check_only': 0.0301, 'oracle': 0.0224}
+   same,0.5 {'none': 0.0931, 'safe': 0.1834, 'pool': 0.0716, 'none+corrob': 0.14, 'safe+corrob': 0.1022, 'pool+corrob': 0.0495, 'select': 0.0658, 'select_check': 0.0756, 'check_only': 0.1479, 'oracle': 0.0495}
+   shifted,0.0 {'none': 0.0877, 'safe': 0.1827, 'pool': 0.2068, 'none+corrob': 0.0872, 'safe+corrob': 0.184, 'pool+corrob': 0.2075, 'select': 0.1027, 'select_check': 0.1027, 'check_only': 0.09, 'oracle': 0.0866}
+   shifted,0.5 {'none': 0.1602, 'safe': 0.2709, 'pool': 0.2227, 'none+corrob': 0.1706, 'safe+corrob': 0.2459, 'pool+corrob': 0.2185, 'select': 0.1653, 'select_check': 0.1829, 'check_only': 0.2173, 'oracle': 0.15}
+   all {'none': 0.0962, 'safe': 0.1659, 'pool': 0.131, 'none+corrob': 0.1106, 'safe+corrob': 0.1397, 'pool+corrob': 0.1248, 'select': 0.0894, 'select_check': 0.0963, 'check_only': 0.1213, 'oracle': 0.0771}

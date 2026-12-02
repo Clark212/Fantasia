@@ -36,8 +36,8 @@ def task_features(layer: CausalLayer, variables: list[str], population=None) -> 
 def passive_features(layer: CausalLayer, variables: list[str]) -> tuple:
     """0.6.1 hardening: (log design records, log passive records, mean squared passive-vs-design bias over the
     variables with discovered parents, share of variables a tool pushes without passive support, mean values per
-    variable, mean total variation between each discovered root's passive distribution and its own design records as
-    a target). The bias, the pushes and the root shift are the evidence that passive data or interventions cannot be
+    variable, mean noise-corrected squared distance between each likely root's passive distribution and its own design
+    records as a target; a likely root is a variable no randomized variable shifts, even at 5% unadjusted). The bias, the pushes and the root shift are the evidence that passive data or interventions cannot be
     taken at face value."""
     probe = CausalLayer.from_state(layer.state(), passive_fusion="safe", corroborate=True)
     edges = probe.causal_graph(variables)
@@ -48,12 +48,17 @@ def passive_features(layer: CausalLayer, variables: list[str]) -> tuple:
             probe.mechanism_dist(v, parents, {})
             bias += [f[5] for k, f in probe._fits.items() if k[0] == "mdist" and k[1] == v]
     pushed = sum(bool(probe.pushed.get(v)) for v in variables) / max(1, len(variables))
-    shift = []  # roots of the discovered graph: passive distribution against their own design records as a target
-    for v in variables:
-        design = [val for _, val in layer._rows(v)]
-        passive = [r[v] for r in layer.passive_rows if v in r]
-        if design and passive and not any(b == v for _, b in edges):
-            shift.append(0.5 * sum(abs(design.count(a) / len(design) - passive.count(a) / len(passive)) for a in layer.domain(v)))
+    shift = []  # likely roots: passive distribution against their own design records as a target. A variable counts as
+    for v in variables:  # a root only if no randomized variable shifts it even at 5% unadjusted (0.6.1 a: the
+        design = [val for _, val in layer._rows(v)]  # discovered graph, at its family-wise level, misses parents
+        passive = [r[v] for r in layer.passive_rows if v in r]  # on unfamiliar networks, and their randomization
+        moved = any((c := layer._contrast(layer.design, v, u, z=1.96)) is not None and c[0] - c[1] > 0  # then looks
+                    for u in variables if u != v)  # like a shift)
+        if len(design) > 1 and passive and not moved:  # squared distance less both sampling variances (as CAP2's bias):
+            d = {a: design.count(a) / len(design) for a in layer.domain(v)}  # zero on average without a shift, for
+            p = {a: passive.count(a) / len(passive) for a in layer.domain(v)}  # any number of values or records
+            shift.append(sum((d[a] - p[a]) ** 2 - d[a] * (1 - d[a]) / (len(design) - 1) - p[a] * (1 - p[a]) / len(passive)
+                             for a in d))
     return (math.log1p(sum(len(r) for r in layer.design_rows.values())), math.log1p(len(layer.passive_rows)),
             sum(bias) / len(bias) if bias else 0.0, pushed, sum(len(layer.domain(v)) for v in variables) / max(1, len(variables)),
             sum(shift) / len(shift) if shift else 0.0)
