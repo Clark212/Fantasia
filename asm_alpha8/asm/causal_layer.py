@@ -120,7 +120,8 @@ class CausalLayer:
         return {"settings": {"min_support": self.min_support, "alpha": self.alpha, "negligible": self.negligible,
                              "prior_strength": self.prior_strength, "controlled": self.controlled,
                              "mechanism_model": self.mechanism_model, "interactions": self.interactions,
-                             "allocation": self.allocation},
+                             "allocation": self.allocation, "passive_fusion": self.passive_fusion,
+                             "corroborate": self.corroborate},
                 "passive": [[t, r] for t, r in zip(self.passive_times, self.passive_rows)],
                 "design": {y: [[t, st, v] for t, (st, v) in zip(self.design_times[y], rows)] for y, rows in self.design_rows.items()},
                 "do": [[x, xv, y, list(c.items())] for (x, xv, y), c in self.do.items()],
@@ -130,7 +131,7 @@ class CausalLayer:
     @classmethod
     def from_state(cls, state: dict, **extra) -> CausalLayer:
         """Rebuild a layer from `state()` by replaying its records in time order."""
-        layer = cls(**state["settings"], **extra)
+        layer = cls(**{**state["settings"], **extra})  # the caller's settings win (CAP2: the engine's passive fusion)
         events = [(t, 0, r) for t, r in state["passive"]]
         designs: dict = {}
         for y, rows in state["design"].items():

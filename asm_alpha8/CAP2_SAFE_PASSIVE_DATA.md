@@ -65,3 +65,18 @@
 - **Only the multi-level mechanisms are covered;** binary fused mechanisms (0.5.4) are unchanged.
 - **Bias is detected only where ASM ran designs on that mechanism.**
 - **The lab family is ASM's own.**
+
+## Made an engine default (owner, 2026-12-02: "default", "cap 2")
+- **`ASMConfig.causal_passive_fusion = 'safe'`:**
+  - the engine passes it to every layer it makes, and to layers restored from memory;
+  - `CausalLayer.state` now records `passive_fusion` and `corroborate`;
+  - a caller's settings win in `from_state`.
+- **New engine methods:** `simulate_intervention_dist` and `plan_causal_intervention_dist` give the multi-level world
+  model and planning to engine users.
+- **The `CausalLayer` class default stays 'off',** so CAP1-CAP3 records reproduce.
+- **No effect on the binary engine paths,** which do not use `mechanism_dist`. Checked on EXT5 populations 0-2: old and
+  new code give identical results under a fixed hash seed.
+- **Found while checking:** EXT5's battery depends on Python's hash seed (mae .0337 against .0310 under seeds 0 and 1).
+  Its committed records were made under a random seed and cannot be reproduced exactly. This is the same kind of quirk
+  as 0.5.9's PC baseline.
+- **Test:** `test_alpha8_causal_memory.py::test_engine_default_passive_fusion_is_safe_and_survives_restart`.

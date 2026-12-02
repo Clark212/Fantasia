@@ -366,6 +366,9 @@ class ASMConfig:
     # EXT3: a claim prior learned from finished systems (`new_causal_system`); a claim then needs P(effect) >= 1 - q
     causal_claim_prior: bool = True
     causal_claim_q: float = 0.2
+    # CAP2 (owner, 2026-12-02: default): multi-level mechanisms also use passive records, weighted by their error and
+    # discounted by their bias against the designs ('safe'); 'off' = design records only; 'pool' = count-weighted
+    causal_passive_fusion: str = "safe"
     # Honesty guard for ProcedureCortex predictions outside the evidence range: 'abstain' (default since DEV3.3) | 'discount' | 'off' (pre-DEV3.2 behaviour).
     procedure_extrapolation_guard: str = "abstain"
     procedure_extrapolation_confidence_cap: float = 0.5

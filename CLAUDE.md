@@ -39,7 +39,12 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - `asm/coding/expr_ops.py`, through `RepairWorkflow(rich_edits=True)` (opt-in).
     - Seen programs: 6 correct against 3.
     - The 11 unseen programs: 1/1 in both arms.
-  - **Next:** the owner's call. CAP1-CAP4 are done (2 passed, 2 not); full alpha-8 suite exits 0.
+  - **CAP2 is an engine default (owner, 2026-12-02: "default", "cap 2"):**
+    - `ASMConfig.causal_passive_fusion='safe'`; the `CausalLayer` class default stays 'off'.
+    - New engine methods `simulate_intervention_dist` and `plan_causal_intervention_dist`.
+    - Binary engine paths are unchanged (EXT5 identical under a fixed seed).
+    - EXT5's battery depends on PYTHONHASHSEED (a pre-existing quirk).
+  - **Next:** the owner's call. CAP1-CAP4 are done (2 passed, 2 not).
 - Earlier: **the generalization fixes are engine defaults (owner, 2026-12-01: "Build fixes in as defaults"); EXT5 not
   passed (2/5)** (`asm_alpha8/EXT5_DEFAULTS_HEPAR2.md`; `benchmarks/ext5_defaults.py`).
   - **Defaults now on in `ASMConfig`:** `causal_meta_learning`, `causal_meta_passive_bias`,
@@ -397,7 +402,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - the third 0.4.9 closure attempt with the back-off fix: deferred by the owner until after 0.5 (2026-11-29);
     - whether to make `transition_sparse_backoff`, `belief_planner_prune_noops` and `transition_backoff_consistency` defaults (opt-in now).
     - whether to make `causal_meta_learning` and `causal_meta_passive_bias` defaults (0.6.0, opt-in now).
-    - whether to make CAP2 `passive_fusion='safe'`, CAP3 `corroborate` or CAP4 `rich_edits` defaults (all opt-in).
+    - whether to make CAP3 `corroborate` or CAP4 `rich_edits` defaults (opt-in; CAP2 is a default since 2026-12-02).
   - Next: the owner's call after the 1-4 run (2026-12-01). 0.5.0 and 0.5.8 reached (externally validated); the other Stage 5 milestones and 0.6.0 lab-reached; 0.4.9 open.
     Also on the map: cognitive-architecture
     integration (`ROADMAP.md`). The DEV coding track has tried learned knowledge (DEV29, DEV31-DEV34) and causal

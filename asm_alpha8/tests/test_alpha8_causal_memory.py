@@ -58,3 +58,20 @@ def test_memory_off_keeps_nothing(tmp_path):
     e2 = ASMEngine(tmp_path / "w.db", config=ASMConfig(snapshot_every_events=10 ** 9, causal_memory=False))
     assert not e2.causal.passive_rows
     e2.close(save_snapshot=False)
+
+
+def test_engine_default_passive_fusion_is_safe_and_survives_restart(tmp_path):
+    """CAP2 as an engine default (owner, 2026-12-02): layers use 'safe' passive fusion, also after a restart; the
+    multi-level queries answer over every value. The CausalLayer class default stays 'off'."""
+    assert ASMConfig().causal_passive_fusion == "safe" and CausalLayer().passive_fusion == "off"
+    cfg = ASMConfig(snapshot_every_events=10 ** 9)
+    e = ASMEngine(tmp_path / "a.db", config=cfg)
+    feed(e, 3, rounds=12)
+    assert e.causal.passive_fusion == "safe"
+    p = e.simulate_intervention_dist({"x": 1}, "y", ["x", "y", "z"])
+    assert set(p) == {0, 1} and abs(sum(p.values()) - 1) < 1e-9 and p[1] > 0.6
+    assert e.plan_causal_intervention_dist("y", ["x", "y", "z"], 1)[0] == {"x": 1}
+    e.close()
+    e = ASMEngine(tmp_path / "a.db", config=cfg)
+    assert e.causal.passive_fusion == "safe" and e.simulate_intervention_dist({"x": 1}, "y", ["x", "y", "z"]) == p
+    e.close(save_snapshot=False)

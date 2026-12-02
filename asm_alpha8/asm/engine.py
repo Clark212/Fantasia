@@ -315,7 +315,8 @@ class ASMEngine:
             self.causal_population = PopulationPrior.from_state(saved["population"])
             if "claims" in saved:
                 self.causal_claims = ClaimPrior.from_state(saved["claims"])
-            self.causal = CausalLayer.from_state(saved["layer"], **self._causal_priors())
+            self.causal = CausalLayer.from_state(saved["layer"], passive_fusion=self.cfg.causal_passive_fusion,
+                                                 **self._causal_priors())
         else:
             self.causal = self._new_causal_layer()
         self.evidence_lineage = EvidenceLineageGraph(
@@ -1058,7 +1059,7 @@ class ASMEngine:
                            negligible=self.cfg.causal_negligible, prior_strength=self.cfg.causal_prior_strength,
                            controlled=self.cfg.causal_controlled, mechanism_model=self.cfg.causal_mechanism,
                            interactions=self.cfg.causal_interactions, allocation=self.cfg.causal_allocation,
-                           **self._causal_priors())
+                           passive_fusion=self.cfg.causal_passive_fusion, **self._causal_priors())
 
     def _causal_priors(self) -> dict:
         return {"population": self.causal_population if self.cfg.causal_meta_learning else None,
@@ -1083,6 +1084,15 @@ class ASMEngine:
     def simulate_intervention(self, setting: dict, effect: str, variables: list) -> float:
         """P(effect = 1 | do(setting)) from the causal world model (graph, mechanisms, passive roots)."""
         return self.causal.simulate_do(dict(setting), str(effect), list(variables))
+
+    # CAP1 / CAP2: variables with any number of values.
+    def simulate_intervention_dist(self, setting: dict, effect: str, variables: list) -> dict:
+        """P(effect = v | do(setting)) for each value v of effect (mechanisms per `causal_passive_fusion`)."""
+        return self.causal.simulate_do_dist(dict(setting), str(effect), list(variables))
+
+    def plan_causal_intervention_dist(self, effect: str, variables: list, desired) -> tuple:
+        """(the single-variable setting predicted to make effect == desired most likely, that probability)."""
+        return self.causal.plan_dist(str(effect), list(variables), desired)
 
     # 0.5.2 Counterfactual Reasoning.
     def counterfactual(self, unit: dict, cause: str, value, effect: str, variables: list) -> float:

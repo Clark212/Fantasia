@@ -34,6 +34,7 @@
    - On hailfinder, query error falls from .056 to .039; it beats no effect, the binary stack and correlation.
    - On a confounded mechanism it is safer than pooling.
    - Only 8 distinct hailfinder worlds.
+   - Made the engine default on 2026-12-02 (`ASMConfig.causal_passive_fusion='safe'`), at the owner's request.
 3. **CAP3, imperfect interventions** (`asm_alpha8/CAP3_IMPERFECT_INTERVENTIONS.md`): passed 7/7, with a small effect.
    - `corroborate=True` (opt-in) rejects design edges that lack passive association, and treats their targets as pushed.
    - On insurance, false claims fall from 1.15 to .97 and tv from .137 to .124 (.040 with perfect tools).
