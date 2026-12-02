@@ -6,16 +6,17 @@
 
 **v0.4.0-alpha.7.9 (promoted) · latest step 0.6.1c · 49 of 100 roadmap milestones reached (49%), 9 more lab-reached**
 
-`████████████████████████▒▒▒▒▓░░░░░░░░░░░░░░░░░░░░░` 49%
+`████████████████████████▒▒▒▒▓▓░░░░░░░░░░░░░░░░░░░░` 49%
 
 ![Progress to v1.0.0](progress/progress_to_1.0.0.svg)
 
 - Reached: 49 (0.0.1–0.4.8: up to the last promoted release, v0.4.0-alpha.7.9 (alpha 7.8 delivered 0.4.7 and 0.4.8); alpha 8 = 0.4.9 (project owner); except those listed as open).
 - Lab-reached: 9 (0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.5.6, 0.5.7, 0.5.9, 0.6.0): each passed a pre-registered gate on fresh data, but only in lab worlds ASM's developers designed; by the owner's rule (2026-12-01, release discipline) a milestone counts as reached only after it also passes an independent evaluation on external tasks. Gates: 0.5.0 G50, 0.5.1 G51, 0.5.2 G52, 0.5.3 G53, 0.5.4 G54, 0.5.5 G55, 0.5.6 G56, 0.5.7 G57b, 0.5.8 G58, 0.5.9 G59 (2026-11-29/30), 0.6.0 G60b (2026-11-30); EXT1 (2026-12-01): on the expert network andes only 0.5.2 and 0.5.8 passed their gates and are reached; EXT2 (2026-12-01): 0.5.2 and 0.5.8 replicated on link (reached on two networks); 0.5.0 with the optional-stopping fix still fails on link; EXT3 (2026-12-01): 0.5.0 reached with the learned claim prior (munin and fresh lab worlds); 0.5.8 replicated on munin; 0.5.2 failed on munin and returned to lab-reached.
-- In development: 0.4.9 (open; 1-4 run done (EXT3, EXT4, DEV36, INT1)). Next to promote: **0.6.1 Learning Strategy Selection**.
+- In development: 0.4.9 (0.6.1 not reached, recorded and left open (owner, 2026-12-02); next 0.6.2 Adaptive Learning Rates and Priorities). Next to promote: **0.6.2 Adaptive Learning Rates and Priorities**.
 - Open: 0.3.5, generalization to unseen data is not yet shown (ROADMAP.md).
 - Open: 0.4.9, not promoted: G49 passed; G49b failed on three-door two-step worlds; G49c (2026-11-30) fixed those (.968 of the oracle) but failed one-step replication (A3, 17 of 19); the owner decides.
-- Not started: 40 (everything after 0.4.9).
+- Open: 0.6.1, not reached after three attempts (G61 16/22 child, G61b 20/22 munin, G61c 21/22 hepar2); the owner's decision (2026-12-02): accept and go to 0.6.2. Limit: an off-target push with no visible effect looks like a passive shift.
+- Not started: 39 (everything after 0.4.9).
 - Alpha 8 plan toward M4 — Generalizing Research AI: 0 of 9 targets validated (DEV21–DEV28 each passed held-out gates in a lab (DEV24 and DEV28 also with wrong labels), and DEV30 all of them together; on real bugs, learned knowledge repaired 1 of the 2 needed (DEV29), 0 on 75 fresh bugs once given its own time (DEV31), and 2 of 143 fresh bugs with 2 extra wrong patches (DEV32); the project's own tests as an acceptance check halved the wrong patches on 48 fresh bugs (DEV33 G33-A passed), with 1 learned-only repair; with the check fixed, 0 on 59 fresh bugs (DEV34), and a project's own earlier fixes add none; three family mechanisms are defaults); what exists for each: [ROADMAP.md](ROADMAP.md#release-governance-and-the-alpha-8-plan).
 
 ![Each DEV and its pre-registered gate](progress/dev_history.svg)

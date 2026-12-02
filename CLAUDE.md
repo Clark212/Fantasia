@@ -29,7 +29,8 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **hepar2 (external) and lab:** it beats all six fixed strategies overall, plus clean, shifted and compositional.
   - **The miss:** H3 on hepar2. With off-target tools it is level with the default. A push with no visible effect
     looks like a passive shift; telling them apart needs a third reference (fresh passive records or a second tool).
-  - **Next (the owner's call):** a battery with a third reference and a fourth attempt; or accept and go to 0.6.2.
+  - **The owner's decision (2026-12-02): "B".** 0.6.1 is recorded as not reached and left open (`progress.json`
+    `open`); next is 0.6.2 Adaptive Learning Rates and Priorities.
 - Earlier: **0.6.1 second attempt (G61b, 2026-12-02; the owner's option (a)): 20 of 22, not reached; stopped for the
   owner** (`asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_B.md`; pre-registration
   `benchmarks/preregistration/strategy_hardening_v2_study.md`; records `results/strategy_hardening/heldout_v2_*`,

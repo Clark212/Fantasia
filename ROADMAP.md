@@ -326,6 +326,7 @@ gate G61 not passed (16 of 22), so 0.6.1 is not reached.**
   - It now beats every fixed strategy on hepar2 (external) and lab.
   - The miss: with off-target tools on hepar2 it is only level with the default. A push with no visible effect looks
     exactly like a passive shift, and separating them needs a third reference.
+  - **The owner's decision (2026-12-02):** accept. 0.6.1 stays open (not reached), and the work goes on to 0.6.2.
 Learn how to learn more effectively.
 
 **0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;

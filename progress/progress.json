@@ -6,13 +6,14 @@
     "reached_rule": "up to the last promoted release, v0.4.0-alpha.7.9 (alpha 7.8 delivered 0.4.7 and 0.4.8); alpha 8 = 0.4.9 (project owner); except those listed as open",
     "open": {
       "0.3.5": "generalization to unseen data is not yet shown (ROADMAP.md)",
-      "0.4.9": "not promoted: G49 passed; G49b failed on three-door two-step worlds; G49c (2026-11-30) fixed those (.968 of the oracle) but failed one-step replication (A3, 17 of 19); the owner decides"
+      "0.4.9": "not promoted: G49 passed; G49b failed on three-door two-step worlds; G49c (2026-11-30) fixed those (.968 of the oracle) but failed one-step replication (A3, 17 of 19); the owner decides",
+      "0.6.1": "not reached after three attempts (G61 16/22 child, G61b 20/22 munin, G61c 21/22 hepar2); the owner's decision (2026-12-02): accept and go to 0.6.2. Limit: an off-target push with no visible effect looks like a passive shift"
     },
     "in_progress": [
       "0.4.9"
     ],
-    "in_progress_note": "open; 1-4 run done (EXT3, EXT4, DEV36, INT1)",
-    "next": "0.6.1",
+    "in_progress_note": "0.6.1 not reached, recorded and left open (owner, 2026-12-02); next 0.6.2 Adaptive Learning Rates and Priorities",
+    "next": "0.6.2",
     "promoted_in_progress": [
       "0.5.0",
       "0.5.1",
