@@ -56,7 +56,7 @@
 | external replication | 10 of 11 on hepar2 |
 
 ## Regressions
-- **New code and opt-in arms only.** Full suites after the run:
+- **New code and opt-in arms only.** Full suites after the run: alpha-8 681 passed, 3 skipped; historical 470 passed, 1 skipped.
 
 ## Next step (the owner's call)
 - **(a) A third reference that separates a push from a shift:**
