@@ -60,4 +60,4 @@
   condition, on external data.
 
 ## Regressions
-- **New feature code only.** The strategy tests pass. The full suites run before the next step.
+- **New feature code only.** Full suites after the run: alpha-8 681 passed, 3 skipped; historical 470 passed, 1 skipped.
