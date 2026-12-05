@@ -137,3 +137,38 @@ def test_multi_population_prior_lends_to_related_systems_and_refuses_foreign_one
     foreign.population = prior
     belongs, keep = foreign._borrowing(["x", "y"])
     assert not belongs or "y" in keep
+
+
+def test_analogy_maps_renamed_variables_and_refuses_an_unrelated_system():
+    """0.6.4: a renamed copy of a population's system is mapped back to the right variables and gets a transfer; a
+    system with unrelated behaviour is refused by the calibrated cost (no mapping)."""
+    import random
+    from asm.analogy import map_variables, renamed_layer, transfer_mapping
+    from asm.causal_layer import CausalLayer
+
+    def system(seed, names=("a", "b", "c"), unrelated=False, n_passive=400, n_design=120):
+        rnd, layer = random.Random(seed), CausalLayer(passive_fusion="safe")
+        a_, b_, c_ = names
+        def draw(a=None, b=None):
+            a = rnd.randrange(3) if a is None else a
+            if unrelated:
+                return {a_: a, b_: rnd.randrange(2), c_: rnd.randrange(4)}
+            b = (a % 2 if rnd.random() < 0.9 else rnd.randrange(2)) if b is None else b
+            return {a_: a, b_: b, c_: (a + b) % 4 if rnd.random() < 0.85 else rnd.randrange(4)}
+        for _ in range(n_passive):
+            layer.observe(draw())
+        for i in range(n_design):
+            r = draw(i % 3)
+            layer.observe_design({a_: r[a_]}, {b_: r[b_]})
+            r = draw(rnd.randrange(3), rnd.randrange(2))
+            layer.observe_design({a_: r[a_], b_: r[b_]}, {c_: r[c_]})
+        return layer
+    past = [system(s) for s in range(6)]
+    names = {"a": "Z", "b": "X", "c": "Y"}
+    new = system(50, names=("Z", "X", "Y"), n_passive=150, n_design=30)
+    mapping, _ = map_variables(new, ["X", "Y", "Z"], past, ["a", "b", "c"])
+    assert mapping == {v: k for k, v in names.items()}
+    assert renamed_layer(past[0], names).domain("Y") == past[0].domain("c")
+    assert transfer_mapping(new, ["X", "Y", "Z"], past, ["a", "b", "c"])[0] == mapping
+    odd = system(51, names=("Z", "X", "Y"), unrelated=True, n_passive=150, n_design=30)
+    assert transfer_mapping(odd, ["X", "Y", "Z"], past, ["a", "b", "c"])[0] is None
