@@ -17,7 +17,20 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.6.3 Learning From Few Examples reached (2026-12-02; the owner's "Prior from past systems"): gate G63
+- Latest: **0.6.4 Analogical Transfer (2026-12-05; the owner's "Analogical transfer"): gate G64 not passed (27 of 28);
+  not reached; stopped for the owner** (`asm_alpha8/STAGE6_ANALOGICAL_TRANSFER_0_6_4.md`; pre-registration
+  `benchmarks/preregistration/analogy_study.md`; battery `benchmarks/analogy_battery.py`, `analogy_analyze.py`; records
+  `benchmarks/results/analogy/`).
+  - **The method:** `asm/analogy.py`.
+    - `profile` and `map_variables` (exhaustive, behaviour-based).
+    - `transfer_mapping`: a calibrated refusal; its reference is the same search on earlier systems cut to the
+      target's budget.
+    - `renamed_layer` lends the population through 0.6.3's guarded prior.
+  - **link (external):** 14/14 (related error −.003 to −.004, regret −.017; foreign and wrong mappings ≤ .001).
+  - **Lab:** 13/14. Loose related tv +.0035 [−.0003, .0075] fails (the pre-named risk); the mapping is right less
+    often in loose populations.
+  - **Next (the owner's call):** accept and go to 0.6.5; or a likelihood-ranked mapping and a second attempt.
+- Earlier: **0.6.3 Learning From Few Examples reached (2026-12-02; the owner's "Prior from past systems"): gate G63
   passed (28 of 28) on win95pts (external) and fresh lab worlds** (`asm_alpha8/STAGE6_FEW_EXAMPLES_0_6_3.md`;
   pre-registration `benchmarks/preregistration/few_examples_study.md`; battery `benchmarks/few_examples.py`,
   `few_examples_analyze.py`; records `benchmarks/results/few_examples/`).

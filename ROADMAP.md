@@ -342,6 +342,13 @@ of 28) on win95pts (external) and fresh lab worlds.**
 - **Related and changed systems:** error and regret fall in every condition.
 - **Foreign systems:** the guards hold the cost to ≤ .006.
 - **Next:** 0.6.4 Transfer Learning.
+
+**0.6.4 Analogical Transfer (2026-12-05; `asm_alpha8/STAGE6_ANALOGICAL_TRANSFER_0_6_4.md`): gate G64 not passed (27 of
+28), so 0.6.4 is not reached.**
+- **The method:** ASM maps a renamed, reordered system's variables onto known ones by behaviour, refuses mappings
+  costlier than correct ones are, and transfers through the mapping (`asm/analogy.py`).
+- **link (external):** all 14 criteria pass.
+- **Lab:** the related-system error gain at the loose spread just reaches 0, the risk named in advance.
 Learn how to learn more effectively.
 
 **0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;

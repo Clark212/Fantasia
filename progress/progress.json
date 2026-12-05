@@ -8,12 +8,13 @@
       "0.3.5": "generalization to unseen data is not yet shown (ROADMAP.md)",
       "0.4.9": "not promoted: G49 passed; G49b failed on three-door two-step worlds; G49c (2026-11-30) fixed those (.968 of the oracle) but failed one-step replication (A3, 17 of 19); the owner decides",
       "0.6.1": "not reached after three attempts (G61 16/22 child, G61b 20/22 munin, G61c 21/22 hepar2); the owner's decision (2026-12-02): accept and go to 0.6.2. Limit: an off-target push with no visible effect looks like a passive shift",
-      "0.6.2": "not reached: G62 19 of 22 (2026-12-02); lab 11/11, andes never worse but no gain; the owner's decision (2026-12-02): accept and go to 0.6.3"
+      "0.6.2": "not reached: G62 19 of 22 (2026-12-02); lab 11/11, andes never worse but no gain; the owner's decision (2026-12-02): accept and go to 0.6.3",
+      "0.6.4": "not reached: G64 27 of 28 (2026-12-05); link 14/14, lab loose related tv interval reaches 0; the owner decides"
     },
     "in_progress": [
       "0.4.9"
     ],
-    "in_progress_note": "0.6.3 reached (G63, external win95pts, 2026-12-02); 0.6.1 and 0.6.2 open; next 0.6.4 Transfer Learning",
+    "in_progress_note": "0.6.3 reached; 0.6.1, 0.6.2, 0.6.4 open; stopped for the owner after G64",
     "next": "0.6.4",
     "promoted_in_progress": [
       "0.5.0",
@@ -675,6 +676,20 @@
       "why": "related error -.006 to -.022, regret -.034 to -.093; foreign within .006 of own",
       "promoted": true,
       "report": "asm_alpha8/STAGE6_FEW_EXAMPLES_0_6_3.md"
+    },
+    {
+      "dev": "0.6.4",
+      "date": "2026-12-05",
+      "title": "Analogical Transfer: knowledge to renamed, reordered systems (link external)",
+      "gate": "G64: related gain, foreign/wrong-mapping protection, every condition, on link and lab",
+      "kind": "at_least",
+      "needed": 28,
+      "value_reached": 27,
+      "of": 160,
+      "passed": false,
+      "why": "link 14/14; lab loose related tv +.0035 [-.0003, .0075] (the pre-named risk)",
+      "promoted": false,
+      "report": "asm_alpha8/STAGE6_ANALOGICAL_TRANSFER_0_6_4.md"
     }
   ]
 }

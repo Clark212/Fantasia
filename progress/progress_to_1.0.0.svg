@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="214" viewBox="0 0 920 214" role="img" aria-label="ASM progress to v1.0.0: 50 of 100 roadmap milestones reached, 9 more lab-reached">
 <rect x="0.5" y="0.5" width="919" height="213" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="20.0" y="34.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#1f2328" text-anchor="start">ASM — progress to v1.0.0</text>
-<text x="20.0" y="58.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">v0.4.0-alpha.7.9 (promoted) · latest step 0.6.3 · 50 of 100 roadmap milestones reached (50%), 9 more lab-reached</text>
-<text x="20.0" y="77.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">In development: 0.4.9 (0.6.3 reached (G63, external win95pts, 2026-12-02); 0.6.1 and 0.6.2 open; next 0.6.4 Transfer Learning) · next to promote: 0.6.4 Transfer Learning</text>
+<text x="20.0" y="58.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">v0.4.0-alpha.7.9 (promoted) · latest step 0.6.4 · 50 of 100 roadmap milestones reached (50%), 9 more lab-reached</text>
+<text x="20.0" y="77.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">In development: 0.4.9 (0.6.3 reached; 0.6.1, 0.6.2, 0.6.4 open; stopped for the owner after G64) · next to promote: 0.6.4 Transfer Learning</text>
 <rect x="20.00" y="92" width="6.22" height="30" rx="1.5" fill="#2da44e"><title>0.0.1 Initial Seismic Engine: reached</title></rect>
 <rect x="28.22" y="92" width="6.22" height="30" rx="1.5" fill="#2da44e"><title>0.0.2 Event and Impulse Processing: reached</title></rect>
 <rect x="36.44" y="92" width="6.22" height="30" rx="1.5" fill="#2da44e"><title>0.0.3 Basic Memory System: reached</title></rect>
@@ -78,7 +78,7 @@
 <rect x="549.20" y="92" width="6.22" height="30" rx="1.5" fill="#d4a72c"><title>0.6.1 Learning Strategy Selection: open</title></rect>
 <rect x="557.42" y="92" width="6.22" height="30" rx="1.5" fill="#d4a72c"><title>0.6.2 Adaptive Learning Rates and Priorities: open</title></rect>
 <rect x="565.64" y="92" width="6.22" height="30" rx="1.5" fill="#2da44e"><title>0.6.3 Learning From Few Examples: reached</title></rect>
-<rect x="573.86" y="92" width="6.22" height="30" rx="1.5" fill="#eaeef2" stroke="#1f2328" stroke-width="1.5"><title>0.6.4 Transfer Learning: not started</title></rect>
+<rect x="573.86" y="92" width="6.22" height="30" rx="1.5" fill="#d4a72c" stroke="#1f2328" stroke-width="1.5"><title>0.6.4 Transfer Learning: open</title></rect>
 <rect x="582.08" y="92" width="6.22" height="30" rx="1.5" fill="#eaeef2"><title>0.6.5 Skill Acquisition: not started</title></rect>
 <rect x="590.30" y="92" width="6.22" height="30" rx="1.5" fill="#eaeef2"><title>0.6.6 Knowledge Consolidation: not started</title></rect>
 <rect x="598.52" y="92" width="6.22" height="30" rx="1.5" fill="#eaeef2"><title>0.6.7 Learning Efficiency Optimization: not started</title></rect>
@@ -132,9 +132,9 @@
 <rect x="261" y="168" width="12" height="12" rx="2" fill="#54aeff" stroke="#d0d7de"/>
 <text x="278.0" y="178.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">in progress (0)</text>
 <rect x="392" y="168" width="12" height="12" rx="2" fill="#d4a72c" stroke="#d0d7de"/>
-<text x="409.0" y="178.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">open (4)</text>
+<text x="409.0" y="178.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">open (5)</text>
 <rect x="474" y="168" width="12" height="12" rx="2" fill="#eaeef2" stroke="#d0d7de"/>
-<text x="491.0" y="178.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">not started (37)</text>
+<text x="491.0" y="178.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">not started (36)</text>
 <rect x="612" y="168" width="12" height="12" rx="2" fill="#54aeff" stroke="#1f2328" stroke-width="1.5"/>
 <text x="629.0" y="178.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#1f2328" text-anchor="start">next: 0.6.4</text>
 <text x="20.0" y="202.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#59636e" text-anchor="start">Position on the roadmap, not effort or time: the later stages include open research problems. Counting rule: progress/progress.json.</text>
