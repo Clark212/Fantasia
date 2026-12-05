@@ -478,7 +478,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (683 passed, 3 skipped, 2026-12-02 after 0.6.3; historical 470 passed, 1 skipped; one DEV10 timing test is load-sensitive). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (684 passed, 3 skipped, 2026-12-05 after 0.6.4; historical 470 passed, 1 skipped; one DEV10 timing test is load-sensitive). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:

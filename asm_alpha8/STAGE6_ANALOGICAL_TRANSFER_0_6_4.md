@@ -64,6 +64,10 @@
 | negative transfer | foreign systems, wrong mappings and changed systems: protected (≤ .006) |
 | external replication | link: 14 of 14 |
 
+## Regressions
+- **New module and opt-in use only.**
+- **Full suites after the run:** alpha-8 684 passed, 3 skipped; historical 470 passed, 1 skipped.
+
 ## Limitations
 - **Gains are about half to a quarter of what the true mapping gives.** The behaviour-based mapping is often partly
   wrong, especially with few records and loose populations.
