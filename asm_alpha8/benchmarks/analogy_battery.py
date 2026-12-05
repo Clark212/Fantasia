@@ -9,6 +9,8 @@ Arms, on the same data:
   own          no transfer;
   analogy      `transfer_mapping` (behaviour, not names; calibrated refusal) maps the new variables to the known ones;
                the population is renamed through the mapping and lent by 0.6.3's guarded MultiPopulationPrior;
+  analogy_b    (0.6.4 b) the same, but the mapping is chosen among the 5 cheapest by how well the new system, renamed
+               into the population's names, fits the population's guarded prior;
   true_map     the same with the true mapping (a reference);
   random_map   the same with a random mapping among variables with matching value counts (the guards must refuse).
 Scores: tv and plan regret (CAP1) against the new system's truth; the share of variables mapped correctly.
@@ -48,6 +50,9 @@ def run_population(path: str, base: int, spread_name: str, n_past: int = 10) -> 
     bw = M.lab_world(base) if path == "lab" else M.world(path, base)
     obs = bw["observed"]
     past = [M.learn(system(bw, base, i, spread), base * 1000 + i, passive_fusion="safe") for i in range(n_past)]
+    base_prior = MultiPopulationPrior(passive_guard=True)  # 0.6.4 b: the population in its own names, for ranking
+    for lay in past:
+        base_prior.record(lay, obs)
     rnd = random.Random(f"analogy:{base}")
     new_names = [f"Q{i}" for i in range(len(obs))]
     rnd.shuffle(new_names)
@@ -80,6 +85,7 @@ def run_population(path: str, base: int, spread_name: str, n_past: int = 10) -> 
                 layer = M.learn(w, seed, tool=M.tools(w, seed, rate), passive_w=shifted(w, seed) if env == "shifted" else None,
                                 rounds=rounds, passive_total=100, passive_fusion="safe")
                 est, info = transfer_mapping(layer, nobs, past, obs, seed=seed + rounds)
+                est_b, info_b = transfer_mapping(layer, nobs, past, obs, seed=seed + rounds, prior=base_prior)
                 pool = [o for o in obs]
                 rmap = None
                 for _ in range(50):  # a random mapping that respects value counts
@@ -89,11 +95,14 @@ def run_population(path: str, base: int, spread_name: str, n_past: int = 10) -> 
                         rmap = cand
                         break
                 arms = {}
-                for arm, mapping in (("own", None), ("analogy", est), ("true_map", truth_map), ("random_map", rmap)):
+                for arm, mapping in (("own", None), ("analogy", est), ("analogy_b", est_b), ("true_map", truth_map),
+                                     ("random_map", rmap)):
                     layer.population, layer._fits, layer._graphs = (prior_for(mapping) if mapping else None), {}, {}
                     arms[arm] = {"tv": tv_of(layer, w, true), "regret": round(regret(layer, w, true), 5)}
                     if arm == "analogy":
                         arms[arm].update(transferred=est is not None, **info)
+                    if arm == "analogy_b":
+                        arms[arm].update(transferred=est_b is not None, **info_b)
                     if mapping:
                         arms[arm]["correct"] = round(sum(mapping[t] == truth_map[t] for t in nobs) / len(nobs), 3)
                         arms[arm]["borrowed"] = layer._borrowing(nobs)[0]

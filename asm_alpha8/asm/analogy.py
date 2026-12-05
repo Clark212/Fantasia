@@ -58,26 +58,43 @@ def profile(layers: list, variables: list[str]) -> tuple[dict, dict]:
 
 
 def map_variables(target: CausalLayer, t_vars: list[str], source_layers: list, s_vars: list[str],
-                  with_runner_up: bool = False) -> tuple:
+                  with_runner_up: bool = False, top: int = 1):
     """(the cheapest one-to-one mapping target variable -> source variable among those with at least as many values,
     its cost), or (None, inf) when no such mapping exists. Cost = sum of total-variation distances between mapped value
-    distributions + sum over pairs of |mutual information difference|."""
+    distributions + sum over pairs of |mutual information difference|. With top > 1: the `top` cheapest
+    [(mapping, cost)], cheapest first."""
     tm, tmi = profile([target], t_vars)
     sm, smi = profile(source_layers, s_vars)
     t_k = {t: len(target.domain(t)) for t in t_vars}
     s_k = {s: max(len(lay.domain(s)) for lay in source_layers) for s in s_vars}
-    best, cost, second = None, math.inf, math.inf
+    ranked = []
     for perm in itertools.permutations(s_vars, len(t_vars)):
         if any(t_k[t] > s_k[s] for t, s in zip(t_vars, perm)):  # a few records may not show every value yet
             continue
         c = sum(0.5 * sum(abs(tm[t].get(a, 0) - sm[s].get(a, 0)) for a in set(tm[t]) | set(sm[s])) for t, s in zip(t_vars, perm))
         mapping = dict(zip(t_vars, perm))
         c += sum(abs(tmi[(a, b)] - smi[(mapping[a], mapping[b])]) for a, b in itertools.combinations(t_vars, 2))
-        if c < cost:
-            best, cost, second = mapping, c, cost
-        elif c < second:
-            second = c
+        ranked.append((c, mapping))
+    ranked.sort(key=lambda x: x[0])
+    if top > 1:
+        return [(m, c) for c, m in ranked[:top]]
+    best, cost = (ranked[0][1], ranked[0][0]) if ranked else (None, math.inf)
+    second = ranked[1][0] if len(ranked) > 1 else math.inf
     return (best, cost, second) if with_runner_up else (best, cost)
+
+
+def surprise(prior, layer: CausalLayer, variables: list[str]) -> float:
+    """Total surprise of the layer's design records under the prior's pooled cells (parents from its consensus graph):
+    the sum of -log P(recorded value) (0.6.4 b; development only)."""
+    edges, total = prior.consensus(variables), 0.0
+    for v in variables:
+        parents, dom = sorted(a for a, b in edges if b == v), layer.domain(v)
+        for st, val in layer._rows(v):
+            if all(p in st for p in parents):
+                pop = prior.cell_dist(v, parents, tuple(st[p] for p in parents), dom)
+                if pop is not None:
+                    total -= math.log(max(pop[0].get(val, 0.0), 1e-6))
+    return total
 
 
 def _subsample(layer: CausalLayer, n_passive: int, n_design: int, rnd) -> CausalLayer:
@@ -90,13 +107,22 @@ def _subsample(layer: CausalLayer, n_passive: int, n_design: int, rnd) -> Causal
     return CausalLayer.from_state(st)
 
 
-def transfer_mapping(target: CausalLayer, t_vars: list[str], source_layers: list, s_vars: list[str], seed: int = 0):
+def transfer_mapping(target: CausalLayer, t_vars: list[str], source_layers: list, s_vars: list[str], seed: int = 0,
+                     prior=None, top: int = 5):
     """(mapping or None, details). The cheapest mapping is used only if its cost is no worse than what a correct
     mapping costs in this population at the target's budget: each earlier system, cut to the target's record counts,
     is mapped against the others by the same search (so the search's own selection is in the reference too). A
-    target no earlier system's cost reaches is not taken to be an analogue, and nothing is transferred."""
+    target no earlier system's cost reaches is not taken to be an analogue, and nothing is transferred.
+    0.6.4 b: with `prior` (a MultiPopulationPrior of the source layers, in their names), the mapping is chosen among
+    the `top` cheapest as the one under which the target, renamed into the source's names, is least surprising to the
+    prior (`surprise`), not by cost alone; ties go to the cheaper mapping."""
     import random
-    mapping, cost = map_variables(target, t_vars, source_layers, s_vars)
+    if prior is None:
+        mapping, cost = map_variables(target, t_vars, source_layers, s_vars)
+    else:
+        ranked = map_variables(target, t_vars, source_layers, s_vars, top=top)
+        fit = [(-surprise(prior, renamed_layer(target, m), list(s_vars)), -c, m, c) for m, c in ranked]
+        mapping, cost = (max(fit, key=lambda f: f[:2])[2:] if fit else (None, math.inf))
     if mapping is None or len(source_layers) < 2:
         return None, {"cost": cost, "reference": None}
     rnd = random.Random(seed)
