@@ -623,8 +623,8 @@ class CausalLayer:
             return self._transferred(v, parents)(config)
         fit = self._fit(v, parents) if self._rows(v) or self._bias_prior(v, parents) is not None else None
         own = fit(config) if fit else self._dist(self.marginal[v])[0].get(1, 0.5)
-        if self.population is None or not self.population.tasks:
-            return own
+        if self.population is None or not self.population.tasks or not hasattr(self.population, "cell"):
+            return own  # (0.6.5: a multi-level prior serves mechanism_dist, not this binary path)
         variables = sorted(set(self.marginal) | set(self.design_rows))
         belongs, keep = self._borrowing(variables)
         cfg = tuple(config.get(p) for p in parents)
@@ -649,6 +649,8 @@ class CausalLayer:
         """0.6.0: (does this system belong to the learned population?, the variables that keep their own estimate)."""
         if not self.population.tasks:
             return False, set(variables)
+        if not hasattr(self.population, "cell_dist") and any(set(self.domain(v)) - {0, 1} for v in variables):
+            return False, set(variables)  # 0.6.5 fix: the binary PopulationPrior cannot pool values beyond 0 and 1
         key = ("population", tuple(variables), self.population.tasks, sum(self.design_n.values()))
         if key not in self._fits:
             p_task, p_var = self.population.misfit(self, variables)

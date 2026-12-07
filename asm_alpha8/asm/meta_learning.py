@@ -230,9 +230,24 @@ class MultiPopulationPrior:
         return len(self.layers)
 
     def record(self, layer, variables: list[str]) -> None:
+        if getattr(layer, "population", None) is not None:  # 0.6.5: a detached copy (as PopulationPrior.record)
+            from .causal_layer import CausalLayer
+            layer = CausalLayer.from_state(layer.state())
         layer.causal_graph(list(variables))
         self.layers.append(layer)
         self._cache = {}
+
+    def state(self) -> dict:
+        """0.6.5: the population as JSON-ready data, for the engine's memory."""
+        return {"alpha": self.alpha, "guards": self.guards, "passive_guard": self.passive_guard,
+                "layers": [layer.state() for layer in self.layers]}
+
+    @classmethod
+    def from_state(cls, state: dict):
+        from .causal_layer import CausalLayer
+        prior = cls(state["alpha"], state["guards"], state["passive_guard"])
+        prior.layers = [CausalLayer.from_state(s) for s in state["layers"]]
+        return prior
 
     def consensus(self, variables: list[str]) -> set:
         key = ("graph", tuple(variables))

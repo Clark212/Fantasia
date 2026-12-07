@@ -45,7 +45,7 @@ from .procedure_cortex import ProcedureCortex
 from .proposal_contract import validate_proposal
 from .evidence_dependency import EvidenceDependencyModel
 from .causal_layer import CausalLayer
-from .meta_learning import ClaimPrior, PopulationPrior
+from .meta_learning import ClaimPrior, MultiPopulationPrior, PopulationPrior
 
 
 class ASMEngine:
@@ -310,13 +310,16 @@ class ASMEngine:
         )
         self.causal_population = PopulationPrior(bias_prior=self.cfg.causal_meta_passive_bias)  # 0.6.0: finished related systems
         self.causal_claims = ClaimPrior(self.cfg.causal_claim_q)  # EXT3: how rare and how large effects were
+        self.causal_multi = MultiPopulationPrior(passive_guard=True)  # 0.6.5: finished systems, any number of values
         saved = self.memory.get_kv(self.CAUSAL_KEY) if self.cfg.causal_memory else None
         if saved:  # INT1: causal knowledge restored from the engine's memory
             self.causal_population = PopulationPrior.from_state(saved["population"])
             if "claims" in saved:
                 self.causal_claims = ClaimPrior.from_state(saved["claims"])
+            if "multi" in saved:
+                self.causal_multi = MultiPopulationPrior.from_state(saved["multi"])
             self.causal = CausalLayer.from_state(saved["layer"], passive_fusion=self.cfg.causal_passive_fusion,
-                                                 **self._causal_priors())
+                                                 design_priority=self.cfg.causal_design_priority, **self._causal_priors())
         else:
             self.causal = self._new_causal_layer()
         self.evidence_lineage = EvidenceLineageGraph(
@@ -1059,10 +1062,12 @@ class ASMEngine:
                            negligible=self.cfg.causal_negligible, prior_strength=self.cfg.causal_prior_strength,
                            controlled=self.cfg.causal_controlled, mechanism_model=self.cfg.causal_mechanism,
                            interactions=self.cfg.causal_interactions, allocation=self.cfg.causal_allocation,
-                           passive_fusion=self.cfg.causal_passive_fusion, **self._causal_priors())
+                           passive_fusion=self.cfg.causal_passive_fusion,
+                           design_priority=self.cfg.causal_design_priority, **self._causal_priors())
 
     def _causal_priors(self) -> dict:
-        return {"population": self.causal_population if self.cfg.causal_meta_learning else None,
+        population = self.causal_population if self.cfg.causal_meta_learning else None
+        return {"population": self.causal_multi if self.cfg.causal_multi_prior else population,
                 "claim_prior": self.causal_claims if self.cfg.causal_claim_prior else None}
 
     # 0.6.0 Meta-Learning Foundation.
@@ -1073,6 +1078,8 @@ class ASMEngine:
             self.causal_population.record(self.causal, list(variables))
         if self.cfg.causal_claim_prior and self.causal.do:
             self.causal_claims.record(self.causal, list(variables))
+        if self.cfg.causal_multi_prior:  # 0.6.5
+            self.causal_multi.record(self.causal, list(variables))
         self.causal = self._new_causal_layer()
 
     # 0.5.6 Causal Generalization.
@@ -2658,7 +2665,7 @@ class ASMEngine:
         )
         if self.cfg.causal_memory:  # INT1
             self.memory.set_kv(self.CAUSAL_KEY, {"layer": self.causal.state(), "population": self.causal_population.state(),
-                                                 "claims": self.causal_claims.state()})
+                                                 "claims": self.causal_claims.state(), "multi": self.causal_multi.state()})
 
     def _load_snapshot(self) -> None:
         payload = self.memory.get_kv(self.SNAPSHOT_KEY)

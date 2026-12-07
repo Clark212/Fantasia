@@ -75,3 +75,25 @@ def test_engine_default_passive_fusion_is_safe_and_survives_restart(tmp_path):
     e = ASMEngine(tmp_path / "a.db", config=cfg)
     assert e.causal.passive_fusion == "safe" and e.simulate_intervention_dist({"x": 1}, "y", ["x", "y", "z"]) == p
     e.close(save_snapshot=False)
+
+
+def test_engine_defaults_survive_multi_valued_data(tmp_path):
+    """0.6.5 fix: with today's defaults (the binary PopulationPrior on), systems whose variables have three values must
+    not crash the prior's pooling; the binary prior simply lends nothing to them."""
+    cfg = ASMConfig(snapshot_every_events=10 ** 9)
+    e = ASMEngine(tmp_path / "m.db", config=cfg)
+    rnd = random.Random(5)
+    for _ in range(2):
+        for _ in range(200):
+            x = rnd.randrange(3)
+            e.observe_variables({"x": x, "y": x if rnd.random() < 0.8 else rnd.randrange(3)})
+        for i in range(120):
+            x = i % 3
+            e.observe_design({"x": x}, {"y": x if rnd.random() < 0.8 else rnd.randrange(3)})
+        e.new_causal_system(["x", "y"])
+    for _ in range(50):
+        x = rnd.randrange(3)
+        e.observe_variables({"x": x, "y": x})
+    p = e.simulate_intervention_dist({"x": 2}, "y", ["x", "y"])
+    assert abs(sum(p.values()) - 1) < 1e-9 and e.causal._borrowing(["x", "y"])[0] is False
+    e.close(save_snapshot=False)
