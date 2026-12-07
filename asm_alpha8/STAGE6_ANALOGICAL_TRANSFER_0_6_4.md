@@ -78,3 +78,14 @@
 - **(a) Accept 0.6.4 as not reached** (27/28, the miss pre-named) and go to 0.6.5.
 - **(b) A second attempt** with a better mapping for loose populations. For example, rank the few best mappings by
   how well the system fits the renamed population (likelihood), not by profile distance alone. Then a fresh run.
+
+## The second attempt and the owner's decision (2026-12-07)
+- **The owner chose "B" (a second attempt):** rank the 5 cheapest mappings by how well the new system fits the
+  population (`transfer_mapping(prior=...)`, arm `analogy_b`; development only,
+  `benchmarks/results/analogy/development_b/`).
+  - **By the guard's p-value:** worse. Mappings were right less often.
+  - **By total surprise:** better on 6 of 8 seen sets. But the criterion G64 missed (lab loose) was unchanged
+    (+.0028, lower bound −.0007), and the foreign cost on alarm loose went beyond the −.02 margin.
+- **No held-out data was used.** The owner's decision: "Accept, go to 0.6.5".
+- **0.6.4 stays open and not reached.** The limit is a weak mapping signal when systems differ a lot and many
+  variables look alike (four 3-value variables in lab worlds).

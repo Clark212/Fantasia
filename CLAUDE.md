@@ -29,7 +29,10 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **link (external):** 14/14 (related error −.003 to −.004, regret −.017; foreign and wrong mappings ≤ .001).
   - **Lab:** 13/14. Loose related tv +.0035 [−.0003, .0075] fails (the pre-named risk); the mapping is right less
     often in loose populations.
-  - **Next (the owner's call):** accept and go to 0.6.5; or a likelihood-ranked mapping and a second attempt.
+  - **The second attempt ("B", development only):** ranking the 5 cheapest mappings (by the p-value: worse; by total
+    surprise, `analogy.surprise`: better on 6 of 8 seen sets, but lab loose unchanged and alarm loose foreign beyond
+    the margin; `results/analogy/development_b/`). No held-out data was used.
+  - **The owner's decision (2026-12-07):** "Accept, go to 0.6.5". 0.6.4 is recorded as not reached and left open.
 - Earlier: **0.6.3 Learning From Few Examples reached (2026-12-02; the owner's "Prior from past systems"): gate G63
   passed (28 of 28) on win95pts (external) and fresh lab worlds** (`asm_alpha8/STAGE6_FEW_EXAMPLES_0_6_3.md`;
   pre-registration `benchmarks/preregistration/few_examples_study.md`; battery `benchmarks/few_examples.py`,

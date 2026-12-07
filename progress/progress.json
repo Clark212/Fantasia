@@ -9,13 +9,13 @@
       "0.4.9": "not promoted: G49 passed; G49b failed on three-door two-step worlds; G49c (2026-11-30) fixed those (.968 of the oracle) but failed one-step replication (A3, 17 of 19); the owner decides",
       "0.6.1": "not reached after three attempts (G61 16/22 child, G61b 20/22 munin, G61c 21/22 hepar2); the owner's decision (2026-12-02): accept and go to 0.6.2. Limit: an off-target push with no visible effect looks like a passive shift",
       "0.6.2": "not reached: G62 19 of 22 (2026-12-02); lab 11/11, andes never worse but no gain; the owner's decision (2026-12-02): accept and go to 0.6.3",
-      "0.6.4": "not reached: G64 27 of 28 (2026-12-05); link 14/14, lab loose related tv interval reaches 0; the owner decides"
+      "0.6.4": "not reached: G64 27 of 28 (2026-12-05; link 14/14, lab loose related tv interval reaches 0); a second attempt (ranked mappings) did not fix it in development; the owner's decision (2026-12-07): accept and go to 0.6.5"
     },
     "in_progress": [
       "0.4.9"
     ],
-    "in_progress_note": "0.6.3 reached; 0.6.1, 0.6.2, 0.6.4 open; stopped for the owner after G64",
-    "next": "0.6.4",
+    "in_progress_note": "0.6.3 reached; 0.6.1, 0.6.2, 0.6.4 open (owner's decisions); next 0.6.5 (0.6.5-0.6.8: validate generalization across increasingly complex learning capabilities)",
+    "next": "0.6.5",
     "promoted_in_progress": [
       "0.5.0",
       "0.5.1",

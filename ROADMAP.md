@@ -349,6 +349,8 @@ of 28) on win95pts (external) and fresh lab worlds.**
   costlier than correct ones are, and transfers through the mapping (`asm/analogy.py`).
 - **link (external):** all 14 criteria pass.
 - **Lab:** the related-system error gain at the loose spread just reaches 0, the risk named in advance.
+- **A second attempt** (ranked mappings) did not fix it in development. The owner's decision (2026-12-07): accept;
+  0.6.4 stays open, and the work goes on to 0.6.5.
 Learn how to learn more effectively.
 
 **0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;
