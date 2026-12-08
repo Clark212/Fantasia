@@ -26,6 +26,10 @@ class ConsolidationGate:
 
     The social probe is advisory, never authoritative. Structured cognition
     (beliefs, drives, relations, self outcomes) always wins and is persisted.
+    With `consolidation_social_authority='advisory'` (the default) the neural probe
+    cannot drop a memory on its own: a high social probability counts only for
+    short text (at most `consolidation_uncertain_token_limit` tokens), where the
+    native rules agree that it may be small talk. 'veto' is the old behaviour.
     """
     def __init__(self, config):
         self.cfg=config
@@ -45,7 +49,9 @@ class ConsolidationGate:
             return ConsolidationDecision(True,"persistent","training",social_probability,structured)
         if structured:
             return ConsolidationDecision(True,"persistent","structured_cognitive_event",social_probability,True)
-        if social_probability >= float(self.cfg.consolidation_social_threshold):
+        native_short = token_count <= int(self.cfg.consolidation_uncertain_token_limit)
+        veto = getattr(self.cfg, "consolidation_social_authority", "advisory") == "veto"
+        if social_probability >= float(self.cfg.consolidation_social_threshold) and (veto or native_short):
             return ConsolidationDecision(False,"transient","high_confidence_social",social_probability,False)
         if "?" in text:
             return ConsolidationDecision(False,"transient","unstructured_question",social_probability,False)

@@ -97,10 +97,12 @@ class LocalRecurrentTransitionMechanism:
         abstraction_exception_limit: int = 512,
         sparse_backoff: bool = False,
         backoff_consistency: bool = False,
+        neural_vote: bool = True,
     ):
         if torch is None:
             raise RuntimeError("PyTorch is required for recurrent transition mechanisms")
         self.mechanism_type = str(mechanism_type)
+        self.neural_vote = bool(neural_vote)  # False: native counts replace the network's guess (native benchmark)
         self.input_dim = int(input_dim)
         self.hidden_dim = int(hidden_dim)
         self.max_outcomes = int(max_outcomes)
@@ -1093,6 +1095,24 @@ class LocalRecurrentTransitionMechanism:
         self.outcome_support[slot] = 0
         return slot
 
+    def _native_vote(self, state, action, neighborhood, dt) -> tuple[int, float]:
+        """(slot, probability) from counts alone: the input's own outcomes, else the most specific recorded projection,
+        else the most frequent outcome overall (the native counterpart of the network's guess)."""
+        dist, _, _ = self._conditional_distribution(self._input_signature(state, action, neighborhood, dt), top_k=1,
+                                                    min_support=1)
+        if not dist:
+            dist, _, _ = self._backoff_distribution(state, action, neighborhood, dt, top_k=1, required=1)
+        if dist:
+            return int(dist[0][0]), float(dist[0][1])
+        total: dict[int, int] = {}
+        for counts in self.conditional_outcome_support.values():
+            for k, v in counts.items():
+                total[int(k)] = total.get(int(k), 0) + int(v)
+        if not total:
+            return 0, 0.0
+        slot, n = max(total.items(), key=lambda kv: (kv[1], -kv[0]))
+        return slot, n / (sum(total.values()) + 1.0)
+
     def predict(
         self,
         *,
@@ -1115,6 +1135,8 @@ class LocalRecurrentTransitionMechanism:
             probs = torch.softmax(logits[0, :active], dim=0)
             slot = int(torch.argmax(probs).item())
             raw_conf = float(probs[slot].item())
+        if not self.neural_vote:
+            slot, raw_conf = self._native_vote(state, action, neighborhood, dt)
         visible_signature = self._input_signature(state, action, neighborhood, dt)
         consolidated_slot, consolidated_conf, _ = self._query_consolidation(visible_signature)
         if consolidated_slot is not None and 0 <= consolidated_slot < len(self.outcome_to_slot):
@@ -1215,6 +1237,8 @@ class LocalRecurrentTransitionMechanism:
             probs = torch.softmax(logits[0, :active], dim=0)
             slot = int(torch.argmax(probs).item())
             raw_conf = float(probs[slot].item())
+        if not self.neural_vote:
+            slot, raw_conf = self._native_vote(state, action, neighborhood, dt)
 
         visible_signature = self._input_signature(state, action, neighborhood, dt)
         consolidated_slot, consolidated_conf, _ = self._query_consolidation(

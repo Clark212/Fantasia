@@ -1,7 +1,8 @@
 import io
 import unittest
 from array import array
-import torch
+import pytest
+torch = pytest.importorskip("torch")  # PyTorch is optional for ASM
 from asm import __version__
 from asm.transition_mechanism import LocalRecurrentTransitionMechanism
 

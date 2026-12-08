@@ -92,7 +92,7 @@ class TestASM020Alpha2(unittest.TestCase):
         import sys
         import types
         from unittest.mock import patch
-        import torch
+        import pytest; torch = pytest.importorskip("torch")
         from asm.rwkv7_core import RWKV7LanguageCore
         from asm.encoder import ConceptEncoder
 

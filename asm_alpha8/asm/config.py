@@ -162,6 +162,9 @@ class ASMConfig:
     consolidation_short_token_limit: int = 3
     consolidation_uncertain_intent_threshold: float = 0.62
     consolidation_uncertain_token_limit: int = 5
+    # 'advisory': the neural social probe drops only short text the native rules also treat as small talk;
+    # 'veto': the probe alone decides (behaviour before 2026-12-08).
+    consolidation_social_authority: str = "advisory"
     semantic_memory_enabled: bool = True
     semantic_memory_weight: float = 0.62
     semantic_memory_min_similarity: float = 0.55

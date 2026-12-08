@@ -42,7 +42,7 @@ class Alpha8ConsolidationTests(unittest.TestCase):
                 m.observe(entity_id=f'e{i}_{r}', state=state, action='go', after_state=out)
         # Force neural head toward the wrong class; exact consolidation should
         # still retrieve the stable visible mapping after replay pressure begins.
-        import torch
+        import pytest; torch = pytest.importorskip("torch")
         with torch.no_grad():
             m.net.head.weight.zero_(); m.net.head.bias.zero_(); m.net.head.bias[1]=20.0
         p=m.predict(entity_id='fresh', state={'kind':'u','mode':0}, action='go')
