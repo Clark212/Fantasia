@@ -1,0 +1,391 @@
+{
+ "sachs": {
+  "populations": 80,
+  "criteria": {
+   "I1 tight related tv": {
+    "diff": 0.0063,
+    "lo": 0.0047,
+    "hi": 0.008,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I2 tight related regret": {
+    "diff": 0.0146,
+    "lo": 0.0071,
+    "hi": 0.023,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I3 tight changed tv non-inferior": {
+    "diff": 0.0058,
+    "lo": 0.0036,
+    "hi": 0.0081,
+    "margin": 0.01,
+    "passed": true
+   },
+   "I4 tight foreign tv non-inferior": {
+    "diff": -0.0018,
+    "lo": -0.0038,
+    "hi": -0.0005,
+    "margin": 0.02,
+    "passed": true
+   },
+   "I5 tight related tv vs no memory": {
+    "diff": 0.0063,
+    "lo": 0.0047,
+    "hi": 0.008,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I1 loose related tv": {
+    "diff": 0.0047,
+    "lo": 0.003,
+    "hi": 0.0065,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I2 loose related regret": {
+    "diff": 0.015,
+    "lo": 0.008,
+    "hi": 0.0229,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I3 loose changed tv non-inferior": {
+    "diff": 0.0042,
+    "lo": 0.0025,
+    "hi": 0.0061,
+    "margin": 0.01,
+    "passed": true
+   },
+   "I4 loose foreign tv non-inferior": {
+    "diff": -0.0023,
+    "lo": -0.0038,
+    "hi": -0.0009,
+    "margin": 0.02,
+    "passed": true
+   },
+   "I5 loose related tv vs no memory": {
+    "diff": 0.0047,
+    "lo": 0.003,
+    "hi": 0.0065,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I6 related tv same,0.0 non-inferior": {
+    "diff": 0.0055,
+    "lo": 0.0041,
+    "hi": 0.0069,
+    "margin": 0.005,
+    "passed": true
+   },
+   "I6 related tv same,0.5 non-inferior": {
+    "diff": 0.0049,
+    "lo": 0.0035,
+    "hi": 0.0062,
+    "margin": 0.005,
+    "passed": true
+   },
+   "I6 related tv shifted,0.0 non-inferior": {
+    "diff": 0.0061,
+    "lo": 0.0046,
+    "hi": 0.0079,
+    "margin": 0.005,
+    "passed": true
+   },
+   "I6 related tv shifted,0.5 non-inferior": {
+    "diff": 0.0056,
+    "lo": 0.0041,
+    "hi": 0.0072,
+    "margin": 0.005,
+    "passed": true
+   }
+  },
+  "means": {
+   "tight": {
+    "related": {
+     "default": {
+      "tv": 0.1189,
+      "regret": 0.1073
+     },
+     "integrated": {
+      "tv": 0.1126,
+      "regret": 0.0928
+     },
+     "no_memory": {
+      "tv": 0.1189,
+      "regret": 0.1073
+     }
+    },
+    "changed": {
+     "default": {
+      "tv": 0.1177,
+      "regret": 0.119
+     },
+     "integrated": {
+      "tv": 0.1119,
+      "regret": 0.1006
+     },
+     "no_memory": {
+      "tv": 0.1177,
+      "regret": 0.119
+     }
+    },
+    "foreign": {
+     "default": {
+      "tv": 0.1177,
+      "regret": 0.1
+     },
+     "integrated": {
+      "tv": 0.1195,
+      "regret": 0.1047
+     },
+     "no_memory": {
+      "tv": 0.1177,
+      "regret": 0.1
+     }
+    }
+   },
+   "loose": {
+    "related": {
+     "default": {
+      "tv": 0.1031,
+      "regret": 0.0868
+     },
+     "integrated": {
+      "tv": 0.0984,
+      "regret": 0.0718
+     },
+     "no_memory": {
+      "tv": 0.1031,
+      "regret": 0.0868
+     }
+    },
+    "changed": {
+     "default": {
+      "tv": 0.1029,
+      "regret": 0.0971
+     },
+     "integrated": {
+      "tv": 0.0987,
+      "regret": 0.0816
+     },
+     "no_memory": {
+      "tv": 0.1029,
+      "regret": 0.0971
+     }
+    },
+    "foreign": {
+     "default": {
+      "tv": 0.1177,
+      "regret": 0.1
+     },
+     "integrated": {
+      "tv": 0.12,
+      "regret": 0.0999
+     },
+     "no_memory": {
+      "tv": 0.1177,
+      "regret": 0.1
+     }
+    }
+   }
+  }
+ },
+ "lab": {
+  "populations": 80,
+  "criteria": {
+   "I1 tight related tv": {
+    "diff": 0.0097,
+    "lo": 0.0073,
+    "hi": 0.0122,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I2 tight related regret": {
+    "diff": 0.0224,
+    "lo": 0.0096,
+    "hi": 0.038,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I3 tight changed tv non-inferior": {
+    "diff": 0.0055,
+    "lo": 0.0031,
+    "hi": 0.0081,
+    "margin": 0.01,
+    "passed": true
+   },
+   "I4 tight foreign tv non-inferior": {
+    "diff": -0.0016,
+    "lo": -0.0034,
+    "hi": -0.0002,
+    "margin": 0.02,
+    "passed": true
+   },
+   "I5 tight related tv vs no memory": {
+    "diff": 0.0097,
+    "lo": 0.0073,
+    "hi": 0.0122,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I1 loose related tv": {
+    "diff": 0.006,
+    "lo": 0.004,
+    "hi": 0.0082,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I2 loose related regret": {
+    "diff": 0.0228,
+    "lo": 0.0099,
+    "hi": 0.0374,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I3 loose changed tv non-inferior": {
+    "diff": 0.0036,
+    "lo": 0.001,
+    "hi": 0.0063,
+    "margin": 0.01,
+    "passed": true
+   },
+   "I4 loose foreign tv non-inferior": {
+    "diff": -0.0022,
+    "lo": -0.0041,
+    "hi": -0.0005,
+    "margin": 0.02,
+    "passed": true
+   },
+   "I5 loose related tv vs no memory": {
+    "diff": 0.006,
+    "lo": 0.004,
+    "hi": 0.0082,
+    "margin": 0.0,
+    "passed": true
+   },
+   "I6 related tv same,0.0 non-inferior": {
+    "diff": 0.0095,
+    "lo": 0.0073,
+    "hi": 0.0116,
+    "margin": 0.005,
+    "passed": true
+   },
+   "I6 related tv same,0.5 non-inferior": {
+    "diff": 0.0065,
+    "lo": 0.0047,
+    "hi": 0.0083,
+    "margin": 0.005,
+    "passed": true
+   },
+   "I6 related tv shifted,0.0 non-inferior": {
+    "diff": 0.0084,
+    "lo": 0.0062,
+    "hi": 0.0106,
+    "margin": 0.005,
+    "passed": true
+   },
+   "I6 related tv shifted,0.5 non-inferior": {
+    "diff": 0.0071,
+    "lo": 0.0051,
+    "hi": 0.0092,
+    "margin": 0.005,
+    "passed": true
+   }
+  },
+  "means": {
+   "tight": {
+    "related": {
+     "default": {
+      "tv": 0.1415,
+      "regret": 0.1201
+     },
+     "integrated": {
+      "tv": 0.1318,
+      "regret": 0.0978
+     },
+     "no_memory": {
+      "tv": 0.1415,
+      "regret": 0.1201
+     }
+    },
+    "changed": {
+     "default": {
+      "tv": 0.1418,
+      "regret": 0.1129
+     },
+     "integrated": {
+      "tv": 0.1363,
+      "regret": 0.1082
+     },
+     "no_memory": {
+      "tv": 0.1418,
+      "regret": 0.1129
+     }
+    },
+    "foreign": {
+     "default": {
+      "tv": 0.1265,
+      "regret": 0.0817
+     },
+     "integrated": {
+      "tv": 0.1281,
+      "regret": 0.0829
+     },
+     "no_memory": {
+      "tv": 0.1265,
+      "regret": 0.0817
+     }
+    }
+   },
+   "loose": {
+    "related": {
+     "default": {
+      "tv": 0.1168,
+      "regret": 0.0842
+     },
+     "integrated": {
+      "tv": 0.1108,
+      "regret": 0.0615
+     },
+     "no_memory": {
+      "tv": 0.1168,
+      "regret": 0.0842
+     }
+    },
+    "changed": {
+     "default": {
+      "tv": 0.1233,
+      "regret": 0.0959
+     },
+     "integrated": {
+      "tv": 0.1197,
+      "regret": 0.081
+     },
+     "no_memory": {
+      "tv": 0.1233,
+      "regret": 0.0959
+     }
+    },
+    "foreign": {
+     "default": {
+      "tv": 0.1265,
+      "regret": 0.0817
+     },
+     "integrated": {
+      "tv": 0.1288,
+      "regret": 0.0795
+     },
+     "no_memory": {
+      "tv": 0.1265,
+      "regret": 0.0817
+     }
+    }
+   }
+  }
+ },
+ "passed": true,
+ "criteria_passed": 28,
+ "criteria": 28
+}

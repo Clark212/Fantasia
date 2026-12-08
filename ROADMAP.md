@@ -351,6 +351,16 @@ of 28) on win95pts (external) and fresh lab worlds.**
 - **Lab:** the related-system error gain at the loose spread just reaches 0, the risk named in advance.
 - **A second attempt** (ranked mappings) did not fix it in development. The owner's decision (2026-12-07): accept;
   0.6.4 stays open, and the work goes on to 0.6.5.
+
+**0.6.5 reached (2026-12-07; gate G65 passed, 28 of 28, with sachs external;
+`asm_alpha8/STAGE6_INTEGRATED_LEARNER_0_6_5.md`):**
+- **The method:** ASM's engine runs the Stage 6 abilities together (the owner's "Integrated stack"). It has the prior
+  from past systems (`causal_multi_prior`), kept in memory across restarts, plus safe passive data and the value
+  priority.
+- **Related and changed systems:** error and regret fall in every condition on sachs and fresh lab worlds.
+- **Foreign systems:** they cost .002, inside the .02 margin.
+- **What carries the gain:** the prior surviving restarts. The value priority never acted at these budgets.
+- **Next:** 0.6.6 (the owner's call).
 Learn how to learn more effectively.
 
 **0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;

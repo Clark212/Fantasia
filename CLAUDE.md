@@ -17,7 +17,22 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.6.4 Analogical Transfer (2026-12-05; the owner's "Analogical transfer"): gate G64 not passed (27 of 28);
+- Latest: **0.6.5 Integrated Stage 6 learner reached (2026-12-07; the owner's "Integrated stack"): gate G65 passed
+  (28 of 28) on sachs (external) and lab bases 9000-9039** (`asm_alpha8/STAGE6_INTEGRATED_LEARNER_0_6_5.md`;
+  pre-registration `benchmarks/preregistration/integrated_study.md`; battery `benchmarks/integrated_battery.py`,
+  `integrated_analyze.py`; records `benchmarks/results/integrated/`).
+  - **The method:** the engine itself (`ASMConfig.causal_multi_prior=True`, `causal_design_priority='value'`, opt-in).
+    0.6.3's prior is saved in causal memory under `"multi"`, and each system is closed and reopened.
+  - **A fix:** `_borrowing` no longer lets the binary `PopulationPrior` pool multi-valued data, which crashed it.
+  - **The result:** related tv −.005 to −.010 and regret −.015 to −.023; changed systems gain; foreign −.002.
+  - **Caveats:** no_memory equals default in every case, because the value priority never acts at 40-80 records.
+    Foreign systems borrow in about 90% of cases.
+  - **Recording:** `externally_validated`; `main` fast-forwarded. **Next:** 0.6.6, the owner's call.
+  - **PyTorch (the owner's question, 2026-12-07):** the core runs without torch, with no GPU.
+    - **Gaps:** 5 historical test files import torch directly; the social probe can make consolidation drop a memory;
+      the neural transition mechanism has no native-baseline comparison.
+    - **Fixes proposed, waiting for the owner's "go":** importorskip; an advisory-only probe; a native benchmark.
+- Earlier: **0.6.4 Analogical Transfer (2026-12-05; the owner's "Analogical transfer"): gate G64 not passed (27 of 28);
   not reached; stopped for the owner** (`asm_alpha8/STAGE6_ANALOGICAL_TRANSFER_0_6_4.md`; pre-registration
   `benchmarks/preregistration/analogy_study.md`; battery `benchmarks/analogy_battery.py`, `analogy_analyze.py`; records
   `benchmarks/results/analogy/`).
@@ -481,7 +496,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (684 passed, 3 skipped, 2026-12-05 after 0.6.4; historical 470 passed, 1 skipped; one DEV10 timing test is load-sensitive). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (685 passed, 3 skipped, 2026-12-07 after 0.6.5; historical 470 passed, 1 skipped; one DEV10 timing test is load-sensitive). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="2616" viewBox="0 0 920 2616" role="img" aria-label="Each DEV step and how much of its pre-registered gate it reached">
-<rect x="0.5" y="0.5" width="919" height="2615" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="2662" viewBox="0 0 920 2662" role="img" aria-label="Each DEV step and how much of its pre-registered gate it reached">
+<rect x="0.5" y="0.5" width="919" height="2661" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="20.0" y="34.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#1f2328" text-anchor="start">Each DEV and its pre-registered gate</text>
 <text x="20.0" y="56.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">The bar is the share of the gate's threshold reached; a gate passed fills it. A version moves only when a pre-registered gate passes.</text>
 <text x="470.0" y="76.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#59636e" text-anchor="middle">0</text>
@@ -349,6 +349,13 @@
 <rect x="470" y="2539" width="260" height="14" rx="3" fill="#eaeef2"/>
 <rect x="470" y="2539" width="250.7" height="14" rx="3" fill="#cf222e"/>
 <text x="744.0" y="2550.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#cf222e" text-anchor="start">27 of 28 needed · not passed (link 14/14; lab loose related tv +.0035 [-.0003, .0075] (the pre-named risk))</text>
-<line x1="730" y1="82" x2="730" y2="2570" stroke="#1f2328" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="20.0" y="2598.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">Promoted: 0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.5.6, 0.5.7 b, 0.5.8, 0.5.9, 0.6.0 b, EXT1, EXT2, EXT3, 0.6.3. Version after the latest DEV: v0.4.0-alpha.7.9 (promoted).</text>
+<rect x="8" y="2570" width="904" height="46" rx="4" fill="#f6f8fa"/>
+<text x="20.0" y="2589.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">0.6.5</text>
+<text x="82.0" y="2589.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#1f2328" text-anchor="start">Integrated Stage 6 learner in the engine: prior from past systems across restarts (sachs external)</text>
+<text x="82.0" y="2606.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#59636e" text-anchor="start">2026-12-07 · G65: related/changed gain, foreign protected,…</text>
+<rect x="470" y="2585" width="260" height="14" rx="3" fill="#eaeef2"/>
+<rect x="470" y="2585" width="260.0" height="14" rx="3" fill="#2da44e"/>
+<text x="744.0" y="2596.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#2da44e" text-anchor="start">28 of 28 needed · passed</text>
+<line x1="730" y1="82" x2="730" y2="2616" stroke="#1f2328" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="20.0" y="2644.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">Promoted: 0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.5.6, 0.5.7 b, 0.5.8, 0.5.9, 0.6.0 b, EXT1, EXT2, EXT3, 0.6.3, 0.6.5. Version after the latest DEV: v0.4.0-alpha.7.9 (promoted).</text>
 </svg>
