@@ -28,10 +28,14 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **Caveats:** no_memory equals default in every case, because the value priority never acts at 40-80 records.
     Foreign systems borrow in about 90% of cases.
   - **Recording:** `externally_validated`; `main` fast-forwarded. **Next:** 0.6.6, the owner's call.
-  - **PyTorch (the owner's question, 2026-12-07):** the core runs without torch, with no GPU.
-    - **Gaps:** 5 historical test files import torch directly; the social probe can make consolidation drop a memory;
-      the neural transition mechanism has no native-baseline comparison.
-    - **Fixes proposed, waiting for the owner's "go":** importorskip; an advisory-only probe; a native benchmark.
+  - **PyTorch (the owner's rules and "Go", 2026-12-08; `asm_alpha8/NEURAL_COMPONENT_POLICY.md`):** optional, no GPU;
+    neural outputs are advisory.
+    - Without torch: 396 passed, 61 skipped (`tests/conftest.py` lists the 56 torch tests). With torch: 470/1.
+    - `ASMConfig.consolidation_social_authority='advisory'` (default): the probe drops only short text.
+    - `LocalRecurrentTransitionMechanism(neural_vote=False)` (opt-in): native counts replace the network's guess.
+    - **Native benchmark:** 18/20 release jobs; the 2 misses are ablation checks with no forgetting to show. Online
+      accuracy is higher on all 9, for example .27 → .82 (alpha 3.9).
+    - **Default unchanged:** the owner's call (`results/native_vs_neural/`).
 - Earlier: **0.6.4 Analogical Transfer (2026-12-05; the owner's "Analogical transfer"): gate G64 not passed (27 of 28);
   not reached; stopped for the owner** (`asm_alpha8/STAGE6_ANALOGICAL_TRANSFER_0_6_4.md`; pre-registration
   `benchmarks/preregistration/analogy_study.md`; battery `benchmarks/analogy_battery.py`, `analogy_analyze.py`; records
@@ -496,7 +500,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (685 passed, 3 skipped, 2026-12-07 after 0.6.5; historical 470 passed, 1 skipped; one DEV10 timing test is load-sensitive). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (689 passed, 3 skipped, 2026-12-08 with the neural-policy tests; historical 470 passed, 1 skipped; one DEV10 timing test is load-sensitive). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:

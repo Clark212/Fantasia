@@ -1,0 +1,1056 @@
+{
+  "benchmark": "ASM v0.3.0-alpha.2 Local Recurrent Transition Mechanisms",
+  "version": "0.4.0-alpha.7.9",
+  "summary": {
+    "passed": 11,
+    "total": 11,
+    "accuracy_pct": 100.0
+  },
+  "learning_curve": [
+    {
+      "epoch": 1,
+      "correct_before_learning": 9,
+      "total": 15,
+      "accuracy_pct": 60.0,
+      "mean_loss": 0.607255,
+      "seconds": 0.3716
+    },
+    {
+      "epoch": 2,
+      "correct_before_learning": 14,
+      "total": 15,
+      "accuracy_pct": 93.33,
+      "mean_loss": 0.00386,
+      "seconds": 0.3891
+    },
+    {
+      "epoch": 3,
+      "correct_before_learning": 15,
+      "total": 15,
+      "accuracy_pct": 100.0,
+      "mean_loss": 0.001146,
+      "seconds": 0.4005
+    },
+    {
+      "epoch": 4,
+      "correct_before_learning": 15,
+      "total": 15,
+      "accuracy_pct": 100.0,
+      "mean_loss": 0.000692,
+      "seconds": 0.4275
+    },
+    {
+      "epoch": 5,
+      "correct_before_learning": 15,
+      "total": 15,
+      "accuracy_pct": 100.0,
+      "mean_loss": 0.000464,
+      "seconds": 0.3632
+    },
+    {
+      "epoch": 6,
+      "correct_before_learning": 15,
+      "total": 15,
+      "accuracy_pct": 100.0,
+      "mean_loss": 0.000342,
+      "seconds": 0.4118
+    },
+    {
+      "epoch": 7,
+      "correct_before_learning": 15,
+      "total": 15,
+      "accuracy_pct": 100.0,
+      "mean_loss": 0.000259,
+      "seconds": 0.5002
+    },
+    {
+      "epoch": 8,
+      "correct_before_learning": 15,
+      "total": 15,
+      "accuracy_pct": 100.0,
+      "mean_loss": 0.000203,
+      "seconds": 0.599
+    }
+  ],
+  "transfer": {
+    "correct": 5,
+    "total": 5
+  },
+  "mechanism_stats": {
+    "enabled": true,
+    "mechanisms": 1,
+    "experiences": 133,
+    "retention": {
+      "anchors": 6,
+      "covered_outcomes": 4,
+      "anchor_limit_per_mechanism": 96,
+      "anchor_batch_limit": 6
+    },
+    "consolidation": {
+      "enabled": true,
+      "table_size_per_hash": 1024,
+      "hashes": 3,
+      "min_support": 4,
+      "layout_version": 3,
+      "max_displacements": 24,
+      "fixed_bytes": 43008,
+      "used_cells": 6
+    },
+    "abstraction": {
+      "enabled": true,
+      "min_support": 8,
+      "min_precision": 0.95,
+      "min_diversity": 4,
+      "max_dropped_features": 2,
+      "sparse_enabled": true,
+      "pending_enabled": true,
+      "sparse_max_retained_features": 2,
+      "candidates_per_observation": 48,
+      "candidate_limit_per_mechanism": 2048,
+      "pending_candidates": 0,
+      "exception_limit_per_mechanism": 512,
+      "candidates": 9,
+      "promoted": 0,
+      "exceptions": 0
+    },
+    "scheduler": {
+      "max_calls": 1,
+      "medium_calls": 3,
+      "min_relevance": 0.45,
+      "high_confidence": 0.74,
+      "low_confidence": 0.46,
+      "min_margin": 0.08,
+      "recovery_uncertainty": 0.72,
+      "calibration_min_support": 4,
+      "calls": 0,
+      "dense_equivalent_calls": 0,
+      "observed_call_reduction": 0.0,
+      "fallbacks": 0,
+      "confidence_fallbacks": 0,
+      "recoveries": 0,
+      "high_confidence_routes": 0,
+      "competitive_routes": 0,
+      "feedback_updates": 0,
+      "recent_routes": 0,
+      "applicability_features": 15,
+      "routing_evidence_features": 15,
+      "negative_evidence": 0,
+      "calibration_samples": 0
+    },
+    "input_dim": 128,
+    "hidden_dim": 48,
+    "max_outcomes": 32,
+    "initial_outcome_capacity": 32,
+    "outcome_capacity_limit": 4096,
+    "outcome_growth_factor": 2.0,
+    "detail": [
+      {
+        "mechanism_type": "door_state",
+        "observations": 133,
+        "known_outcomes": 4,
+        "outcome_capacity": 32,
+        "outcome_capacity_limit": 4096,
+        "capacity_expansions": 0,
+        "capacity_history": [
+          32
+        ],
+        "contexts": 4,
+        "traced_contexts": 4,
+        "context_trace_limit": 4,
+        "trace_fallback_entries": 6,
+        "trace_fallback_support": 129,
+        "trace_fallback_hits": 0,
+        "conditional_distribution_inputs": 6,
+        "conditional_distribution_support": 133,
+        "conditional_distribution_ambiguous": 0,
+        "surprised_contexts": 0,
+        "replay_size": 133,
+        "retention_anchors": 6,
+        "retention_anchor_outcomes": 4,
+        "retention_ambiguous_inputs": 0,
+        "retention_anchor_limit": 96,
+        "retention_anchor_batch_limit": 6,
+        "consolidation_enabled": true,
+        "consolidation_table_size": 1024,
+        "consolidation_hashes": 3,
+        "consolidation_layout_version": 3,
+        "consolidation_max_displacements": 24,
+        "consolidation_cells": 3584,
+        "consolidation_byte_budget": 43008,
+        "consolidation_used_cells": 6,
+        "consolidation_bytes": 43008,
+        "consolidation_hits": 0,
+        "consolidation_misses": 0,
+        "consolidation_collisions": 0,
+        "consolidation_displacements": 0,
+        "consolidation_placement_failures": 0,
+        "consolidation_load_factor": 0.0016741071428571428,
+        "abstraction_enabled": true,
+        "abstraction_candidates": 9,
+        "abstraction_pending_candidates": 0,
+        "abstraction_pending_limit": 256,
+        "abstraction_pending_promotions": 0,
+        "abstraction_candidate_evictions": 0,
+        "abstraction_sparse_enabled": true,
+        "abstraction_pending_enabled": true,
+        "abstraction_sparse_max_retained_features": 2,
+        "abstraction_candidates_per_observation": 48,
+        "abstraction_promoted": 0,
+        "abstraction_exceptions": 0,
+        "abstraction_hits": 0,
+        "abstraction_misses": 550,
+        "abstraction_exception_hits": 0,
+        "abstraction_promotions": 0,
+        "pre_learning_accuracy": 0.9323308270676691,
+        "ema_error": 0.061414603028971754,
+        "parameters": 21872
+      }
+    ]
+  },
+  "cases": [
+    {
+      "category": "cold",
+      "name": "unknown_mechanism_abstains",
+      "pass": true,
+      "details": {
+        "output": {
+          "mechanism_type": "door_state",
+          "entity_id": "door_x",
+          "predicted_state": null,
+          "confidence": 0.0,
+          "uncertainty": 1.0,
+          "outcome_slot": null,
+          "known_outcomes": 0,
+          "support": 0
+        }
+      }
+    },
+    {
+      "category": "learning",
+      "name": "training_accuracy_improves",
+      "pass": true,
+      "details": {
+        "curve": [
+          {
+            "epoch": 1,
+            "correct_before_learning": 9,
+            "total": 15,
+            "accuracy_pct": 60.0,
+            "mean_loss": 0.607255,
+            "seconds": 0.3716
+          },
+          {
+            "epoch": 2,
+            "correct_before_learning": 14,
+            "total": 15,
+            "accuracy_pct": 93.33,
+            "mean_loss": 0.00386,
+            "seconds": 0.3891
+          },
+          {
+            "epoch": 3,
+            "correct_before_learning": 15,
+            "total": 15,
+            "accuracy_pct": 100.0,
+            "mean_loss": 0.001146,
+            "seconds": 0.4005
+          },
+          {
+            "epoch": 4,
+            "correct_before_learning": 15,
+            "total": 15,
+            "accuracy_pct": 100.0,
+            "mean_loss": 0.000692,
+            "seconds": 0.4275
+          },
+          {
+            "epoch": 5,
+            "correct_before_learning": 15,
+            "total": 15,
+            "accuracy_pct": 100.0,
+            "mean_loss": 0.000464,
+            "seconds": 0.3632
+          },
+          {
+            "epoch": 6,
+            "correct_before_learning": 15,
+            "total": 15,
+            "accuracy_pct": 100.0,
+            "mean_loss": 0.000342,
+            "seconds": 0.4118
+          },
+          {
+            "epoch": 7,
+            "correct_before_learning": 15,
+            "total": 15,
+            "accuracy_pct": 100.0,
+            "mean_loss": 0.000259,
+            "seconds": 0.5002
+          },
+          {
+            "epoch": 8,
+            "correct_before_learning": 15,
+            "total": 15,
+            "accuracy_pct": 100.0,
+            "mean_loss": 0.000203,
+            "seconds": 0.599
+          }
+        ]
+      }
+    },
+    {
+      "category": "transfer",
+      "name": "unseen_entity_transfer",
+      "pass": true,
+      "details": {
+        "correct": 5,
+        "total": 5,
+        "cases": [
+          {
+            "state": {
+              "mode": "closed"
+            },
+            "action": "open",
+            "expected": {
+              "mode": "open"
+            },
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_d",
+              "predicted_state": {
+                "mode": "open"
+              },
+              "confidence": 0.9997507140345954,
+              "uncertainty": 0.0002492859654046331,
+              "outcome_slot": 0,
+              "known_outcomes": 3,
+              "support": 120
+            },
+            "correct": true
+          },
+          {
+            "state": {
+              "mode": "open"
+            },
+            "action": "close",
+            "expected": {
+              "mode": "closed"
+            },
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_d",
+              "predicted_state": {
+                "mode": "closed"
+              },
+              "confidence": 0.9997883228808132,
+              "uncertainty": 0.00021167711918679277,
+              "outcome_slot": 1,
+              "known_outcomes": 3,
+              "support": 120
+            },
+            "correct": true
+          },
+          {
+            "state": {
+              "mode": "closed"
+            },
+            "action": "lock",
+            "expected": {
+              "mode": "locked"
+            },
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_d",
+              "predicted_state": {
+                "mode": "locked"
+              },
+              "confidence": 0.9997847467623139,
+              "uncertainty": 0.00021525323768611937,
+              "outcome_slot": 2,
+              "known_outcomes": 3,
+              "support": 120
+            },
+            "correct": true
+          },
+          {
+            "state": {
+              "mode": "locked"
+            },
+            "action": "unlock",
+            "expected": {
+              "mode": "closed"
+            },
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_d",
+              "predicted_state": {
+                "mode": "closed"
+              },
+              "confidence": 0.9998236072500064,
+              "uncertainty": 0.00017639274999359245,
+              "outcome_slot": 1,
+              "known_outcomes": 3,
+              "support": 120
+            },
+            "correct": true
+          },
+          {
+            "state": {
+              "mode": "locked"
+            },
+            "action": "open",
+            "expected": {
+              "mode": "locked"
+            },
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_d",
+              "predicted_state": {
+                "mode": "locked"
+              },
+              "confidence": 0.9997830779070142,
+              "uncertainty": 0.00021692209298584952,
+              "outcome_slot": 2,
+              "known_outcomes": 3,
+              "support": 120
+            },
+            "correct": true
+          }
+        ]
+      }
+    },
+    {
+      "category": "uncertainty",
+      "name": "surprise_raises_uncertainty",
+      "pass": true,
+      "details": {
+        "before": {
+          "mechanism_type": "door_state",
+          "entity_id": "door_j",
+          "predicted_state": {
+            "mode": "open"
+          },
+          "confidence": 0.9996506423185895,
+          "uncertainty": 0.0003493576814105337,
+          "outcome_slot": 0,
+          "known_outcomes": 3,
+          "support": 120
+        },
+        "after_first_failure": {
+          "mechanism_type": "door_state",
+          "entity_id": "door_j",
+          "predicted_state": {
+            "mode": "open"
+          },
+          "confidence": 0.17427930477153378,
+          "uncertainty": 0.8257206952284663,
+          "outcome_slot": 0,
+          "known_outcomes": 4,
+          "support": 121
+        }
+      }
+    },
+    {
+      "category": "adaptation",
+      "name": "jammed_exception_learned",
+      "pass": true,
+      "details": {
+        "adaptation": [
+          {
+            "step": 1,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.3222058299935516,
+              "uncertainty": 0.6777941700064485,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 122
+            },
+            "correct": true
+          },
+          {
+            "step": 2,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.5738062438865593,
+              "uncertainty": 0.4261937561134407,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 123
+            },
+            "correct": true
+          },
+          {
+            "step": 3,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.7439627724791494,
+              "uncertainty": 0.25603722752085056,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 124
+            },
+            "correct": true
+          },
+          {
+            "step": 4,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.8349387344417565,
+              "uncertainty": 0.16506126555824352,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 125
+            },
+            "correct": true
+          },
+          {
+            "step": 5,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.8876223025635673,
+              "uncertainty": 0.11237769743643267,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 126
+            },
+            "correct": true
+          },
+          {
+            "step": 6,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.9179107719253584,
+              "uncertainty": 0.08208922807464158,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 127
+            },
+            "correct": true
+          },
+          {
+            "step": 7,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.9359906915020972,
+              "uncertainty": 0.06400930849790276,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 128
+            },
+            "correct": true
+          },
+          {
+            "step": 8,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.9474391431868445,
+              "uncertainty": 0.052560856813155477,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 129
+            },
+            "correct": true
+          },
+          {
+            "step": 9,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.9551291339486954,
+              "uncertainty": 0.044870866051304636,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 130
+            },
+            "correct": true
+          },
+          {
+            "step": 10,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.9606439967231292,
+              "uncertainty": 0.03935600327687083,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 131
+            },
+            "correct": true
+          },
+          {
+            "step": 11,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.9648597951098862,
+              "uncertainty": 0.035140204890113824,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 132
+            },
+            "correct": true
+          },
+          {
+            "step": 12,
+            "prediction": {
+              "mechanism_type": "door_state",
+              "entity_id": "door_j",
+              "predicted_state": {
+                "jammed": true,
+                "mode": "closed"
+              },
+              "confidence": 0.9682632811736479,
+              "uncertainty": 0.031736718826352095,
+              "outcome_slot": 3,
+              "known_outcomes": 4,
+              "support": 133
+            },
+            "correct": true
+          }
+        ]
+      }
+    },
+    {
+      "category": "uncertainty",
+      "name": "uncertainty_recovers_after_learning",
+      "pass": true,
+      "details": {
+        "shocked": 0.8257206952284663,
+        "adapted": 0.031736718826352095
+      }
+    },
+    {
+      "category": "retention",
+      "name": "exception_does_not_erase_general_rule",
+      "pass": true,
+      "details": {
+        "prediction": {
+          "mechanism_type": "door_state",
+          "entity_id": "door_e",
+          "predicted_state": {
+            "mode": "open"
+          },
+          "confidence": 0.9649569070679606,
+          "uncertainty": 0.035043092932039444,
+          "outcome_slot": 0,
+          "known_outcomes": 4,
+          "support": 133
+        }
+      }
+    },
+    {
+      "category": "persistence",
+      "name": "weights_survive_reload",
+      "pass": true,
+      "details": {
+        "prediction": {
+          "mechanism_type": "door_state",
+          "entity_id": "door_z",
+          "predicted_state": {
+            "mode": "closed"
+          },
+          "confidence": 0.9682524713682003,
+          "uncertainty": 0.03174752863179975,
+          "outcome_slot": 1,
+          "known_outcomes": 4,
+          "support": 133
+        },
+        "stats": {
+          "enabled": true,
+          "mechanisms": 1,
+          "experiences": 133,
+          "retention": {
+            "anchors": 6,
+            "covered_outcomes": 4,
+            "anchor_limit_per_mechanism": 96,
+            "anchor_batch_limit": 6
+          },
+          "consolidation": {
+            "enabled": true,
+            "table_size_per_hash": 1024,
+            "hashes": 3,
+            "min_support": 4,
+            "layout_version": 3,
+            "max_displacements": 24,
+            "fixed_bytes": 43008,
+            "used_cells": 6
+          },
+          "abstraction": {
+            "enabled": true,
+            "min_support": 8,
+            "min_precision": 0.95,
+            "min_diversity": 4,
+            "max_dropped_features": 2,
+            "sparse_enabled": true,
+            "pending_enabled": true,
+            "sparse_max_retained_features": 2,
+            "candidates_per_observation": 48,
+            "candidate_limit_per_mechanism": 2048,
+            "pending_candidates": 0,
+            "exception_limit_per_mechanism": 512,
+            "candidates": 9,
+            "promoted": 0,
+            "exceptions": 0
+          },
+          "scheduler": {
+            "max_calls": 1,
+            "medium_calls": 3,
+            "min_relevance": 0.45,
+            "high_confidence": 0.74,
+            "low_confidence": 0.46,
+            "min_margin": 0.08,
+            "recovery_uncertainty": 0.72,
+            "calibration_min_support": 4,
+            "calls": 0,
+            "dense_equivalent_calls": 0,
+            "observed_call_reduction": 0.0,
+            "fallbacks": 0,
+            "confidence_fallbacks": 0,
+            "recoveries": 0,
+            "high_confidence_routes": 0,
+            "competitive_routes": 0,
+            "feedback_updates": 0,
+            "recent_routes": 0,
+            "applicability_features": 15,
+            "routing_evidence_features": 15,
+            "negative_evidence": 0,
+            "calibration_samples": 0
+          },
+          "input_dim": 128,
+          "hidden_dim": 48,
+          "max_outcomes": 32,
+          "initial_outcome_capacity": 32,
+          "outcome_capacity_limit": 4096,
+          "outcome_growth_factor": 2.0,
+          "detail": [
+            {
+              "mechanism_type": "door_state",
+              "observations": 133,
+              "known_outcomes": 4,
+              "outcome_capacity": 32,
+              "outcome_capacity_limit": 4096,
+              "capacity_expansions": 0,
+              "capacity_history": [
+                32
+              ],
+              "contexts": 4,
+              "traced_contexts": 4,
+              "context_trace_limit": 4,
+              "trace_fallback_entries": 6,
+              "trace_fallback_support": 129,
+              "trace_fallback_hits": 0,
+              "conditional_distribution_inputs": 6,
+              "conditional_distribution_support": 133,
+              "conditional_distribution_ambiguous": 0,
+              "surprised_contexts": 0,
+              "replay_size": 133,
+              "retention_anchors": 6,
+              "retention_anchor_outcomes": 4,
+              "retention_ambiguous_inputs": 0,
+              "retention_anchor_limit": 96,
+              "retention_anchor_batch_limit": 6,
+              "consolidation_enabled": true,
+              "consolidation_table_size": 1024,
+              "consolidation_hashes": 3,
+              "consolidation_layout_version": 3,
+              "consolidation_max_displacements": 24,
+              "consolidation_cells": 3584,
+              "consolidation_byte_budget": 43008,
+              "consolidation_used_cells": 6,
+              "consolidation_bytes": 43008,
+              "consolidation_hits": 0,
+              "consolidation_misses": 0,
+              "consolidation_collisions": 0,
+              "consolidation_displacements": 0,
+              "consolidation_placement_failures": 0,
+              "consolidation_load_factor": 0.0016741071428571428,
+              "abstraction_enabled": true,
+              "abstraction_candidates": 9,
+              "abstraction_pending_candidates": 0,
+              "abstraction_pending_limit": 256,
+              "abstraction_pending_promotions": 0,
+              "abstraction_candidate_evictions": 0,
+              "abstraction_sparse_enabled": true,
+              "abstraction_pending_enabled": true,
+              "abstraction_sparse_max_retained_features": 2,
+              "abstraction_candidates_per_observation": 48,
+              "abstraction_promoted": 0,
+              "abstraction_exceptions": 0,
+              "abstraction_hits": 0,
+              "abstraction_misses": 551,
+              "abstraction_exception_hits": 0,
+              "abstraction_promotions": 0,
+              "pre_learning_accuracy": 0.9323308270676691,
+              "ema_error": 0.061414603028971754,
+              "parameters": 21872
+            }
+          ]
+        }
+      }
+    },
+    {
+      "category": "recurrence",
+      "name": "history_changes_prediction",
+      "pass": true,
+      "details": {
+        "cases": [
+          {
+            "prime": "prime_left",
+            "expected": {
+              "bit": 0
+            },
+            "prediction": {
+              "mechanism_type": "history_gate",
+              "entity_id": "fresh_l",
+              "predicted_state": {
+                "bit": 0
+              },
+              "confidence": 0.9868247929926277,
+              "uncertainty": 0.013175207007372292,
+              "outcome_slot": 1,
+              "known_outcomes": 3,
+              "support": 121
+            },
+            "correct": true
+          },
+          {
+            "prime": "prime_right",
+            "expected": {
+              "bit": 1
+            },
+            "prediction": {
+              "mechanism_type": "history_gate",
+              "entity_id": "fresh_r",
+              "predicted_state": {
+                "bit": 1
+              },
+              "confidence": 0.9534569314827743,
+              "uncertainty": 0.04654306851722567,
+              "outcome_slot": 2,
+              "known_outcomes": 3,
+              "support": 122
+            },
+            "correct": true
+          }
+        ]
+      }
+    },
+    {
+      "category": "engine",
+      "name": "structured_learning_api",
+      "pass": true,
+      "details": {
+        "prediction": {
+          "mechanism_type": "switch_state",
+          "entity_id": "s2",
+          "predicted_state": {
+            "on": true
+          },
+          "confidence": 0.6781986192359387,
+          "uncertainty": 0.3218013807640613,
+          "outcome_slot": 0,
+          "known_outcomes": 2,
+          "support": 20
+        }
+      }
+    },
+    {
+      "category": "engine",
+      "name": "status_exposes_mechanisms",
+      "pass": true,
+      "details": {
+        "status": {
+          "enabled": true,
+          "mechanisms": 1,
+          "experiences": 20,
+          "retention": {
+            "anchors": 2,
+            "covered_outcomes": 2,
+            "anchor_limit_per_mechanism": 96,
+            "anchor_batch_limit": 6
+          },
+          "consolidation": {
+            "enabled": true,
+            "table_size_per_hash": 1024,
+            "hashes": 3,
+            "min_support": 4,
+            "layout_version": 3,
+            "max_displacements": 24,
+            "fixed_bytes": 43008,
+            "used_cells": 2
+          },
+          "abstraction": {
+            "enabled": true,
+            "min_support": 8,
+            "min_precision": 0.95,
+            "min_diversity": 4,
+            "max_dropped_features": 2,
+            "sparse_enabled": true,
+            "pending_enabled": true,
+            "sparse_max_retained_features": 2,
+            "candidates_per_observation": 48,
+            "candidate_limit_per_mechanism": 2048,
+            "pending_candidates": 0,
+            "exception_limit_per_mechanism": 512,
+            "candidates": 2,
+            "promoted": 0,
+            "exceptions": 0
+          },
+          "scheduler": {
+            "max_calls": 1,
+            "medium_calls": 3,
+            "min_relevance": 0.45,
+            "high_confidence": 0.74,
+            "low_confidence": 0.46,
+            "min_margin": 0.08,
+            "recovery_uncertainty": 0.72,
+            "calibration_min_support": 4,
+            "calls": 0,
+            "dense_equivalent_calls": 0,
+            "observed_call_reduction": 0.0,
+            "fallbacks": 0,
+            "confidence_fallbacks": 0,
+            "recoveries": 0,
+            "high_confidence_routes": 0,
+            "competitive_routes": 0,
+            "feedback_updates": 0,
+            "recent_routes": 0,
+            "applicability_features": 6,
+            "routing_evidence_features": 6,
+            "negative_evidence": 0,
+            "calibration_samples": 0
+          },
+          "input_dim": 128,
+          "hidden_dim": 32,
+          "max_outcomes": 32,
+          "initial_outcome_capacity": 32,
+          "outcome_capacity_limit": 4096,
+          "outcome_growth_factor": 2.0,
+          "detail": [
+            {
+              "mechanism_type": "switch_state",
+              "observations": 20,
+              "known_outcomes": 2,
+              "outcome_capacity": 32,
+              "outcome_capacity_limit": 4096,
+              "capacity_expansions": 0,
+              "capacity_history": [
+                32
+              ],
+              "contexts": 1,
+              "traced_contexts": 1,
+              "context_trace_limit": 4,
+              "trace_fallback_entries": 2,
+              "trace_fallback_support": 19,
+              "trace_fallback_hits": 10,
+              "conditional_distribution_inputs": 2,
+              "conditional_distribution_support": 20,
+              "conditional_distribution_ambiguous": 0,
+              "surprised_contexts": 1,
+              "replay_size": 20,
+              "retention_anchors": 2,
+              "retention_anchor_outcomes": 2,
+              "retention_ambiguous_inputs": 0,
+              "retention_anchor_limit": 96,
+              "retention_anchor_batch_limit": 6,
+              "consolidation_enabled": true,
+              "consolidation_table_size": 1024,
+              "consolidation_hashes": 3,
+              "consolidation_layout_version": 3,
+              "consolidation_max_displacements": 24,
+              "consolidation_cells": 3584,
+              "consolidation_byte_budget": 43008,
+              "consolidation_used_cells": 2,
+              "consolidation_bytes": 43008,
+              "consolidation_hits": 0,
+              "consolidation_misses": 0,
+              "consolidation_collisions": 0,
+              "consolidation_displacements": 0,
+              "consolidation_placement_failures": 0,
+              "consolidation_load_factor": 0.0005580357142857143,
+              "abstraction_enabled": true,
+              "abstraction_candidates": 2,
+              "abstraction_pending_candidates": 0,
+              "abstraction_pending_limit": 256,
+              "abstraction_pending_promotions": 0,
+              "abstraction_candidate_evictions": 0,
+              "abstraction_sparse_enabled": true,
+              "abstraction_pending_enabled": true,
+              "abstraction_sparse_max_retained_features": 2,
+              "abstraction_candidates_per_observation": 48,
+              "abstraction_promoted": 0,
+              "abstraction_exceptions": 0,
+              "abstraction_hits": 0,
+              "abstraction_misses": 80,
+              "abstraction_exception_hits": 0,
+              "abstraction_promotions": 0,
+              "pre_learning_accuracy": 0.6,
+              "ema_error": 0.5098669203772027,
+              "parameters": 11520
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "notes": [
+    "This is an architecture benchmark, not a standardized intelligence benchmark.",
+    "The door environment is deliberately small and structured to isolate transition learning and transfer.",
+    "Entity identifiers are not input features; transfer comes from shared mechanism weights.",
+    "Bounded replay is part of alpha.2 and is measured by the retention test.",
+    "Recurrent-state usefulness is tested with identical visible READ inputs whose correct outcomes depend on prior prime actions."
+  ]
+}

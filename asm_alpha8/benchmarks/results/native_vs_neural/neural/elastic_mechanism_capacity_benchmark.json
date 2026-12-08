@@ -1,0 +1,291 @@
+{
+  "benchmark": "ASM v0.3.0-alpha.7 Elastic Mechanism Capacity",
+  "version": "0.4.0-alpha.7.9",
+  "frozen_gates": {
+    "phase1_min": 30,
+    "phase2_old_min": 30,
+    "phase2_new_min": 30,
+    "phase3_group_min": 29,
+    "post_hammer_group_min": 30,
+    "restart_group_min": 30,
+    "known_outcomes": 96,
+    "final_capacity": 128,
+    "capacity_expansions": 2,
+    "anchor_outcome_coverage_min": 96
+  },
+  "phase1": {
+    "group0": 32,
+    "capacity": 32
+  },
+  "phase2": {
+    "groups": [
+      32,
+      31
+    ],
+    "capacity": 64
+  },
+  "phase3": {
+    "groups": [
+      31,
+      30,
+      32
+    ],
+    "capacity": 128
+  },
+  "post_hammer": {
+    "groups": [
+      32,
+      31,
+      31
+    ]
+  },
+  "restart": {
+    "groups": [
+      32,
+      31,
+      31
+    ]
+  },
+  "detail": {
+    "mechanism_type": "elastic_shared_machine",
+    "observations": 1440,
+    "known_outcomes": 96,
+    "outcome_capacity": 128,
+    "outcome_capacity_limit": 128,
+    "capacity_expansions": 2,
+    "capacity_history": [
+      32,
+      64,
+      128
+    ],
+    "contexts": 1440,
+    "traced_contexts": 1440,
+    "context_trace_limit": 4,
+    "trace_fallback_entries": 0,
+    "trace_fallback_support": 0,
+    "trace_fallback_hits": 0,
+    "conditional_distribution_inputs": 96,
+    "conditional_distribution_support": 1440,
+    "conditional_distribution_ambiguous": 0,
+    "surprised_contexts": 510,
+    "replay_size": 256,
+    "retention_anchors": 96,
+    "retention_anchor_outcomes": 96,
+    "retention_ambiguous_inputs": 0,
+    "retention_anchor_limit": 96,
+    "retention_anchor_batch_limit": 8,
+    "consolidation_enabled": true,
+    "consolidation_table_size": 1024,
+    "consolidation_hashes": 3,
+    "consolidation_layout_version": 3,
+    "consolidation_max_displacements": 24,
+    "consolidation_cells": 3584,
+    "consolidation_byte_budget": 43008,
+    "consolidation_used_cells": 96,
+    "consolidation_bytes": 43008,
+    "consolidation_hits": 0,
+    "consolidation_misses": 0,
+    "consolidation_collisions": 0,
+    "consolidation_displacements": 0,
+    "consolidation_placement_failures": 0,
+    "consolidation_load_factor": 0.026785714285714284,
+    "abstraction_enabled": true,
+    "abstraction_candidates": 1018,
+    "abstraction_pending_candidates": 0,
+    "abstraction_pending_limit": 256,
+    "abstraction_pending_promotions": 0,
+    "abstraction_candidate_evictions": 0,
+    "abstraction_sparse_enabled": true,
+    "abstraction_pending_enabled": true,
+    "abstraction_sparse_max_retained_features": 2,
+    "abstraction_candidates_per_observation": 48,
+    "abstraction_promoted": 0,
+    "abstraction_exceptions": 0,
+    "abstraction_hits": 0,
+    "abstraction_misses": 6047,
+    "abstraction_exception_hits": 0,
+    "abstraction_promotions": 0,
+    "pre_learning_accuracy": 0.6458333333333334,
+    "ema_error": 1.8822065910551807e-18,
+    "parameters": 26576
+  },
+  "restart_detail": {
+    "mechanism_type": "elastic_shared_machine",
+    "observations": 1440,
+    "known_outcomes": 96,
+    "outcome_capacity": 128,
+    "outcome_capacity_limit": 128,
+    "capacity_expansions": 2,
+    "capacity_history": [
+      32,
+      64,
+      128
+    ],
+    "contexts": 1440,
+    "traced_contexts": 1440,
+    "context_trace_limit": 4,
+    "trace_fallback_entries": 0,
+    "trace_fallback_support": 0,
+    "trace_fallback_hits": 0,
+    "conditional_distribution_inputs": 96,
+    "conditional_distribution_support": 1440,
+    "conditional_distribution_ambiguous": 0,
+    "surprised_contexts": 510,
+    "replay_size": 256,
+    "retention_anchors": 96,
+    "retention_anchor_outcomes": 96,
+    "retention_ambiguous_inputs": 0,
+    "retention_anchor_limit": 96,
+    "retention_anchor_batch_limit": 8,
+    "consolidation_enabled": true,
+    "consolidation_table_size": 1024,
+    "consolidation_hashes": 3,
+    "consolidation_layout_version": 3,
+    "consolidation_max_displacements": 24,
+    "consolidation_cells": 3584,
+    "consolidation_byte_budget": 43008,
+    "consolidation_used_cells": 96,
+    "consolidation_bytes": 43008,
+    "consolidation_hits": 0,
+    "consolidation_misses": 0,
+    "consolidation_collisions": 0,
+    "consolidation_displacements": 0,
+    "consolidation_placement_failures": 0,
+    "consolidation_load_factor": 0.026785714285714284,
+    "abstraction_enabled": true,
+    "abstraction_candidates": 1018,
+    "abstraction_pending_candidates": 0,
+    "abstraction_pending_limit": 256,
+    "abstraction_pending_promotions": 0,
+    "abstraction_candidate_evictions": 0,
+    "abstraction_sparse_enabled": true,
+    "abstraction_pending_enabled": true,
+    "abstraction_sparse_max_retained_features": 2,
+    "abstraction_candidates_per_observation": 48,
+    "abstraction_promoted": 0,
+    "abstraction_exceptions": 0,
+    "abstraction_hits": 0,
+    "abstraction_misses": 6143,
+    "abstraction_exception_hits": 0,
+    "abstraction_promotions": 0,
+    "pre_learning_accuracy": 0.6458333333333334,
+    "ema_error": 1.8822065910551807e-18,
+    "parameters": 26576
+  },
+  "fixed_capacity_ablation": {
+    "rejected_33rd": true
+  },
+  "checks": [
+    {
+      "name": "phase1_learns_initial_32",
+      "pass": true,
+      "details": {
+        "value": 32
+      }
+    },
+    {
+      "name": "first_expansion_preserves_old_group",
+      "pass": true,
+      "details": {
+        "value": 32
+      }
+    },
+    {
+      "name": "first_expansion_learns_new_group",
+      "pass": true,
+      "details": {
+        "value": 31
+      }
+    },
+    {
+      "name": "second_expansion_retains_all_groups",
+      "pass": true,
+      "details": {
+        "values": [
+          31,
+          30,
+          32
+        ]
+      }
+    },
+    {
+      "name": "late_stream_retains_all_groups",
+      "pass": true,
+      "details": {
+        "values": [
+          32,
+          31,
+          31
+        ]
+      }
+    },
+    {
+      "name": "serialization_retains_all_groups",
+      "pass": true,
+      "details": {
+        "values": [
+          32,
+          31,
+          31
+        ]
+      }
+    },
+    {
+      "name": "all_96_outcomes_registered",
+      "pass": true,
+      "details": {
+        "value": 96
+      }
+    },
+    {
+      "name": "capacity_grows_32_64_128",
+      "pass": true,
+      "details": {
+        "value": [
+          32,
+          64,
+          128
+        ]
+      }
+    },
+    {
+      "name": "two_expansions_recorded",
+      "pass": true,
+      "details": {
+        "value": 2
+      }
+    },
+    {
+      "name": "final_capacity_is_bounded",
+      "pass": true,
+      "details": {
+        "value": 128
+      }
+    },
+    {
+      "name": "retention_covers_all_outcomes",
+      "pass": true,
+      "details": {
+        "value": 96
+      }
+    },
+    {
+      "name": "alpha6_fixed_head_rejects_33rd_outcome",
+      "pass": true,
+      "details": {}
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "total": 12,
+    "accuracy_pct": 100.0
+  },
+  "elapsed_seconds": 25.513225956999918,
+  "notes": [
+    "Controlled architecture benchmark; not a standardized intelligence benchmark.",
+    "Ninety-six outcomes share one recurrent mechanism and force two output-head expansions.",
+    "Old output rows are copied exactly and Adam moments are carried forward when capacity grows.",
+    "The fixed-capacity control reproduces alpha.6 behavior by setting the capacity ceiling to 32.",
+    "This demonstrates bounded elastic capacity, not unlimited world-model capacity or general reasoning."
+  ]
+}
