@@ -14,8 +14,15 @@ Arms, on the same data: own (no prior), single (0.6.3's MultiPopulationPrior ove
 consolidated (ConsolidatedPrior), family (a MultiPopulationPrior over the new system's own family only: a reference
 that knows the families, not a method).
 Scores: tv over the clean do-queries and plan regret (CAP1). Also the groups found (as family labels).
+
+Track 1 (--track=1, within one system, `CausalLayer.consolidate`): one system (the base world) learned over `SESSIONS`
+sessions of 100 passive and 40 design records, with memory for the newest KEEP_PASSIVE passive and KEEP_DESIGN design
+records. Kinds: stable; changed (one observed variable's tables redrawn after half the sessions). Arms (each its own
+layer and own design choices, the same seeds): all (unbounded memory), fifo (older records dropped), consolidated
+(older records become epochs, used while they agree), unguarded (epochs always used), since_change (a reference:
+unbounded, records after the change only). Scores at the end, against the final world: tv, regret, records stored.
 Usage: PYTHONHASHSEED=0 python benchmarks/consolidation_battery.py <network.bif | lab> <out.jsonl> --bases=a:b
-       [--spread=tight|loose] [--n-a=5] [--n-b=5] [--corrupt] [--max-states=N]
+       [--spread=tight|loose] [--n-a=5] [--n-b=5] [--corrupt] [--track=1] [--max-states=N]
 """
 import json
 import random
@@ -31,6 +38,50 @@ from priority_battery import regret  # noqa: E402
 from strategy_hardening import CONDITIONS, shifted, tv_of  # noqa: E402
 
 KINDS = ("related_a", "related_b", "changed", "foreign")
+SESSIONS, KEEP_PASSIVE, KEEP_DESIGN = 8, 200, 80
+
+
+def stored(layer) -> int:
+    """Entries stored (`state()`): recent passive records, recent design records per target, and epoch entries
+    (distinct records with a count)."""
+    st = layer.state()
+    return (len(st["passive"]) + sum(len(r) for r in st["design"].values())
+            + sum(len(e["passive"]) + sum(len(r) for r in e["design"].values()) for e in layer.epochs))
+
+
+def run_stream(path: str, base: int) -> dict:
+    w0 = M.lab_world(base) if path == "lab" else M.world(path, base)
+    obs = w0["observed"]
+    changed_var = random.Random(f"cons-t1:{base}").choice(obs)
+    w1 = mixed(w0, random.Random(f"cons-t1-change:{base}"), 1.0, only={changed_var})
+    out = {"base": base, "network": w0["network"], "observed": obs, "changed_variable": changed_var, "kinds": {}}
+    for kind in ("stable", "changed"):
+        final = w1 if kind == "changed" else w0
+        true = {(x, a): M.truth(final, {x: a}) for x in obs for a in range(final["k"][x])}
+        layers = {arm: M.CausalLayer(passive_fusion="safe") for arm in ("all", "fifo", "consolidated", "unguarded", "since_change")}
+        layers["unguarded"].epoch_fit = lambda e, recent, variables, edges, alpha: {v: True for v in variables}
+        stale = {}
+        for t in range(SESSIONS):
+            w = w1 if kind == "changed" and t >= SESSIONS // 2 else w0
+            for arm, layer in layers.items():
+                if arm == "since_change" and kind == "changed" and t < SESSIONS // 2:
+                    continue
+                M.learn(w, base * 1000 + 50 * ("stable", "changed").index(kind) + t, layer=layer, rounds=2, passive_total=100)
+                if arm in ("fifo", "consolidated", "unguarded"):
+                    found = layer.consolidate(obs, KEEP_PASSIVE, KEEP_DESIGN)
+                    if arm == "consolidated":
+                        stale = found
+                    if arm == "fifo":  # the older records are dropped instead
+                        layer.epochs = []
+                        layers[arm] = M.CausalLayer.from_state(layer.state())
+        res = {}
+        for arm, layer in layers.items():
+            res[arm] = {"tv": tv_of(layer, final, true), "regret": round(regret(layer, final, true), 5), "stored": stored(layer)}
+            if arm == "consolidated":
+                res[arm]["epochs"] = [[e["from"], e["to"]] for e in layer.epochs]
+                res[arm]["stale"] = stale
+        out["kinds"][kind] = res
+    return out
 
 
 def run_population(path: str, base: int, spread_name: str, n_a: int, n_b: int, corrupt: bool) -> dict:
@@ -89,7 +140,10 @@ def main():
     done = {json.loads(line)["base"] for line in out.open()} if out.exists() else set()
     with out.open("a") as fh:
         for base in range(a, b):
-            if base not in done:
+            if base not in done and arg("track") == "1":
+                fh.write(json.dumps(run_stream(path, base)) + "\n")
+                fh.flush()
+            elif base not in done:
                 rec = run_population(path, base, arg("spread", "tight"), int(arg("n-a", "5")), int(arg("n-b", "5")),
                                      "--corrupt" in sys.argv)
                 fh.write(json.dumps(rec) + "\n")

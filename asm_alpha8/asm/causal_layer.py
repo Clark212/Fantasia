@@ -116,20 +116,24 @@ class CausalLayer:
         self.design: dict[tuple, Counter] = defaultdict(Counter)  # (x randomized, its value, y target) -> counts of y
         self.design_n: Counter = Counter()  # y -> design records with y as a target
         self.design_rows: dict[str, list] = defaultdict(list)  # y -> [(randomized values, y's value)]
+        self.epochs: list[dict] = []  # 0.6.6: older records, consolidated (see `consolidate`)
+        self.hydrated = {"passive": 0, "design": {}}  # 0.6.6: leading records that come from epochs (not stored again)
 
     def state(self) -> dict:
         """INT1: everything needed to rebuild this layer exactly (JSON-ready): its settings and its records. Not kept:
         a transferred prior (0.5.6), a population or a claim prior; the caller restores those."""
+        hp, hd = self.hydrated["passive"], self.hydrated["design"]
         return {"settings": {"min_support": self.min_support, "alpha": self.alpha, "negligible": self.negligible,
                              "prior_strength": self.prior_strength, "controlled": self.controlled,
                              "mechanism_model": self.mechanism_model, "interactions": self.interactions,
                              "allocation": self.allocation, "passive_fusion": self.passive_fusion,
                              "corroborate": self.corroborate, "design_priority": self.design_priority},
-                "passive": [[t, r] for t, r in zip(self.passive_times, self.passive_rows)],
-                "design": {y: [[t, st, v] for t, (st, v) in zip(self.design_times[y], rows)] for y, rows in self.design_rows.items()},
+                "passive": [[t, r] for t, r in list(zip(self.passive_times, self.passive_rows))[hp:]],
+                "design": {y: [[t, st, v] for t, (st, v) in list(zip(self.design_times[y], rows))[hd.get(y, 0):]]
+                           for y, rows in self.design_rows.items()},
                 "do": [[x, xv, y, list(c.items())] for (x, xv, y), c in self.do.items()],
                 "experiments": [[x, xv, n] for (x, xv), n in self.experiments.items()],
-                "since": self.since, "clock": self.clock}
+                "since": self.since, "clock": self.clock, "epochs": self.epochs}
 
     @classmethod
     def from_state(cls, state: dict, **extra) -> CausalLayer:
@@ -149,7 +153,124 @@ class CausalLayer:
         for x, xv, n in state["experiments"]:
             layer.experiments[(x, xv)] = n
         layer.since, layer.clock = dict(state["since"]), state["clock"]
+        if state.get("epochs"):
+            layer.epochs = [dict(e) for e in state["epochs"]]
+            layer._hydrate(state)
         return layer
+
+    def consolidate(self, variables: list[str], keep_passive: int, keep_design: int, alpha: float = 0.001) -> dict:
+        """0.6.6 Knowledge Consolidation within one system (bounded memory). The records older than the newest
+        `keep_passive` passive records and `keep_design` design records become an epoch: the same records with
+        duplicates merged into counts (lossless), and their provenance (time span, record counts). Then every epoch is
+        checked against the recent records (`epoch_fit`): an epoch's design records serve a variable only while they
+        agree with its recent ones, and its passive records only while they agree for every variable. An epoch that
+        does not agree is stale: kept, with its provenance, but not used. Consecutive epochs that agree everywhere are
+        merged. The layer then holds the epochs in use, expanded, and the recent records; `state()` stores only the
+        epochs and the recent records. Returns {variable: indices of the epochs stale for it}."""
+        st = self.state()
+        times = sorted({t for rows in st["design"].values() for t, _, _ in rows})
+        cut_d = times[-keep_design] if keep_design and len(times) > keep_design else (times[-1] + 1 if not keep_design and times else -1)
+        cut_p = st["passive"][-keep_passive][0] if keep_passive and len(st["passive"]) > keep_passive else \
+            (st["passive"][-1][0] + 1 if not keep_passive and st["passive"] else -1)
+        old_p = [r for t, r in st["passive"] if t < cut_p]
+        old_d = {y: [(s_, v) for t, s_, v in rows if t < cut_d] for y, rows in st["design"].items()}
+        if old_p or any(old_d.values()):
+            span = [t for t, _ in st["passive"] if t < cut_p] + [t for t in times if t < cut_d]
+            counts_p = Counter(tuple(sorted(r.items())) for r in old_p)
+            counts_d = {y: Counter((tuple(sorted(s_.items())), v) for s_, v in rows) for y, rows in old_d.items() if rows}
+            self.epochs.append({"from": min(span), "to": max(span), "n_passive": len(old_p), "n_design": len(set(t for t in times if t < cut_d)),
+                                "passive": [[list(map(list, k)), n] for k, n in counts_p.items()],
+                                "design": {y: [[list(map(list, k)), v, n] for (k, v), n in c.items()] for y, c in counts_d.items()}})
+            st["passive"] = [x for x in st["passive"] if x[0] >= cut_p]
+            st["design"] = {y: [x for x in rows if x[0] >= cut_d] for y, rows in st["design"].items()}
+        recent = CausalLayer.from_state({**st, "epochs": []})
+        edges = recent.causal_graph(variables) if self.epochs else []
+        fits = [self.epoch_fit(e, recent, variables, edges, alpha) for e in self.epochs]
+        merged, merged_fits = [], []  # consecutive epochs that agree everywhere become one
+        for e, f in zip(self.epochs, fits):
+            if merged and all(merged_fits[-1].values()) and all(f.values()):
+                m = merged[-1]
+                cp = Counter({tuple(map(tuple, k)): n for k, n in m["passive"]})
+                cp.update({tuple(map(tuple, k)): n for k, n in e["passive"]})
+                design = {}
+                for y in set(m["design"]) | set(e["design"]):
+                    c = Counter()
+                    for k, v, n in m["design"].get(y, []) + e["design"].get(y, []):
+                        c[(tuple(map(tuple, k)), v)] += n
+                    design[y] = [[list(map(list, k)), v, n] for (k, v), n in c.items()]
+                merged[-1] = {"from": m["from"], "to": e["to"], "n_passive": m["n_passive"] + e["n_passive"],
+                              "n_design": m["n_design"] + e["n_design"],
+                              "passive": [[list(map(list, k)), n] for k, n in cp.items()], "design": design}
+            else:
+                merged.append(e)
+                merged_fits.append(f)
+        for e, f in zip(merged, merged_fits):
+            e["fit"] = f
+        self.epochs = merged
+        layer = CausalLayer.from_state({**st, "epochs": self.epochs})
+        for k in ("marginal", "see", "design", "design_n", "design_rows", "design_times", "passive_rows", "passive_times",
+                  "hydrated", "epochs"):
+            setattr(self, k, getattr(layer, k))
+        self._fits, self._graphs = {}, {}
+        return {v: [i for i, e in enumerate(self.epochs) if not e["fit"].get(v, True)] for v in variables}
+
+    def epoch_fit(self, e: dict, recent: CausalLayer, variables: list[str], edges: list, alpha: float) -> dict:
+        """0.6.6: {variable: does the epoch agree with the recent records?} Per variable, G-tests of homogeneity between
+        the epoch's and the recent records over the cells of v's parents in the recent graph: design records (as a
+        target), and passive records (Bonferroni over the two); nothing to compare agrees."""
+        from .meta_learning import chi2_sf
+        out = {}
+        for v in variables:
+            ps, p_min = sorted(a for a, b in edges if b == v), 1.0
+            old_d = [(dict(map(tuple, k)), val, n) for k, val, n in e["design"].get(v, [])]
+            old_p = [(dict(map(tuple, k)), dict(map(tuple, k)).get(v), n) for k, n in e["passive"]]
+            new_d = [(s_, val, 1) for s_, val in recent.design_rows.get(v, [])]
+            new_p = [(r, r.get(v), 1) for r in recent.passive_rows]
+            for old, new in ((old_d, new_d), (old_p, new_p)):
+                tables: dict = defaultdict(lambda: (Counter(), Counter()))
+                for i, rows in enumerate((old, new)):
+                    for s_, val, n in rows:
+                        if val is not None and all(p in s_ for p in ps):
+                            tables[tuple(s_[p] for p in ps)][i][val] += n
+                g = df = 0.0
+                for a, b in tables.values():
+                    na, nb, vals = sum(a.values()), sum(b.values()), set(a) | set(b)
+                    if not (na and nb):
+                        continue
+                    for val in vals:
+                        tot = a[val] + b[val]
+                        g += sum(2 * o * math.log(o * (na + nb) / (tot * n)) for o, n in ((a[val], na), (b[val], nb)) if o)
+                    df += len(vals) - 1
+                if df:
+                    p_min = min(p_min, chi2_sf(g, int(df)))
+            out[v] = min(1.0, 2 * p_min) >= alpha
+        return out
+
+    def _hydrate(self, state: dict) -> None:
+        """0.6.6: rebuild the records from `state`: the epochs' records in use (see `consolidate`), then the recent."""
+        events = []
+        for e in self.epochs:
+            fit = e.get("fit", {})
+            if all(fit.values()):
+                events += [(e["from"], 0, dict(map(tuple, k))) for k, n in e["passive"] for _ in range(n)]
+            for y, rows in e["design"].items():
+                if fit.get(y, True):
+                    events += [(e["from"], 1, (dict(map(tuple, k)), {y: v})) for k, v, n in rows for _ in range(n)]
+        fresh = CausalLayer.from_state({**state, "epochs": []})
+        for k in ("marginal", "see", "design", "design_n", "design_rows", "design_times", "passive_rows", "passive_times"):
+            setattr(self, k, getattr(type(self)(), k))
+        for t, kind, data in events:
+            self.clock = t
+            self.observe(data) if kind == 0 else self.observe_design(*data)
+        self.hydrated = {"passive": len(self.passive_rows), "design": {y: len(r) for y, r in self.design_rows.items()}}
+        for t, r in zip(fresh.passive_times, fresh.passive_rows):
+            self.clock = t
+            self.observe(r)
+        for y, rows in fresh.design_rows.items():
+            for t, (s_, v) in zip(fresh.design_times[y], rows):
+                self.clock = t
+                self.observe_design(s_, {y: v})
+        self.clock = state["clock"]
 
     def observe(self, values: dict[str, Any]) -> None:
         """A passive record: nothing was set by ASM."""

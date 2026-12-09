@@ -45,7 +45,7 @@ from .procedure_cortex import ProcedureCortex
 from .proposal_contract import validate_proposal
 from .evidence_dependency import EvidenceDependencyModel
 from .causal_layer import CausalLayer
-from .meta_learning import ClaimPrior, MultiPopulationPrior, PopulationPrior
+from .meta_learning import ClaimPrior, ConsolidatedPrior, MultiPopulationPrior, PopulationPrior
 
 
 class ASMEngine:
@@ -310,14 +310,15 @@ class ASMEngine:
         )
         self.causal_population = PopulationPrior(bias_prior=self.cfg.causal_meta_passive_bias)  # 0.6.0: finished related systems
         self.causal_claims = ClaimPrior(self.cfg.causal_claim_q)  # EXT3: how rare and how large effects were
-        self.causal_multi = MultiPopulationPrior(passive_guard=True)  # 0.6.5: finished systems, any number of values
+        multi = ConsolidatedPrior if self.cfg.causal_consolidation else MultiPopulationPrior  # 0.6.6: in groups
+        self.causal_multi = multi(passive_guard=True)  # 0.6.5: finished systems, any number of values
         saved = self.memory.get_kv(self.CAUSAL_KEY) if self.cfg.causal_memory else None
         if saved:  # INT1: causal knowledge restored from the engine's memory
             self.causal_population = PopulationPrior.from_state(saved["population"])
             if "claims" in saved:
                 self.causal_claims = ClaimPrior.from_state(saved["claims"])
             if "multi" in saved:
-                self.causal_multi = MultiPopulationPrior.from_state(saved["multi"])
+                self.causal_multi = multi.from_state(saved["multi"])
             self.causal = CausalLayer.from_state(saved["layer"], passive_fusion=self.cfg.causal_passive_fusion,
                                                  design_priority=self.cfg.causal_design_priority, **self._causal_priors())
         else:
@@ -1081,6 +1082,12 @@ class ASMEngine:
         if self.cfg.causal_multi_prior:  # 0.6.5
             self.causal_multi.record(self.causal, list(variables))
         self.causal = self._new_causal_layer()
+
+    # 0.6.6 Knowledge Consolidation.
+    def consolidate_causal_memory(self, variables: list, keep_passive: int, keep_design: int) -> dict:
+        """Bound the current system's records: older ones become epochs, used while they agree with the recent ones
+        (CausalLayer.consolidate). Returns {variable: indices of the epochs stale for it}."""
+        return self.causal.consolidate(list(variables), int(keep_passive), int(keep_design))
 
     # 0.5.6 Causal Generalization.
     def transfer_causal_model(self, source) -> None:

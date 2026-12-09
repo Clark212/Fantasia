@@ -376,6 +376,8 @@ class ASMConfig:
     # check) from finished systems and lends it to new ones (it takes the population slot); and 0.6.2's priorities
     causal_multi_prior: bool = False
     causal_design_priority: str = "coverage"  # 'coverage' | 'value'
+    # 0.6.6 (opt-in, with causal_multi_prior): finished systems are kept in a ConsolidatedPrior (groups that agree)
+    causal_consolidation: bool = False
     # Honesty guard for ProcedureCortex predictions outside the evidence range: 'abstain' (default since DEV3.3) | 'discount' | 'off' (pre-DEV3.2 behaviour).
     procedure_extrapolation_guard: str = "abstain"
     procedure_extrapolation_confidence_cap: float = 0.5
