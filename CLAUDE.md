@@ -42,8 +42,31 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - keep experimental implementations opt-in;
     - require independent validation;
     - never promote on historical benchmarks alone.
-  - **The owner's decision B (2026-12-09):** 0.6.6 is Knowledge Consolidation. Its five development areas and seven
-    acceptance criteria are still to be received from the owner.
+  - **The owner's decision B (2026-12-09): 0.6.6 Knowledge Consolidation.** ASM turns acquired knowledge into
+    reliable, reusable knowledge, without losing important information or reinforcing incorrect conclusions.
+    - **Five areas:** integration, redundancy reduction, conflict resolution (preserve uncertainty), retention,
+      reusability.
+    - **Seven criteria, all mandatory:**
+      - G1: no silent loss of useful knowledge;
+      - G2: no false certainty from contradictions;
+      - G3: provenance and confidence kept;
+      - G4: held-out gain;
+      - G5: useful across task families;
+      - G6: incorrect knowledge correctable;
+      - G7: no regressions.
+    - **Two tracks, evaluated separately, then combined:**
+      - Track 1, within one system: merge redundant records, stale beliefs after change, correction, bounded memory,
+        provenance;
+      - Track 2, across systems: integration, transferable relations, incompatible knowledge, system context, no
+        harmful transfer.
+    - **Phases:** 0.6.6.1-0.6.6.6 are development stages. There is one pre-registered held-out gate at 0.6.6.7 (owner:
+      "One final gate").
+    - **The gate's requirements:** the six axes, plus two never-used external networks, **survey and asia** (owner:
+      "Both").
+    - **Scope (assumption):** causal knowledge only (records, mechanisms, graphs, the prior from past systems).
+  - **The owner (2026-12-09): a fresh-world comparison of native and neural transition guesses runs in parallel and
+    first.** It has its own pre-registration, worlds and results. Neither study may affect the other's held-out
+    data.
 - Earlier: **0.6.4 Analogical Transfer (2026-12-05; the owner's "Analogical transfer"): gate G64 not passed (27 of 28);
   not reached; stopped for the owner** (`asm_alpha8/STAGE6_ANALOGICAL_TRANSFER_0_6_4.md`; pre-registration
   `benchmarks/preregistration/analogy_study.md`; battery `benchmarks/analogy_battery.py`, `analogy_analyze.py`; records
