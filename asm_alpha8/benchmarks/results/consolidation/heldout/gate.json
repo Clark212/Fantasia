@@ -1,0 +1,469 @@
+{
+ "lab": {
+  "populations": 40,
+  "combined": 40,
+  "worlds": 40
+ },
+ "survey": {
+  "populations": 40,
+  "combined": 40,
+  "worlds": 40
+ },
+ "asia": {
+  "populations": 40,
+  "combined": 40,
+  "worlds": 40
+ },
+ "criteria": {
+  "lab C1 related tv vs own": {
+   "diff": 0.0244,
+   "lo": 0.02,
+   "hi": 0.029,
+   "margin": 0.0,
+   "passed": true
+  },
+  "lab C2 related tv vs single": {
+   "diff": 0.0136,
+   "lo": 0.0094,
+   "hi": 0.018,
+   "margin": 0.0,
+   "passed": true
+  },
+  "lab C3 related regret vs own": {
+   "diff": 0.0495,
+   "lo": 0.0329,
+   "hi": 0.0677,
+   "margin": 0.0,
+   "passed": true
+  },
+  "lab C4 related tv vs own, same,0.0": {
+   "diff": 0.0267,
+   "lo": 0.0218,
+   "hi": 0.0319,
+   "margin": 0.005,
+   "passed": true
+  },
+  "lab C4 related tv vs own, same,0.5": {
+   "diff": 0.0199,
+   "lo": 0.0162,
+   "hi": 0.0239,
+   "margin": 0.005,
+   "passed": true
+  },
+  "lab C4 related tv vs own, shifted,0.0": {
+   "diff": 0.0302,
+   "lo": 0.0237,
+   "hi": 0.0371,
+   "margin": 0.005,
+   "passed": true
+  },
+  "lab C4 related tv vs own, shifted,0.5": {
+   "diff": 0.0209,
+   "lo": 0.0152,
+   "hi": 0.0268,
+   "margin": 0.005,
+   "passed": true
+  },
+  "lab C5 foreign tv vs own": {
+   "diff": -0.0103,
+   "lo": -0.0159,
+   "hi": -0.0055,
+   "margin": 0.02,
+   "passed": true
+  },
+  "lab C6 foreign tv vs single": {
+   "diff": -0.0026,
+   "lo": -0.0088,
+   "hi": 0.0027,
+   "margin": 0.015,
+   "passed": true
+  },
+  "lab C7 changed tv vs own": {
+   "diff": 0.0039,
+   "lo": -0.0013,
+   "hi": 0.0092,
+   "margin": 0.01,
+   "passed": true
+  },
+  "lab C8 families never share a group": {
+   "rate": 1.0,
+   "need": 0.9,
+   "passed": true
+  },
+  "lab C9 corrupted system kept apart from A": {
+   "rate": 0.975,
+   "need": 0.9,
+   "passed": true
+  },
+  "lab C10 groups partition the systems": {
+   "rate": 1.0,
+   "need": 1.0,
+   "passed": true
+  },
+  "lab C11 stable: no loss against unbounded memory": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "margin": 0.005,
+   "passed": true
+  },
+  "lab C12 stable: stores less than unbounded memory": {
+   "rate": 1.0,
+   "need": 1.0,
+   "passed": true
+  },
+  "lab C13 stable tv vs fifo": {
+   "diff": 0.0444,
+   "lo": 0.0356,
+   "hi": 0.0535,
+   "margin": 0.0,
+   "passed": true
+  },
+  "lab C14 changed tv vs unbounded memory": {
+   "diff": 0.0196,
+   "lo": 0.0072,
+   "hi": 0.0321,
+   "margin": 0.0,
+   "passed": true
+  },
+  "lab C15 changed tv vs fifo": {
+   "diff": 0.0193,
+   "lo": 0.0131,
+   "hi": 0.0258,
+   "margin": 0.0,
+   "passed": true
+  },
+  "lab C16 every record accounted for": {
+   "rate": 1.0,
+   "need": 1.0,
+   "passed": true
+  },
+  "lab C17 changed variable found stale": {
+   "rate": 0.825,
+   "need": 0.6,
+   "passed": true
+  },
+  "lab C18 stable: false stale flags": {
+   "rate": 0.0,
+   "max": 0.05,
+   "passed": true
+  },
+  "lab C19 combined: related tv vs own": {
+   "diff": 0.0232,
+   "lo": 0.0191,
+   "hi": 0.0272,
+   "margin": 0.0,
+   "passed": true
+  },
+  "lab C20 combined: foreign tv vs own": {
+   "diff": -0.0126,
+   "lo": -0.0186,
+   "hi": -0.0076,
+   "margin": 0.02,
+   "passed": true
+  },
+  "survey C1 related tv vs own": {
+   "diff": 0.0129,
+   "lo": 0.0096,
+   "hi": 0.0161,
+   "margin": 0.0,
+   "passed": true
+  },
+  "survey C2 related tv vs single": {
+   "diff": 0.0106,
+   "lo": 0.007,
+   "hi": 0.0146,
+   "margin": 0.0,
+   "passed": true
+  },
+  "survey C3 related regret vs own": {
+   "diff": 0.0187,
+   "lo": 0.0088,
+   "hi": 0.03,
+   "margin": 0.0,
+   "passed": true
+  },
+  "survey C4 related tv vs own, same,0.0": {
+   "diff": 0.0124,
+   "lo": 0.0099,
+   "hi": 0.0152,
+   "margin": 0.005,
+   "passed": true
+  },
+  "survey C4 related tv vs own, same,0.5": {
+   "diff": 0.0085,
+   "lo": 0.0063,
+   "hi": 0.0107,
+   "margin": 0.005,
+   "passed": true
+  },
+  "survey C4 related tv vs own, shifted,0.0": {
+   "diff": 0.0185,
+   "lo": 0.0134,
+   "hi": 0.0236,
+   "margin": 0.005,
+   "passed": true
+  },
+  "survey C4 related tv vs own, shifted,0.5": {
+   "diff": 0.012,
+   "lo": 0.0072,
+   "hi": 0.017,
+   "margin": 0.005,
+   "passed": true
+  },
+  "survey C5 foreign tv vs own": {
+   "diff": -0.0048,
+   "lo": -0.008,
+   "hi": -0.0018,
+   "margin": 0.02,
+   "passed": true
+  },
+  "survey C6 foreign tv vs single": {
+   "diff": -0.0019,
+   "lo": -0.0081,
+   "hi": 0.0047,
+   "margin": 0.015,
+   "passed": true
+  },
+  "survey C7 changed tv vs own": {
+   "diff": -0.0051,
+   "lo": -0.0083,
+   "hi": -0.0024,
+   "margin": 0.01,
+   "passed": true
+  },
+  "survey C8 families never share a group": {
+   "rate": 1.0,
+   "need": 0.9,
+   "passed": true
+  },
+  "survey C9 corrupted system kept apart from A": {
+   "rate": 0.95,
+   "need": 0.9,
+   "passed": true
+  },
+  "survey C10 groups partition the systems": {
+   "rate": 1.0,
+   "need": 1.0,
+   "passed": true
+  },
+  "survey C11 stable: no loss against unbounded memory": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "margin": 0.005,
+   "passed": true
+  },
+  "survey C12 stable: stores less than unbounded memory": {
+   "rate": 1.0,
+   "need": 1.0,
+   "passed": true
+  },
+  "survey C13 stable tv vs fifo": {
+   "diff": 0.008,
+   "lo": 0.0058,
+   "hi": 0.0103,
+   "margin": 0.0,
+   "passed": true
+  },
+  "survey C14 changed tv vs unbounded memory": {
+   "diff": 0.0325,
+   "lo": 0.023,
+   "hi": 0.0423,
+   "margin": 0.0,
+   "passed": true
+  },
+  "survey C15 changed tv vs fifo": {
+   "diff": 0.0095,
+   "lo": 0.0054,
+   "hi": 0.0137,
+   "margin": 0.0,
+   "passed": true
+  },
+  "survey C16 every record accounted for": {
+   "rate": 1.0,
+   "need": 1.0,
+   "passed": true
+  },
+  "survey C17 changed variable found stale": {
+   "rate": 0.825,
+   "need": 0.6,
+   "passed": true
+  },
+  "survey C18 stable: false stale flags": {
+   "rate": 0.0,
+   "max": 0.05,
+   "passed": true
+  },
+  "survey C19 combined: related tv vs own": {
+   "diff": 0.0133,
+   "lo": 0.0106,
+   "hi": 0.0161,
+   "margin": 0.0,
+   "passed": true
+  },
+  "survey C20 combined: foreign tv vs own": {
+   "diff": -0.0047,
+   "lo": -0.0076,
+   "hi": -0.002,
+   "margin": 0.02,
+   "passed": true
+  },
+  "asia C1 related tv vs own": {
+   "diff": 0.0232,
+   "lo": 0.019,
+   "hi": 0.0277,
+   "margin": 0.0,
+   "passed": true
+  },
+  "asia C2 related tv vs single": {
+   "diff": 0.0117,
+   "lo": 0.007,
+   "hi": 0.0164,
+   "margin": 0.0,
+   "passed": true
+  },
+  "asia C3 related regret vs own": {
+   "diff": 0.0611,
+   "lo": 0.0396,
+   "hi": 0.0861,
+   "margin": 0.0,
+   "passed": true
+  },
+  "asia C4 related tv vs own, same,0.0": {
+   "diff": 0.0395,
+   "lo": 0.0325,
+   "hi": 0.0467,
+   "margin": 0.005,
+   "passed": true
+  },
+  "asia C4 related tv vs own, same,0.5": {
+   "diff": 0.0243,
+   "lo": 0.0184,
+   "hi": 0.0309,
+   "margin": 0.005,
+   "passed": true
+  },
+  "asia C4 related tv vs own, shifted,0.0": {
+   "diff": 0.0178,
+   "lo": 0.013,
+   "hi": 0.0229,
+   "margin": 0.005,
+   "passed": true
+  },
+  "asia C4 related tv vs own, shifted,0.5": {
+   "diff": 0.0111,
+   "lo": 0.0073,
+   "hi": 0.0152,
+   "margin": 0.005,
+   "passed": true
+  },
+  "asia C5 foreign tv vs own": {
+   "diff": -0.0033,
+   "lo": -0.0057,
+   "hi": -0.001,
+   "margin": 0.02,
+   "passed": true
+  },
+  "asia C6 foreign tv vs single": {
+   "diff": -0.0007,
+   "lo": -0.0061,
+   "hi": 0.0047,
+   "margin": 0.015,
+   "passed": true
+  },
+  "asia C7 changed tv vs own": {
+   "diff": 0.0097,
+   "lo": 0.0053,
+   "hi": 0.0145,
+   "margin": 0.01,
+   "passed": true
+  },
+  "asia C8 families never share a group": {
+   "rate": 1.0,
+   "need": 0.9,
+   "passed": true
+  },
+  "asia C9 corrupted system kept apart from A": {
+   "rate": 0.975,
+   "need": 0.9,
+   "passed": true
+  },
+  "asia C10 groups partition the systems": {
+   "rate": 1.0,
+   "need": 1.0,
+   "passed": true
+  },
+  "asia C11 stable: no loss against unbounded memory": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "margin": 0.005,
+   "passed": true
+  },
+  "asia C12 stable: stores less than unbounded memory": {
+   "rate": 1.0,
+   "need": 1.0,
+   "passed": true
+  },
+  "asia C13 stable tv vs fifo": {
+   "diff": 0.1226,
+   "lo": 0.1075,
+   "hi": 0.1384,
+   "margin": 0.0,
+   "passed": true
+  },
+  "asia C14 changed tv vs unbounded memory": {
+   "diff": 0.0197,
+   "lo": 0.0059,
+   "hi": 0.0337,
+   "margin": 0.0,
+   "passed": true
+  },
+  "asia C15 changed tv vs fifo": {
+   "diff": 0.0695,
+   "lo": 0.057,
+   "hi": 0.0827,
+   "margin": 0.0,
+   "passed": true
+  },
+  "asia C16 every record accounted for": {
+   "rate": 1.0,
+   "need": 1.0,
+   "passed": true
+  },
+  "asia C17 changed variable found stale": {
+   "rate": 0.825,
+   "need": 0.6,
+   "passed": true
+  },
+  "asia C18 stable: false stale flags": {
+   "rate": 0.0,
+   "max": 0.05,
+   "passed": true
+  },
+  "asia C19 combined: related tv vs own": {
+   "diff": 0.0235,
+   "lo": 0.0194,
+   "hi": 0.0279,
+   "margin": 0.0,
+   "passed": true
+  },
+  "asia C20 combined: foreign tv vs own": {
+   "diff": -0.0032,
+   "lo": -0.0057,
+   "hi": -0.0009,
+   "margin": 0.02,
+   "passed": true
+  },
+  "C21 test suites pass": {
+   "passed": true
+  },
+  "C22 0.6.3 and 0.6.5 records reproduce exactly": {
+   "passed": true
+  }
+ },
+ "criteria_passed": 71,
+ "of": 71,
+ "passed": true
+}

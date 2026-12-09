@@ -17,7 +17,26 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.6.5 Integrated Stage 6 learner reached (2026-12-07; the owner's "Integrated stack"): gate G65 passed
+- Latest: **0.6.6 Knowledge Consolidation reached (2026-12-09; the owner's Decision B): gate G66 passed (71 of 71)
+  on lab bases 13000-13039 and survey and asia (external)** (`asm_alpha8/STAGE6_KNOWLEDGE_CONSOLIDATION_0_6_6.md`;
+  pre-registration `benchmarks/preregistration/consolidation_study.md`; battery `benchmarks/consolidation_battery.py`,
+  `consolidation_analyze.py`; records `benchmarks/results/consolidation/`).
+  - **Track 1:** `CausalLayer.consolidate` makes lossless epochs that serve only while they agree with recent records
+    (`epoch_fit`, G-test at .001). Stale epochs are kept, and `state()` stores only epochs and recent records.
+  - **Track 2:** `meta_learning.ConsolidatedPrior` groups earlier systems (leave-one-out cut) and borrows only through a
+    predictive guard. It has `groups()` and `forget(id)`.
+  - **Engine:** `ASMConfig.causal_consolidation` (opt-in) and `consolidate_causal_memory`.
+  - **The result:** related tv −.013 to −.024; stable memory loses exactly 0 at a third of the storage; changed worlds
+    tv −.020 to −.033 against unbounded memory; 0 false stale flags.
+  - **Unfavourable, not gated:** Track 1 changed-world regret is worse than unbounded memory on asia (−.031
+    [−.063, −.004]) and on lab (−.026, interval reaches 0).
+  - **Deviation:** runs used `python3 -P -s` (`-I` ignores PYTHONHASHSEED).
+  - **Recording:** `externally_validated`; `main` fast-forwarded. **Next:** 0.6.7, the owner's call.
+  - **GT1** (native vs neural transition guesses, `benchmarks/preregistration/transition_fresh_study.md`): its
+    transition part fails T3 (unseen −.031 [−.039, −.023]), so GT1 does not pass and neural stays the default.
+    Its planning part (Stage 4 seeds 4000-4019) is still running in `results/transition_fresh/heldout/closure_*`;
+    resume the shards, concatenate them, then run `transition_fresh_analyze.py` and write `TRANSITION_FRESH_GT1.md`.
+- Earlier: **0.6.5 Integrated Stage 6 learner reached (2026-12-07; the owner's "Integrated stack"): gate G65 passed
   (28 of 28) on sachs (external) and lab bases 9000-9039** (`asm_alpha8/STAGE6_INTEGRATED_LEARNER_0_6_5.md`;
   pre-registration `benchmarks/preregistration/integrated_study.md`; battery `benchmarks/integrated_battery.py`,
   `integrated_analyze.py`; records `benchmarks/results/integrated/`).
@@ -27,7 +46,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **The result:** related tv −.005 to −.010 and regret −.015 to −.023; changed systems gain; foreign −.002.
   - **Caveats:** no_memory equals default in every case, because the value priority never acts at 40-80 records.
     Foreign systems borrow in about 90% of cases.
-  - **Recording:** `externally_validated`; `main` fast-forwarded. **Next:** 0.6.6, the owner's call.
+  - **Recording:** `externally_validated`; `main` fast-forwarded.
   - **PyTorch (the owner's rules and "Go", 2026-12-08; `asm_alpha8/NEURAL_COMPONENT_POLICY.md`):** optional, no GPU;
     neural outputs are advisory.
     - Without torch: 396 passed, 61 skipped (`tests/conftest.py` lists the 56 torch tests). With torch: 470/1.

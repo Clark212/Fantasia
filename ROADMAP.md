@@ -361,6 +361,17 @@ of 28) on win95pts (external) and fresh lab worlds.**
 - **Foreign systems:** they cost .002, inside the .02 margin.
 - **What carries the gain:** the prior surviving restarts. The value priority never acted at these budgets.
 - **Next:** 0.6.6 (the owner's call).
+
+**0.6.6 Knowledge Consolidation reached (2026-12-09; gate G66 passed, 71 of 71, with survey and asia external;
+`asm_alpha8/STAGE6_KNOWLEDGE_CONSOLIDATION_0_6_6.md`):**
+- **Within a system:** older records become lossless epochs that serve only while they agree with recent records.
+  - Stable memory loses nothing at a third of the storage.
+  - After a change, stale epochs are set aside but kept. Query error is .020-.033 lower than with unbounded memory.
+- **Across systems:** earlier systems are grouped, so contradicting families are never pooled and a corrupted system
+  is isolated. A predictive guard decides whether to borrow. Related error falls .013-.024; foreign systems cost
+  ≤ .013, inside the margin.
+- **Not gated, unfavourable:** after a change, planning regret is worse than with unbounded memory on asia (−.031).
+- **Opt-in; next:** 0.6.7 (the owner's call).
 Learn how to learn more effectively.
 
 **0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;
