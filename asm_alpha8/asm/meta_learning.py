@@ -335,3 +335,145 @@ class MultiPopulationPrior:
             return 1.0
         stat = sum((c[a] / n - m) ** 2 / (m * (1 - m) / n + t + s + 1e-9) for a, (m, t, s) in pooled.items())
         return chi2_sf(stat, len(dom) - 1)
+
+
+class ConsolidatedPrior:
+    """0.6.6 Knowledge Consolidation, across systems: earlier systems sorted into groups that agree, each group a
+    MultiPopulationPrior (integration, with its guards), so that knowledge that contradicts is kept apart instead of
+    pooled into one blurred prior. Systems are compared by the mean total-variation distance of their mechanism cells
+    (P(v | do(parents)) over the parents of the consensus graph); the groups are the cut of the average-linkage tree
+    that predicts the earlier systems best (`groups`).
+    A new system borrows from the group under which its own records are least surprising (`surprise`), and only if
+    that group's guards accept it. Provenance: every system has an id (`ids`), and `groups()` lists the members of each group.
+    Correction: `forget(id)` removes a system's knowledge (the groups are recomputed).
+    Note: the group chosen by the last `misfit` call serves `consensus` and `cell_dist` (one new system at a time)."""
+
+    def __init__(self, alpha: float = 0.01, passive_guard: bool = True) -> None:
+        self.alpha, self.passive_guard = float(alpha), bool(passive_guard)
+        self.layers: list = []
+        self.ids: list = []
+        self.bias_prior = False
+        self._groups = None
+        self._active = None
+
+    @property
+    def tasks(self) -> int:
+        return len(self.layers)
+
+    def record(self, layer, variables: list[str], system_id=None) -> None:
+        holder = MultiPopulationPrior()
+        holder.record(layer, variables)  # (the detached copy and its graph)
+        self.layers.append(holder.layers[0])
+        self.ids.append(system_id if system_id is not None else len(self.ids))
+        self.variables, self._groups, self._active = list(variables), None, None
+
+    def forget(self, system_id) -> None:
+        i = self.ids.index(system_id)
+        del self.layers[i], self.ids[i]
+        self._groups, self._active = None, None
+
+    def state(self) -> dict:
+        return {"alpha": self.alpha, "passive_guard": self.passive_guard, "ids": list(self.ids),
+                "variables": getattr(self, "variables", []), "layers": [layer.state() for layer in self.layers]}
+
+    @classmethod
+    def from_state(cls, state: dict):
+        from .causal_layer import CausalLayer
+        prior = cls(state["alpha"], state["passive_guard"])
+        prior.layers = [CausalLayer.from_state(s) for s in state["layers"]]
+        prior.ids, prior.variables = list(state["ids"]), list(state["variables"])
+        return prior
+
+    def _cells(self, layer, edges: set) -> dict:
+        out = {}
+        for v in self.variables:
+            parents, dom = sorted(a for a, b in edges if b == v), layer.domain(v)
+            counts: dict = {}
+            for st, val in layer._rows(v):
+                if all(p in st for p in parents):
+                    counts.setdefault(tuple(st[p] for p in parents), Counter())[val] += 1
+            for cfg, c in counts.items():
+                n = sum(c.values())
+                out[(v, cfg)] = {a: (c[a] + 0.5) / (n + 0.5 * len(dom)) for a in dom}
+        return out
+
+    def distance(self, i: int, j: int, cells: list) -> float:
+        shared = set(cells[i]) & set(cells[j])
+        tv = [0.5 * sum(abs(cells[i][k][a] - cells[j][k].get(a, 0.0)) for a in cells[i][k]) for k in shared]
+        return sum(tv) / len(tv) if tv else 1.0
+
+    def groups(self) -> list[list]:
+        """The groups, as lists of system ids. Candidate partitions are the cuts of an average-linkage tree (1 to 5
+        groups); the cut chosen predicts the earlier systems best: the least total surprise of each system's records
+        under the rest of its group (leave one out; a system alone is predicted as uniform)."""
+        if self._groups is None:
+            whole = MultiPopulationPrior()
+            whole.layers = self.layers
+            edges = whole.consensus(self.variables)
+            cells = [self._cells(layer, edges) for layer in self.layers]
+            n = len(self.layers)
+            d = {(i, j): self.distance(i, j, cells) for i in range(n) for j in range(i + 1, n)}
+            clusters, cuts = [[i] for i in range(n)], {}
+            while clusters:
+                if len(clusters) <= 5:
+                    cuts[len(clusters)] = [list(c) for c in clusters]
+                if len(clusters) == 1:
+                    break
+                link = lambda a, b: sum(d[min(x, y), max(x, y)] for x in a for y in b) / (len(a) * len(b))  # noqa: E731
+                _, a, b = min((link(a, b), ia, ib) for ia, a in enumerate(clusters)
+                              for ib, b in enumerate(clusters) if ia < ib)
+                clusters[a] = clusters[a] + clusters[b]
+                del clusters[b]
+
+            def loo(cut):
+                total = 0.0
+                for members in cut:
+                    for i in members:
+                        g = MultiPopulationPrior()
+                        g.layers = [self.layers[j] for j in members if j != i]
+                        total += self.surprise(g, self.layers[i], self.variables)
+                return total
+            best = min(sorted(cuts), key=lambda k: loo(cuts[k]))
+            self._groups = []
+            for members in cuts[best]:
+                g = MultiPopulationPrior(self.alpha, passive_guard=self.passive_guard)
+                g.layers = [self.layers[i] for i in sorted(members)]
+                self._groups.append(([self.ids[i] for i in sorted(members)], g))
+        return [ids for ids, _ in self._groups]
+
+    @staticmethod
+    def surprise(g, layer, variables: list[str]) -> float:
+        """Total surprise -log P of the new system's records under group g: design records under g's pooled cells
+        (parents from g's consensus graph), passive records under g's mean passive frequencies; a record g has no
+        cell for counts as uniform, so every group is scored on the same records."""
+        edges, total = (g.consensus(variables) if g.layers else set()), 0.0
+        for v in variables:
+            parents, dom = sorted(a for a, b in edges if b == v), layer.domain(v)
+            if not g.layers:
+                total += math.log(len(dom)) * (len(layer._rows(v)) + sum(v in r for r in layer.passive_rows))
+                continue
+            for st, val in layer._rows(v):
+                pop = g.cell_dist(v, parents, tuple(st.get(p) for p in parents), dom) \
+                    if all(p in st for p in parents) else None
+                total -= math.log(max(pop[0].get(val, 0.0), 1e-6)) if pop else -math.log(len(dom))
+            freq = Counter()
+            for past in g.layers:
+                c = Counter(r[v] for r in past.passive_rows if v in r)
+                n = sum(c.values())
+                for a in dom:
+                    freq[a] += (c[a] + 0.5) / (n + 0.5 * len(dom)) / len(g.layers)
+            total -= sum(math.log(max(freq[r[v]], 1e-6)) for r in layer.passive_rows if v in r)
+        return total
+
+    def misfit(self, layer, variables: list[str]) -> tuple[float, dict]:
+        """The group under which the new system's records are least surprising serves it; its guards decide
+        (p-value, {variable: p-value})."""
+        self.groups()
+        self._active = min(self._groups, key=lambda ig: self.surprise(ig[1], layer, variables))[1]
+        return self._active.misfit(layer, variables)
+
+    def consensus(self, variables: list[str]) -> set:
+        return self._active.consensus(variables) if self._active is not None else set()
+
+    def cell_dist(self, v: str, parents: list[str], cfg: tuple, dom: list):
+        return self._active.cell_dist(v, parents, cfg, dom) if self._active is not None else None
