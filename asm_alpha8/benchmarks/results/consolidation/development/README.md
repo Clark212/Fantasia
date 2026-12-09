@@ -15,3 +15,15 @@ version of `ConsolidatedPrior` during development:
   variables).
 - `t1_alpha001.jsonl`: at .001 (the default since). Stable worlds equal unbounded memory; changed worlds .0558 against
   .0793 (unbounded), .0831 (fifo) and .0748 (records after the change only); the changed variable flagged in 16/20.
+
+## Track 2, the guard (lab bases 12000-12019 and alarm bases 0-19; alarm was used before, by 0.6.4's development)
+Every file is `consolidation_battery.py` with one `ConsolidatedPrior` variant; `summarize.py <file>` prints the table.
+On alarm, the group guards (0.6.3's, with the passive check) refused shifted-passive systems, which the wide single
+prior let through, so the single prior planned better there. Variants tried, in order:
+- `*_pooled_structure_*`: consensus edges from all systems (no help; reverted);
+- `*_no_passive_guard_*`: group guards on design records only (related gains, but foreign −.020);
+- `*_predictive_sum_*`: borrow only if the group predicts the system's design records better than the system does
+  (leave one out), per variable and summed over all; foreign protected, changed systems weaker;
+- `*_predictive_pervar_*`, `*_predictive_majority_*`: per variable only, or a majority (foreign −.018 to −.022);
+- `*_predictive_trimmed_*`: the sum without the variable predicted worst (three or more variables). The default.
+`t2_final_corrupt` and `t2_final_loose` re-check the default; `alarm_track1` is Track 1 on alarm.

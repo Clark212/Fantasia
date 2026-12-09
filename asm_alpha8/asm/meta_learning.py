@@ -348,8 +348,9 @@ class ConsolidatedPrior:
     Correction: `forget(id)` removes a system's knowledge (the groups are recomputed).
     Note: the group chosen by the last `misfit` call serves `consensus` and `cell_dist` (one new system at a time)."""
 
-    def __init__(self, alpha: float = 0.01, passive_guard: bool = True) -> None:
+    def __init__(self, alpha: float = 0.01, passive_guard: bool = True, guard: str = "predictive") -> None:
         self.alpha, self.passive_guard = float(alpha), bool(passive_guard)
+        self.guard = guard  # 'test': the group's own guards; 'predictive': see `predictive`
         self.layers: list = []
         self.ids: list = []
         self.bias_prior = False
@@ -470,7 +471,34 @@ class ConsolidatedPrior:
         (p-value, {variable: p-value})."""
         self.groups()
         self._active = min(self._groups, key=lambda ig: self.surprise(ig[1], layer, variables))[1]
-        return self._active.misfit(layer, variables)
+        return self.predictive(layer, variables) if self.guard == "predictive" else self._active.misfit(layer, variables)
+
+    def predictive(self, layer, variables: list[str]) -> tuple[float, dict]:
+        """A relative guard: a variable borrows only if the group predicts its design records better (less surprise)
+        than the system's own records do, each record left out of its own cell (smoothed toward the variable's design
+        distribution by 2 records, as `CausalLayer._own_dist`); the system borrows (edges too) if the group wins
+        over all variables but the one it predicts worst (with three or more).
+        As (p, {variable: p}) with p 1 (borrow) or 0."""
+        edges, wins = self._active.consensus(variables), {}
+        for v in variables:
+            parents, dom, rows = sorted(a for a, b in edges if b == v), layer.domain(v), layer._rows(v)
+            cells, total = {}, Counter(val for _, val in rows)
+            for st, val in rows:
+                if all(p in st for p in parents):
+                    cells.setdefault(tuple(st[p] for p in parents), Counter())[val] += 1
+            s_g = s_own = 0.0
+            for cfg, c in cells.items():
+                pop = self._active.cell_dist(v, parents, cfg, dom)
+                n = sum(c.values())
+                for val, k in c.items():
+                    base = (total[val] - 1 + 1) / (sum(total.values()) - 1 + len(dom))
+                    s_own -= k * math.log((k - 1 + 2 * base) / (n - 1 + 2))
+                    s_g -= k * math.log(max(pop[0].get(val, 0.0), 1e-6)) if pop else k * math.log((k - 1 + 2 * base) / (n - 1 + 2))
+            wins[v] = (s_g, s_own)
+        p_var = {v: 1.0 if g <= o else 0.0 for v, (g, o) in wins.items()}
+        loss = sorted((g - o for g, o in wins.values()), reverse=True)
+        loss = loss[1:] if len(loss) >= 3 else loss  # one changed mechanism does not refuse the rest
+        return (1.0 if any(p_var.values()) and sum(loss) <= 0 else 0.0), p_var
 
     def consensus(self, variables: list[str]) -> set:
         return self._active.consensus(variables) if self._active is not None else set()
