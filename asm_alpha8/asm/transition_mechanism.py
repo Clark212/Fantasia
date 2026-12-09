@@ -1100,10 +1100,20 @@ class LocalRecurrentTransitionMechanism:
         else the most frequent outcome overall (the native counterpart of the network's guess)."""
         dist, _, _ = self._conditional_distribution(self._input_signature(state, action, neighborhood, dt), top_k=1,
                                                     min_support=1)
-        if not dist:
-            dist, _, _ = self._backoff_distribution(state, action, neighborhood, dt, top_k=1, required=1)
         if dist:
             return int(dist[0][0]), float(dist[0][1])
+        best = None  # the recorded projection whose outcomes are most consistent (Laplace precision), then most specific
+        for key, dropped in self._abstraction_candidates(state, action, neighborhood, dt):
+            counts = {int(k): int(v) for k, v in (self.abstraction_stats.get(key) or {}).get("counts", {}).items()
+                      if int(v) > 0 and int(k) in self.slot_to_outcome}
+            if counts:
+                n = sum(counts.values())
+                slot, c = max(counts.items(), key=lambda kv: (kv[1], -kv[0]))
+                rank = ((c + 1) / (n + 2), -dropped, n)
+                if best is None or rank > best[0]:
+                    best = (rank, slot, c / (n + 1))
+        if best is not None:
+            return best[1], best[2]
         total: dict[int, int] = {}
         for counts in self.conditional_outcome_support.values():
             for k, v in counts.items():
