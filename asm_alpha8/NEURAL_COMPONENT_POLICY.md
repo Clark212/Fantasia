@@ -74,5 +74,9 @@ Random controls stay at chance in both arms (alpha 3.11 and 3.12: 8 against 9, a
 - **Not changed:** the default stays `neural_vote=True`. Making native the default, or building a torch-free
   transition mechanism, is the owner's call. The next evidence would be a pre-registered comparison on fresh worlds
   with unseen inputs.
+- **GT1, the fresh-world comparison (2026-12-09; `TRANSITION_FRESH_GT1.md`): not passed (12 of 13).** On 60 fresh
+  worlds native is far better online (+.166) and level on seen inputs (+.010), but worse on unseen inputs (−.031
+  [−.039, −.023]; T3). In the Stage 4 agent (20 fresh worlds) every episode is identical in both modes. Neural stays
+  the default.
 - **Not yet benchmarked against a native version:** the recurrent reader and writer, the RWKV core, and the social
   probe.

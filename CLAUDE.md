@@ -32,10 +32,12 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     [−.063, −.004]) and on lab (−.026, interval reaches 0).
   - **Deviation:** runs used `python3 -P -s` (`-I` ignores PYTHONHASHSEED).
   - **Recording:** `externally_validated`; `main` fast-forwarded. **Next:** 0.6.7, the owner's call.
-  - **GT1** (native vs neural transition guesses, `benchmarks/preregistration/transition_fresh_study.md`): its
-    transition part fails T3 (unseen −.031 [−.039, −.023]), so GT1 does not pass and neural stays the default.
-    Its planning part (Stage 4 seeds 4000-4019) is still running in `results/transition_fresh/heldout/closure_*`;
-    resume the shards, concatenate them, then run `transition_fresh_analyze.py` and write `TRANSITION_FRESH_GT1.md`.
+  - **GT1** (native vs neural transition guesses; `asm_alpha8/TRANSITION_FRESH_GT1.md`, pre-registration
+    `benchmarks/preregistration/transition_fresh_study.md`, records `results/transition_fresh/heldout/`): **not passed
+    (12 of 13).** Native is online +.166 and seen +.010, but unseen −.031 [−.039, −.023] (T3). Planning (Stage 4, seeds
+    4000-4019) is identical episode for episode, because the planner uses frequencies and the vote never acts. Neural
+    stays the default. **Next:** the owner's call (close, or pre-register a hybrid: counts when seen, network when
+    unseen).
 - Earlier: **0.6.5 Integrated Stage 6 learner reached (2026-12-07; the owner's "Integrated stack"): gate G65 passed
   (28 of 28) on sachs (external) and lab bases 9000-9039** (`asm_alpha8/STAGE6_INTEGRATED_LEARNER_0_6_5.md`;
   pre-registration `benchmarks/preregistration/integrated_study.md`; battery `benchmarks/integrated_battery.py`,

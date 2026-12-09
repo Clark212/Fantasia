@@ -722,6 +722,20 @@
       "why": "related tv -.013 to -.024; stable memory lossless at a third of the storage; changed worlds -.020 to -.033 tv vs unbounded memory; not gated: changed-world regret worse than unbounded memory on asia (-.031)",
       "promoted": true,
       "report": "asm_alpha8/STAGE6_KNOWLEDGE_CONSOLIDATION_0_6_6.md"
+    },
+    {
+      "dev": "GT1",
+      "date": "2026-12-09",
+      "title": "Native vs neural transition guess on fresh worlds (owner's Decision A)",
+      "gate": "GT1: native within .02 of neural online, seen, unseen and per condition; planning within .03",
+      "kind": "at_least",
+      "needed": 13,
+      "value_reached": 12,
+      "of": 13,
+      "passed": false,
+      "why": "online +.166, seen +.010, unseen -.031 (T3 fails); planning episodes identical in all 20 worlds; neural stays the default",
+      "promoted": false,
+      "report": "asm_alpha8/TRANSITION_FRESH_GT1.md"
     }
   ]
 }
