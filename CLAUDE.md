@@ -35,7 +35,15 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - `LocalRecurrentTransitionMechanism(neural_vote=False)` (opt-in): native counts replace the network's guess.
     - **Native benchmark:** 18/20 release jobs; the 2 misses are ablation checks with no forgetting to show. Online
       accuracy is higher on all 9, for example .27 → .82 (alpha 3.9).
-    - **Default unchanged:** the owner's call (`results/native_vs_neural/`).
+    - **The owner's decision A (2026-12-09):** keep neural as the default. Native promotion is considered only after
+      pre-registered comparisons on fresh worlds (`results/native_vs_neural/`).
+  - **The owner's release discipline (2026-12-09):**
+    - preserve the existing release evidence;
+    - keep experimental implementations opt-in;
+    - require independent validation;
+    - never promote on historical benchmarks alone.
+  - **The owner's decision B (2026-12-09):** 0.6.6 is Knowledge Consolidation. Its five development areas and seven
+    acceptance criteria are still to be received from the owner.
 - Earlier: **0.6.4 Analogical Transfer (2026-12-05; the owner's "Analogical transfer"): gate G64 not passed (27 of 28);
   not reached; stopped for the owner** (`asm_alpha8/STAGE6_ANALOGICAL_TRANSFER_0_6_4.md`; pre-registration
   `benchmarks/preregistration/analogy_study.md`; battery `benchmarks/analogy_battery.py`, `analogy_analyze.py`; records

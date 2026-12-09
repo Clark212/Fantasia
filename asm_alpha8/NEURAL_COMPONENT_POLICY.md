@@ -69,6 +69,8 @@ Random controls stay at chance in both arms (alpha 3.11 and 3.12: 8 against 9, a
   - These are the benchmarks the neural mechanism was built for. They are not fresh and not pre-registered: this is
     a development comparison, not a gate.
   - The network may still help on inputs no count or projection covers, which these benchmarks do not test.
+- **The owner's decision (2026-12-09):** neural stays the default. Native promotion needs pre-registered comparisons
+  on fresh worlds first, and no promotion rests on historical benchmarks alone.
 - **Not changed:** the default stays `neural_vote=True`. Making native the default, or building a torch-free
   transition mechanism, is the owner's call. The next evidence would be a pre-registered comparison on fresh worlds
   with unseen inputs.
