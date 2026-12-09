@@ -27,3 +27,10 @@ prior let through, so the single prior planned better there. Variants tried, in 
 - `*_predictive_pervar_*`, `*_predictive_majority_*`: per variable only, or a majority (foreign −.018 to −.022);
 - `*_predictive_trimmed_*`: the sum without the variable predicted worst (three or more variables). The default.
 `t2_final_corrupt` and `t2_final_loose` re-check the default; `alarm_track1` is Track 1 on alarm.
+
+## Before the gate
+- `t1_final_lab.jsonl`, `alarm_track1_final.jsonl`: Track 1 with the accounting field (the committed battery).
+- `t2_final_combined_corrupt.jsonl`: `--corrupt --combined` (earlier systems learned with bounded memory).
+- A dry run of `consolidation_analyze.py` on these records (lab in two slots, alarm in one): 70 of 71. The miss was
+  alarm Track 1 changed worlds against unbounded memory (+.0075 [−.013, +.028]).
+- 0.6.3's and 0.6.5's batteries reproduce their committed alarm records for bases 100-101 byte for byte.

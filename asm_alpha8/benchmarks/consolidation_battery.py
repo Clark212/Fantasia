@@ -22,7 +22,8 @@ layer and own design choices, the same seeds): all (unbounded memory), fifo (old
 (older records become epochs, used while they agree), unguarded (epochs always used), since_change (a reference:
 unbounded, records after the change only). Scores at the end, against the final world: tv, regret, records stored.
 Usage: PYTHONHASHSEED=0 python benchmarks/consolidation_battery.py <network.bif | lab> <out.jsonl> --bases=a:b
-       [--spread=tight|loose] [--n-a=5] [--n-b=5] [--corrupt] [--track=1] [--max-states=N]
+       [--spread=tight|loose] [--n-a=5] [--n-b=5] [--corrupt] [--combined] [--track=1] [--max-states=N]
+--combined: Track 1 inside Track 2 (each earlier system learned in 4 sessions with bounded memory).
 """
 import json
 import random
@@ -78,13 +79,30 @@ def run_stream(path: str, base: int) -> dict:
         for arm, layer in layers.items():
             res[arm] = {"tv": tv_of(layer, final, true), "regret": round(regret(layer, final, true), 5), "stored": stored(layer)}
             if arm == "consolidated":
-                res[arm]["epochs"] = [[e["from"], e["to"]] for e in layer.epochs]
+                st = layer.state()
+                res[arm]["epochs"] = [[e["from"], e["to"], e["n_passive"], e["n_design"]] for e in layer.epochs]
                 res[arm]["stale"] = stale
+                res[arm]["accounted"] = [sum(e["n_passive"] for e in layer.epochs) + len(st["passive"]),
+                                         sum(e["n_design"] for e in layer.epochs)
+                                         + len({t for rows in st["design"].values() for t, _, _ in rows})]
         out["kinds"][kind] = res
     return out
 
 
-def run_population(path: str, base: int, spread_name: str, n_a: int, n_b: int, corrupt: bool) -> dict:
+def learn_earlier(w: dict, seed: int, combined: bool):
+    """An earlier system, full budget. Combined (Track 1 inside Track 2): learned in 4 sessions with bounded memory
+    (`CausalLayer.consolidate` after each), as a long-lived system would be."""
+    if not combined:
+        return M.learn(w, seed, passive_fusion="safe")
+    layer = M.CausalLayer(passive_fusion="safe")
+    for t in range(4):
+        M.learn(w, seed * 10 + t, layer=layer, rounds=5, passive_total=250)
+        layer.consolidate(w["observed"], KEEP_PASSIVE, KEEP_DESIGN)
+    return layer
+
+
+def run_population(path: str, base: int, spread_name: str, n_a: int, n_b: int, corrupt: bool,
+                   combined: bool = False) -> dict:
     s = SPREAD[spread_name]
     wa = M.lab_world(base) if path == "lab" else M.world(path, base)
     wb = mixed(wa, random.Random(f"cons-b:{base}"), 1.0)
@@ -98,7 +116,7 @@ def run_population(path: str, base: int, spread_name: str, n_a: int, n_b: int, c
     for f, i in order:
         src = {"a": wa, "b": wb, "x": mixed(wa, random.Random(f"cons-x:{base}"), 1.0)}[f]
         w = mixed(src, random.Random(f"cons:{base}:{f}:{i}"), s)
-        layer = M.learn(w, base * 1000 + 100 * "abx".index(f) + i, passive_fusion="safe")
+        layer = learn_earlier(w, base * 1000 + 100 * "abx".index(f) + i, combined)
         single.record(layer, obs)
         cons.record(layer, obs, system_id=f"{f}{i}")
         fam["a" if f == "x" else f].record(layer, obs)  # (the corrupted system claims to be A)
@@ -109,7 +127,7 @@ def run_population(path: str, base: int, spread_name: str, n_a: int, n_b: int, c
            "changed": mixed(mixed(wa, random.Random(f"cons-new:{base}:c"), s), rnd, 1.0, only={changed_var}),
            "foreign": mixed(wa, random.Random(f"cons-foreign:{base}"), 1.0)}
     out = {"base": base, "spread": spread_name, "network": wa["network"], "observed": obs, "order": order,
-           "groups": cons.groups(), "kinds": {}}
+           "combined": combined, "groups": cons.groups(), "kinds": {}}
     for kind, w in new.items():
         true = {(x, a): M.truth(w, {x: a}) for x in obs for a in range(w["k"][x])}
         own_family = fam["b" if kind == "related_b" else "a"]
@@ -145,7 +163,7 @@ def main():
                 fh.flush()
             elif base not in done:
                 rec = run_population(path, base, arg("spread", "tight"), int(arg("n-a", "5")), int(arg("n-b", "5")),
-                                     "--corrupt" in sys.argv)
+                                     "--corrupt" in sys.argv, "--combined" in sys.argv)
                 fh.write(json.dumps(rec) + "\n")
                 fh.flush()
 
