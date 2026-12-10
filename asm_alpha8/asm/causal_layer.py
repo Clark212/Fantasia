@@ -577,12 +577,23 @@ class CausalLayer:
             self._fits[key] = predict
         return self._fits[key]
 
-    def next_design(self, variables: list[str]) -> tuple[list[str], list[str]]:
+    def next_design(self, variables: list[str], goal: str | None = None) -> tuple[list[str], list[str]]:
         """(targets, randomized): the least-covered variable first, then every variable that passive data show to be
         unassociated with all targets chosen so far (in either direction), least covered first; the rest is randomized.
         0.6.2 'value': the whole choice uses half of min_support (where to look next is a heuristic, not a claim; it did
         better in development), and once every variable has that many design records the most valuable goes first.
-        The lenient causal graphs it builds are set aside, so the model's own answers keep the full support."""
+        The lenient causal graphs it builds are set aside, so the model's own answers keep the full support.
+        0.6.7 `goal` (opt-in): the plan's goal is known, so the target is the least-covered of the goal and its
+        established ancestors (the variables a plan for it rests on); everything else is randomized."""
+        if goal is not None:
+            edges, anc, stack = self.causal_graph(variables), set(), [goal]
+            while stack:
+                v = stack.pop()
+                if v not in anc:
+                    anc.add(v)
+                    stack += [a for a, b in edges if b == v]
+            target = min(sorted(anc), key=lambda v: self.design_n[v])
+            return [target], [v for v in variables if v != target]
         if self.design_priority == "value":
             saved, graphs = self.min_support, self._graphs
             self.min_support, self._graphs = max(2, saved // 2), {}
@@ -970,6 +981,23 @@ class CausalLayer:
                 if p > best[1] + 1e-12:
                     best = ({x: a}, p)
         return best
+
+    def plan_report(self, y: str, variables: list[str], desired, margin: float = 0.05) -> dict:
+        """0.6.7: `plan_dist`'s plan, its predicted gain over doing nothing (`baseline`: the predicted P(y = desired)
+        without an action), and whether it is identified: its variable is an established ancestor of y in the learned
+        graph and the predicted gain exceeds `margin`. When it is not, nothing learned says the action helps (a choice
+        among equal predictions is arbitrary), so the caller should not rely on it."""
+        setting, p = self.plan_dist(y, variables, desired)
+        baseline = self.simulate_do_dist({}, y, variables).get(desired, 0.0)
+        edges, anc, stack = self.causal_graph(variables), set(), [y]
+        while stack:
+            v = stack.pop()
+            for a, b in edges:
+                if b == v and a not in anc:
+                    anc.add(a)
+                    stack.append(a)
+        return {"setting": setting, "p": p, "baseline": baseline,
+                "identified": bool(setting) and next(iter(setting)) in anc and p - baseline > margin}
 
     def plan(self, y: str, variables: list[str], max_vars: int = 1, desired: int = 1) -> tuple[dict, float]:
         """(the best setting of at most max_vars variables other than y, its predicted P(y = desired))."""
