@@ -57,13 +57,15 @@ def main():
             shifted, per_set=False)
     compare("C7 intervention: off-target tools (coverage - goal)", "single", "coverage", "goal", "no_loss", off,
             per_set=False)
-    for s in sets:  # C8 negative transfer: goals today's planner already plans well (regret < .01)
-        rows = data[s]["single"]
-        pairs = [(a, b) for r in rows for res in r["conditions"].values() for a, b in zip(res["coverage"], res["goal"])
-                 if a["regret"] < 0.01]
-        extra = mean([b["regret"] for _, b in pairs]) - mean([a["regret"] for a, _ in pairs])
-        checks.append({"check": f"C8 negative transfer: {s}", "n": len(pairs), "extra_regret": round(extra, 4),
-                       "pass": extra <= 0.01})
+    # C8 negative transfer: goals that are easy (the independent random-experiment arm plans them with regret < .01;
+    # selecting on coverage's own regret would favour coverage by regression to the mean) or that no action helps
+    for part, sel in (("easy", lambda a, r: r["regret"] < 0.01), ("no headroom", lambda a, r: not a["plannable"])):
+        for s in sets:
+            trip = [(a, b) for r in data[s]["single"] for res in r["conditions"].values()
+                    for a, b, rr in zip(res["coverage"], res["goal"], res["random"]) if sel(a, rr)]
+            extra = mean([b["regret"] for _, b in trip]) - mean([a["regret"] for a, _ in trip])
+            checks.append({"check": f"C8 negative transfer, {part}: {s}", "n": len(trip),
+                           "extra_regret": round(extra, 4), "pass": extra <= 0.01})
     for s in sets:  # C9 calibration: "identified" as a forecast of "best" is no worse than today's
         b = {arm: mean([(x["identified"] - x["best"]) ** 2 for x in goals(data[s]["single"], arm)])
              for arm in ("coverage", "goal")}

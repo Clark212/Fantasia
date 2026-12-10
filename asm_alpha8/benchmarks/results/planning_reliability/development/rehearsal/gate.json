@@ -1,0 +1,275 @@
+{
+ "control_random": {
+  "lab": [
+   0.0648
+  ],
+  "nano1": [
+   0.0231
+  ],
+  "nano2": [
+   0.0314
+  ]
+ },
+ "checks": [
+  {
+   "check": "C1 goal known, single (coverage - goal): pooled",
+   "delta": 0.0451,
+   "interval": [
+    0.0282,
+    0.0636
+   ],
+   "pass": true
+  },
+  {
+   "check": "C1 goal known, single (coverage - goal): lab",
+   "delta": 0.0809,
+   "interval": [
+    0.0366,
+    0.1297
+   ],
+   "pass": true
+  },
+  {
+   "check": "C1 goal known, single (coverage - goal): nano1",
+   "delta": 0.0267,
+   "interval": [
+    0.0143,
+    0.0407
+   ],
+   "pass": true
+  },
+  {
+   "check": "C1 goal known, single (coverage - goal): nano2",
+   "delta": 0.0277,
+   "interval": [
+    0.0128,
+    0.0423
+   ],
+   "pass": true
+  },
+  {
+   "check": "C2 goal known, joint (coverage - goal): pooled",
+   "delta": 0.0478,
+   "interval": [
+    0.0297,
+    0.0671
+   ],
+   "pass": true
+  },
+  {
+   "check": "C2 goal known, joint (coverage - goal): lab",
+   "delta": 0.0892,
+   "interval": [
+    0.0423,
+    0.1411
+   ],
+   "pass": true
+  },
+  {
+   "check": "C2 goal known, joint (coverage - goal): nano1",
+   "delta": 0.0258,
+   "interval": [
+    0.0137,
+    0.0399
+   ],
+   "pass": true
+  },
+  {
+   "check": "C2 goal known, joint (coverage - goal): nano2",
+   "delta": 0.0283,
+   "interval": [
+    0.0133,
+    0.0429
+   ],
+   "pass": true
+  },
+  {
+   "check": "C3 goal revealed, single (topup_coverage - topup_goal): pooled",
+   "delta": 0.016,
+   "interval": [
+    0.0081,
+    0.0254
+   ],
+   "pass": true
+  },
+  {
+   "check": "C3 goal revealed, single (topup_coverage - topup_goal): lab",
+   "delta": 0.038,
+   "interval": [
+    0.0163,
+    0.0636
+   ],
+   "pass": true
+  },
+  {
+   "check": "C3 goal revealed, single (topup_coverage - topup_goal): nano1",
+   "delta": 0.0056,
+   "interval": [
+    0.0023,
+    0.0092
+   ],
+   "pass": true
+  },
+  {
+   "check": "C3 goal revealed, single (topup_coverage - topup_goal): nano2",
+   "delta": 0.0045,
+   "interval": [
+    0.001,
+    0.0083
+   ],
+   "pass": true
+  },
+  {
+   "check": "C4 changed, goal known (all - consolidated_goal): pooled",
+   "delta": 0.0249,
+   "interval": [
+    0.0062,
+    0.0454
+   ],
+   "pass": true
+  },
+  {
+   "check": "C4 changed, goal known (all - consolidated_goal): lab",
+   "delta": 0.0181,
+   "interval": [
+    -0.0241,
+    0.0671
+   ],
+   "pass": false
+  },
+  {
+   "check": "C4 changed, goal known (all - consolidated_goal): nano1",
+   "delta": 0.0204,
+   "interval": [
+    -0.0081,
+    0.0514
+   ],
+   "pass": true
+  },
+  {
+   "check": "C4 changed, goal known (all - consolidated_goal): nano2",
+   "delta": 0.0361,
+   "interval": [
+    0.0182,
+    0.0566
+   ],
+   "pass": true
+  },
+  {
+   "check": "C5 changed, goal revealed (all - consolidated_topup_goal): pooled",
+   "delta": 0.0162,
+   "interval": [
+    0.0006,
+    0.0338
+   ],
+   "pass": true
+  },
+  {
+   "check": "C5 changed, goal revealed (all - consolidated_topup_goal): lab",
+   "delta": 0.0165,
+   "interval": [
+    -0.0229,
+    0.0632
+   ],
+   "pass": false
+  },
+  {
+   "check": "C5 changed, goal revealed (all - consolidated_topup_goal): nano1",
+   "delta": 0.0191,
+   "interval": [
+    0.005,
+    0.0372
+   ],
+   "pass": true
+  },
+  {
+   "check": "C5 changed, goal revealed (all - consolidated_topup_goal): nano2",
+   "delta": 0.013,
+   "interval": [
+    -0.0025,
+    0.0306
+   ],
+   "pass": true
+  },
+  {
+   "check": "C6 environmental: shifted passive data (coverage - goal): pooled",
+   "delta": 0.0433,
+   "interval": [
+    0.0263,
+    0.0618
+   ],
+   "pass": true
+  },
+  {
+   "check": "C7 intervention: off-target tools (coverage - goal): pooled",
+   "delta": 0.0371,
+   "interval": [
+    0.0188,
+    0.0567
+   ],
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, easy: lab",
+   "n": 386,
+   "extra_regret": -0.03,
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, easy: nano1",
+   "n": 426,
+   "extra_regret": -0.0019,
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, easy: nano2",
+   "n": 421,
+   "extra_regret": -0.0,
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, no headroom: lab",
+   "n": 144,
+   "extra_regret": 0.0078,
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, no headroom: nano1",
+   "n": 324,
+   "extra_regret": -0.0018,
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, no headroom: nano2",
+   "n": 348,
+   "extra_regret": -0.0002,
+   "pass": true
+  },
+  {
+   "check": "C9 calibration (Brier): lab",
+   "coverage": 0.375,
+   "goal": 0.3056,
+   "pass": true
+  },
+  {
+   "check": "C9 calibration (Brier): nano1",
+   "coverage": 0.5514,
+   "goal": 0.4944,
+   "pass": true
+  },
+  {
+   "check": "C9 calibration (Brier): nano2",
+   "coverage": 0.525,
+   "goal": 0.4236,
+   "pass": true
+  },
+  {
+   "check": "C10 identified plans are best more often (plannable goals, pooled)",
+   "identified": 0.7381,
+   "unidentified": 0.2664,
+   "pass": true
+  }
+ ],
+ "passed": 30,
+ "of": 32
+}

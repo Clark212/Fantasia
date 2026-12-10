@@ -1,8 +1,8 @@
-# DRAFT (not yet in force; checked on the development rehearsal first) — Pre-registration: 0.6.7 Planning Reliability & Generalization, gate G67 (2026-12-10)
+# Pre-registration: 0.6.7 Planning Reliability & Generalization, gate G67 (2026-12-10)
 
 Written and committed before any held-out world below is run. Nothing of bankruptcy or onlinerisk has been learned
 or scored; only their structure was read (`results/planning_reliability/bnrep_scan.json`: 9 and 84 usable variables,
-36 distinct worlds of 40 each). Lab bases 15100-15139 have never been used.
+36 distinct worlds of 40 each). Lab bases 15100-15179 have never been used.
 
 **The owner's decisions (2026-12-10):**
 - 0.6.7 is Planning Reliability & Generalization;
@@ -30,7 +30,7 @@ The proposal: `asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7_PROPOSAL.md`. Develo
 ## Data (held-out)
 | set | bases | notes |
 |---|---|---|
-| lab | 15100-15139 (40) | CAP2's lab family, never used |
+| lab | 15100-15179 (80) | CAP2's lab family, never used |
 | bankruptcy | 0-39 (40) | bnRep, never used; MAX_STATES 4 |
 | onlinerisk | 0-39 (40) | bnRep, never used; MAX_STATES 4 |
 
@@ -52,7 +52,7 @@ The gate: `python3 benchmarks/planning_gate.py <heldout dir> lab bankruptcy onli
 
 ## Gate G67 (all checks must pass)
 Delta is the control's regret less the candidate's, per world: the mean over its goals and the conditions in scope,
-with a 95% bootstrap interval (10,000 resamples, seed 0). "Pooled" means the 120 worlds of the three sets together.
+with a 95% bootstrap interval (10,000 resamples, seed 0). "Pooled" means the 160 worlds of the three sets together.
 "Better" means the pooled lower bound is > 0. "No loss" means the lower bound is > −.02 and the mean is ≥ 0. Every
 per-set check means the lower bound is > −.02.
 
@@ -65,11 +65,11 @@ per-set check means the lower bound is > −.02.
 | C5 changed world, goal revealed: all − consolidated_topup_goal | pooled no loss; each set no loss |
 | C6 environmental: C1 on shifted passive data only | pooled no loss |
 | C7 intervention: C1 with off-target tools only | pooled no loss |
-| C8 negative transfer, per set: goals where coverage's regret < .01 | the candidate's mean regret there is at most .01 more |
+| C8 negative transfer, per set, two parts: easy goals (the random-experiment arm's regret < .01) and goals with no headroom (not plannable) | the candidate's mean regret there is at most .01 more than coverage's |
 | C9 calibration, per set: Brier score of "identified" as a forecast of "best" | goal ≤ coverage + .02 |
 | C10 pooled, plannable goals (some action beats doing nothing by > .05) | P(best \| identified) > P(best \| not identified) |
 
-There are 29 checks: C1-C5 have 4 each (pooled plus three sets); C6, C7 and C10 have 1 each; C8 and C9 have 3 each.
+There are 32 checks: C1-C5 have 4 each (pooled plus three sets); C6, C7 and C10 have 1 each; C8 has 6; C9 has 3.
 
 **The six axes:**
 - structural: three structures (lab, bankruptcy, onlinerisk);
@@ -85,10 +85,23 @@ There are 29 checks: C1-C5 have 4 each (pooled plus three sets); C6, C7 and C10 
 - regret, best rate, identification and abstention per condition (`planning_analyze.py`);
 - level_correction (development only).
 
+## Decided on the development rehearsal (before this file was committed)
+The rehearsal ran the held-out commands on development sets (lab 15000-15019, nanomaterials1 and nanomaterials2, 0-19;
+`results/planning_reliability/development/rehearsal/`, `gate.json`). Two changes followed:
+- **C8:** the draft selected goals where coverage's own regret was < .01. That favours coverage by regression to the
+  mean: the mirror selection, by the candidate's own regret, gives −.124 on lab. Goals are now selected by the
+  independent random-experiment arm, plus goals with no headroom.
+- **Lab bases, 40 → 80:** C4 and C5 on lab over 20 worlds have lower bounds of −.024 and −.023. On G66's 40 lab bases
+  the same comparisons are +.023 [.005, .045] and +.004 [−.018, .028]. The external networks have only 36 distinct
+  worlds each, so they stay at 40.
+
+With these, the rehearsal gives 30 of 32; the misses are C4 and C5 on lab, as above. No threshold was changed.
+
 ## Risks named before the run
 - **External headroom is unknown.** If no action moves the goals (as in adhd), every delta is 0, C1-C4's pooled
   "better" rests on lab, and per-set checks pass trivially. This is reported as such.
 - **C3 depends on how often plans are unidentified**; on nanomaterials1 the gain was small (+.005).
+- **C4 and C5 on lab are close to their margin** (above).
 - **C9:** "best" includes goals where every action ties, so the Brier score is high for both arms.
 
 ## Recording
