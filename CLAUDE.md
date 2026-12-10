@@ -35,7 +35,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **bankruptcy:** all deltas 0 (no headroom).
   - **Next:** the owner's call: (a) accept as open; (b) a second changed-world attempt; or (c) a non-inferiority rule
     for a new run.
-  - **The full `test_alpha8_*` suite: see Tests below (re-run 2026-12-10).**
+  - **The full `test_alpha8_*` suite passes (701 passed, 3 skipped, 2026-12-10).**
   - **G67b (the owner's "b", 2026-12-10), development only** (`results/planning_reliability/development_b/README.md`):
     - **Tried:** `consolidate(split=True)` and `design_alpha` (both opt-in); a "source" rule and `project` (both no
       better).
@@ -601,7 +601,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (689 passed, 3 skipped, 2026-12-08 with the neural-policy tests; historical 470 passed, 1 skipped; one DEV10 timing test is load-sensitive). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (701 passed, 3 skipped, 2026-12-10 after G67c; 689 on 2026-12-08; historical 470 passed, 1 skipped; one DEV10 timing test is load-sensitive). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:
