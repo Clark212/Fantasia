@@ -1,0 +1,1350 @@
+{
+ "APSsystem": {
+  "4": {
+   "vars": 10,
+   "distinct": 2,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 10,
+   "distinct": 2,
+   "multilevel": false
+  }
+ },
+ "BOPfailure1": {
+  "4": {
+   "vars": 30,
+   "distinct": 25,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 30,
+   "distinct": 25,
+   "multilevel": false
+  }
+ },
+ "BOPfailure2": {
+  "4": {
+   "vars": 46,
+   "distinct": 20,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 46,
+   "distinct": 20,
+   "multilevel": false
+  }
+ },
+ "BOPfailure3": {
+  "4": {
+   "vars": 28,
+   "distinct": 34,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 28,
+   "distinct": 34,
+   "multilevel": false
+  }
+ },
+ "accidents": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "adhd": {
+  "4": {
+   "vars": 19,
+   "distinct": 40,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 19,
+   "distinct": 40,
+   "multilevel": true
+  }
+ },
+ "adversarialbehavior": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "aerialvehicles": {
+  "4": {
+   "vars": 39,
+   "distinct": 27,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 39,
+   "distinct": 27,
+   "multilevel": false
+  }
+ },
+ "aircrash": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "algal1": {
+  "4": {
+   "vars": 9,
+   "distinct": 2,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 9,
+   "distinct": 2,
+   "multilevel": true
+  }
+ },
+ "algalactivity1": {
+  "4": {
+   "vars": 8,
+   "distinct": 3,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 8,
+   "distinct": 3,
+   "multilevel": false
+  }
+ },
+ "algalactivity2": {
+  "4": {
+   "vars": 8,
+   "distinct": 3,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 8,
+   "distinct": 3,
+   "multilevel": false
+  }
+ },
+ "algorithms3": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "algorithms4": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "argument": {
+  "4": {
+   "vars": 10,
+   "distinct": 3,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 10,
+   "distinct": 3,
+   "multilevel": true
+  }
+ },
+ "asia": {
+  "4": {
+   "vars": 8,
+   "distinct": 4,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 8,
+   "distinct": 4,
+   "multilevel": false
+  }
+ },
+ "bankruptcy": {
+  "4": {
+   "vars": 9,
+   "distinct": 36,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 9,
+   "distinct": 36,
+   "multilevel": true
+  }
+ },
+ "beam1": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "beam2": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "beatles": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "blockchain": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "burglar": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "cardiovascular": {
+  "4": "ValueError",
+  "6": {
+   "vars": 13,
+   "distinct": 4,
+   "multilevel": true
+  }
+ },
+ "case": {
+  "4": {
+   "vars": 23,
+   "distinct": 18,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 23,
+   "distinct": 18,
+   "multilevel": true
+  }
+ },
+ "charleston": {
+  "4": {
+   "vars": 24,
+   "distinct": 12,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 24,
+   "distinct": 12,
+   "multilevel": true
+  }
+ },
+ "cng": {
+  "4": {
+   "vars": 86,
+   "distinct": 38,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 86,
+   "distinct": 38,
+   "multilevel": false
+  }
+ },
+ "compaction": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "conasense": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "concrete1": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "concrete2": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "concrete3": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "concrete4": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "concrete5": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "concrete6": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "concrete7": {
+  "4": "ValueError",
+  "6": {
+   "vars": 5,
+   "distinct": 1,
+   "multilevel": true
+  }
+ },
+ "constructionproductivity": {
+  "4": {
+   "vars": 18,
+   "distinct": 27,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 18,
+   "distinct": 27,
+   "multilevel": false
+  }
+ },
+ "coral1": {
+  "4": "ValueError",
+  "6": {
+   "vars": 8,
+   "distinct": 5,
+   "multilevel": true
+  }
+ },
+ "coral2": {
+  "4": "ValueError",
+  "6": {
+   "vars": 8,
+   "distinct": 10,
+   "multilevel": true
+  }
+ },
+ "coral3": {
+  "4": "ValueError",
+  "6": {
+   "vars": 8,
+   "distinct": 11,
+   "multilevel": true
+  }
+ },
+ "coral4": {
+  "4": "ValueError",
+  "6": {
+   "vars": 8,
+   "distinct": 11,
+   "multilevel": true
+  }
+ },
+ "coral5": {
+  "4": "ValueError",
+  "6": {
+   "vars": 8,
+   "distinct": 5,
+   "multilevel": true
+  }
+ },
+ "corical": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "corrosion": {
+  "4": {
+   "vars": 22,
+   "distinct": 4,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 22,
+   "distinct": 4,
+   "multilevel": true
+  }
+ },
+ "corticosteroid": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "covid1": {
+  "4": "ValueError",
+  "6": {
+   "vars": 12,
+   "distinct": 39,
+   "multilevel": true
+  }
+ },
+ "covid2": {
+  "4": "ValueError",
+  "6": {
+   "vars": 12,
+   "distinct": 14,
+   "multilevel": true
+  }
+ },
+ "covid3": {
+  "4": "ValueError",
+  "6": {
+   "vars": 12,
+   "distinct": 4,
+   "multilevel": true
+  }
+ },
+ "crimescene": {
+  "4": {
+   "vars": 9,
+   "distinct": 11,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 9,
+   "distinct": 11,
+   "multilevel": true
+  }
+ },
+ "criminal1": {
+  "4": {
+   "vars": 12,
+   "distinct": 11,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 12,
+   "distinct": 11,
+   "multilevel": true
+  }
+ },
+ "criminal2": {
+  "4": {
+   "vars": 12,
+   "distinct": 14,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 12,
+   "distinct": 14,
+   "multilevel": true
+  }
+ },
+ "criminal3": {
+  "4": {
+   "vars": 8,
+   "distinct": 10,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 8,
+   "distinct": 10,
+   "multilevel": false
+  }
+ },
+ "criminal4": {
+  "4": {
+   "vars": 8,
+   "distinct": 10,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 8,
+   "distinct": 10,
+   "multilevel": false
+  }
+ },
+ "crypto": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "curacao1": {
+  "4": {
+   "vars": 13,
+   "distinct": 1,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 13,
+   "distinct": 1,
+   "multilevel": true
+  }
+ },
+ "curacao2": {
+  "4": {
+   "vars": 13,
+   "distinct": 1,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 13,
+   "distinct": 1,
+   "multilevel": true
+  }
+ },
+ "curacao3": {
+  "4": {
+   "vars": 19,
+   "distinct": 5,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 19,
+   "distinct": 5,
+   "multilevel": true
+  }
+ },
+ "curacao4": {
+  "4": {
+   "vars": 13,
+   "distinct": 2,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 13,
+   "distinct": 2,
+   "multilevel": true
+  }
+ },
+ "curacao5": {
+  "4": {
+   "vars": 13,
+   "distinct": 2,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 13,
+   "distinct": 2,
+   "multilevel": true
+  }
+ },
+ "disputed1": {
+  "4": {
+   "vars": 11,
+   "distinct": 8,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 11,
+   "distinct": 8,
+   "multilevel": false
+  }
+ },
+ "disputed2": {
+  "4": {
+   "vars": 17,
+   "distinct": 19,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 17,
+   "distinct": 19,
+   "multilevel": true
+  }
+ },
+ "disputed3": {
+  "4": {
+   "vars": 27,
+   "distinct": 26,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 27,
+   "distinct": 26,
+   "multilevel": true
+  }
+ },
+ "disputed4": {
+  "4": {
+   "vars": 23,
+   "distinct": 20,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 23,
+   "distinct": 20,
+   "multilevel": true
+  }
+ },
+ "dragline": {
+  "4": {
+   "vars": 51,
+   "distinct": 35,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 51,
+   "distinct": 35,
+   "multilevel": false
+  }
+ },
+ "drainage": {
+  "4": {
+   "vars": 11,
+   "distinct": 1,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 11,
+   "distinct": 1,
+   "multilevel": false
+  }
+ },
+ "dustexplosion": {
+  "4": {
+   "vars": 25,
+   "distinct": 20,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 26,
+   "distinct": 17,
+   "multilevel": true
+  }
+ },
+ "earthquake": {
+  "4": "ValueError",
+  "6": {
+   "vars": 40,
+   "distinct": 37,
+   "multilevel": true
+  }
+ },
+ "ecosystem": {
+  "4": {
+   "vars": 13,
+   "distinct": 3,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 13,
+   "distinct": 3,
+   "multilevel": true
+  }
+ },
+ "electricvehicle": {
+  "4": {
+   "vars": 23,
+   "distinct": 13,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 23,
+   "distinct": 13,
+   "multilevel": false
+  }
+ },
+ "electrolysis": {
+  "4": {
+   "vars": 16,
+   "distinct": 4,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 16,
+   "distinct": 4,
+   "multilevel": false
+  }
+ },
+ "engines": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "enrollment": {
+  "4": {
+   "vars": 7,
+   "distinct": 15,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 8,
+   "distinct": 28,
+   "multilevel": true
+  }
+ },
+ "estuary": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "ets": {
+  "4": {
+   "vars": 20,
+   "distinct": 3,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 20,
+   "distinct": 3,
+   "multilevel": true
+  }
+ },
+ "fire": {
+  "4": {
+   "vars": 11,
+   "distinct": 3,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 11,
+   "distinct": 3,
+   "multilevel": false
+  }
+ },
+ "firerisk": {
+  "4": {
+   "vars": 23,
+   "distinct": 28,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 23,
+   "distinct": 28,
+   "multilevel": false
+  }
+ },
+ "foodallergy1": {
+  "4": {
+   "vars": 8,
+   "distinct": 2,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 8,
+   "distinct": 2,
+   "multilevel": false
+  }
+ },
+ "foodallergy2": {
+  "4": {
+   "vars": 8,
+   "distinct": 3,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 8,
+   "distinct": 3,
+   "multilevel": false
+  }
+ },
+ "foodallergy3": {
+  "4": {
+   "vars": 8,
+   "distinct": 9,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 8,
+   "distinct": 9,
+   "multilevel": false
+  }
+ },
+ "forest": {
+  "4": {
+   "vars": 70,
+   "distinct": 23,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 80,
+   "distinct": 29,
+   "multilevel": true
+  }
+ },
+ "fundraising": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "gasexplosion": {
+  "4": {
+   "vars": 18,
+   "distinct": 21,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 18,
+   "distinct": 21,
+   "multilevel": false
+  }
+ },
+ "gasifier": {
+  "4": {
+   "vars": 40,
+   "distinct": 27,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 40,
+   "distinct": 27,
+   "multilevel": false
+  }
+ },
+ "gonorrhoeae": {
+  "4": {
+   "vars": 10,
+   "distinct": 1,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 10,
+   "distinct": 1,
+   "multilevel": true
+  }
+ },
+ "greencredit": {
+  "4": {
+   "vars": 10,
+   "distinct": 18,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 10,
+   "distinct": 18,
+   "multilevel": true
+  }
+ },
+ "grounding": {
+  "4": {
+   "vars": 36,
+   "distinct": 33,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 36,
+   "distinct": 33,
+   "multilevel": false
+  }
+ },
+ "hydraulicsystem": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "intentionalattacks": {
+  "4": {
+   "vars": 8,
+   "distinct": 1,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 8,
+   "distinct": 1,
+   "multilevel": false
+  }
+ },
+ "inverters": {
+  "4": {
+   "vars": 29,
+   "distinct": 30,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 29,
+   "distinct": 30,
+   "multilevel": false
+  }
+ },
+ "knowledge": {
+  "4": {
+   "vars": 6,
+   "distinct": 1,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 6,
+   "distinct": 1,
+   "multilevel": false
+  }
+ },
+ "kosterhavet": {
+  "4": {
+   "vars": 38,
+   "distinct": 29,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 38,
+   "distinct": 29,
+   "multilevel": true
+  }
+ },
+ "lidar": {
+  "4": {
+   "vars": 9,
+   "distinct": 12,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 9,
+   "distinct": 12,
+   "multilevel": false
+  }
+ },
+ "liquidity": {
+  "4": {
+   "vars": 10,
+   "distinct": 2,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 10,
+   "distinct": 2,
+   "multilevel": false
+  }
+ },
+ "lithium": {
+  "4": {
+   "vars": 45,
+   "distinct": 30,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 45,
+   "distinct": 30,
+   "multilevel": false
+  }
+ },
+ "macrophytes": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "medicaltest": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "megacities": {
+  "4": {
+   "vars": 18,
+   "distinct": 10,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 18,
+   "distinct": 10,
+   "multilevel": false
+  }
+ },
+ "metal": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "mountaingoat": {
+  "4": "ValueError",
+  "6": {
+   "vars": 7,
+   "distinct": 4,
+   "multilevel": true
+  }
+ },
+ "nanomaterials1": {
+  "4": {
+   "vars": 32,
+   "distinct": 38,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 49,
+   "distinct": 39,
+   "multilevel": true
+  }
+ },
+ "nanomaterials2": {
+  "4": {
+   "vars": 32,
+   "distinct": 39,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 46,
+   "distinct": 38,
+   "multilevel": true
+  }
+ },
+ "navigation": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "nuclearwaste": {
+  "4": {
+   "vars": 10,
+   "distinct": 1,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 10,
+   "distinct": 1,
+   "multilevel": true
+  }
+ },
+ "nuisancegrowth": {
+  "4": "ValueError",
+  "6": {
+   "vars": 19,
+   "distinct": 15,
+   "multilevel": true
+  }
+ },
+ "oildepot": {
+  "4": {
+   "vars": 41,
+   "distinct": 36,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 41,
+   "distinct": 36,
+   "multilevel": false
+  }
+ },
+ "onlinerisk": {
+  "4": {
+   "vars": 84,
+   "distinct": 36,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 84,
+   "distinct": 36,
+   "multilevel": true
+  }
+ },
+ "oxygen": {
+  "4": {
+   "vars": 31,
+   "distinct": 24,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 31,
+   "distinct": 24,
+   "multilevel": false
+  }
+ },
+ "perioperative": {
+  "4": {
+   "vars": 5,
+   "distinct": 1,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 5,
+   "distinct": 1,
+   "multilevel": true
+  }
+ },
+ "permaBN": {
+  "4": {
+   "vars": 14,
+   "distinct": 6,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 14,
+   "distinct": 6,
+   "multilevel": true
+  }
+ },
+ "pneumonia": {
+  "4": {
+   "vars": 62,
+   "distinct": 26,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 62,
+   "distinct": 26,
+   "multilevel": true
+  }
+ },
+ "polymorphic": {
+  "4": {
+   "vars": 22,
+   "distinct": 2,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 22,
+   "distinct": 2,
+   "multilevel": true
+  }
+ },
+ "project": {
+  "4": {
+   "vars": 21,
+   "distinct": 28,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 21,
+   "distinct": 28,
+   "multilevel": false
+  }
+ },
+ "propellant": {
+  "4": {
+   "vars": 49,
+   "distinct": 40,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 49,
+   "distinct": 40,
+   "multilevel": false
+  }
+ },
+ "rainstorm": {
+  "4": {
+   "vars": 34,
+   "distinct": 13,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 34,
+   "distinct": 13,
+   "multilevel": false
+  }
+ },
+ "rainwater": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "redmeat": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "resilience": {
+  "4": {
+   "vars": 36,
+   "distinct": 22,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 36,
+   "distinct": 22,
+   "multilevel": true
+  }
+ },
+ "rockburst": {
+  "4": {
+   "vars": 6,
+   "distinct": 2,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 6,
+   "distinct": 2,
+   "multilevel": true
+  }
+ },
+ "rockquality": {
+  "4": "ValueError",
+  "6": {
+   "vars": 9,
+   "distinct": 1,
+   "multilevel": true
+  }
+ },
+ "ropesegment": {
+  "4": {
+   "vars": 11,
+   "distinct": 1,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 11,
+   "distinct": 1,
+   "multilevel": false
+  }
+ },
+ "safespeeds": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "sallyclark": {
+  "4": {
+   "vars": 6,
+   "distinct": 5,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 6,
+   "distinct": 5,
+   "multilevel": false
+  }
+ },
+ "salmonella1": {
+  "4": {
+   "vars": 7,
+   "distinct": 1,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 7,
+   "distinct": 1,
+   "multilevel": false
+  }
+ },
+ "salmonella2": {
+  "4": {
+   "vars": 10,
+   "distinct": 16,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 10,
+   "distinct": 16,
+   "multilevel": false
+  }
+ },
+ "seismic": {
+  "4": {
+   "vars": 10,
+   "distinct": 2,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 10,
+   "distinct": 2,
+   "multilevel": true
+  }
+ },
+ "shipping": {
+  "4": {
+   "vars": 36,
+   "distinct": 35,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 36,
+   "distinct": 35,
+   "multilevel": false
+  }
+ },
+ "simulation": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "soil": {
+  "4": {
+   "vars": 6,
+   "distinct": 3,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 6,
+   "distinct": 3,
+   "multilevel": false
+  }
+ },
+ "soillead": {
+  "4": {
+   "vars": 9,
+   "distinct": 4,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 9,
+   "distinct": 4,
+   "multilevel": true
+  }
+ },
+ "tastingtea": {
+  "4": {
+   "vars": 17,
+   "distinct": 6,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 17,
+   "distinct": 6,
+   "multilevel": true
+  }
+ },
+ "theft1": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "theft2": {
+  "4": {
+   "vars": 5,
+   "distinct": 1,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 5,
+   "distinct": 1,
+   "multilevel": false
+  }
+ },
+ "transport": {
+  "4": {
+   "vars": 6,
+   "distinct": 1,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 6,
+   "distinct": 1,
+   "multilevel": true
+  }
+ },
+ "tubercolosis": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "twinframework": {
+  "4": {
+   "vars": 7,
+   "distinct": 1,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 7,
+   "distinct": 1,
+   "multilevel": false
+  }
+ },
+ "urinary": {
+  "4": {
+   "vars": 36,
+   "distinct": 11,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 36,
+   "distinct": 11,
+   "multilevel": true
+  }
+ },
+ "vaccine": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "vessel1": {
+  "4": {
+   "vars": 16,
+   "distinct": 11,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 16,
+   "distinct": 11,
+   "multilevel": false
+  }
+ },
+ "vessel2": {
+  "4": {
+   "vars": 13,
+   "distinct": 6,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 13,
+   "distinct": 6,
+   "multilevel": true
+  }
+ },
+ "wheat": {
+  "4": "ValueError",
+  "6": "ValueError"
+ },
+ "windturbine": {
+  "4": {
+   "vars": 122,
+   "distinct": 36,
+   "multilevel": false
+  },
+  "6": {
+   "vars": 122,
+   "distinct": 36,
+   "multilevel": false
+  }
+ },
+ "witness": {
+  "4": "ValueError",
+  "6": {
+   "vars": 6,
+   "distinct": 6,
+   "multilevel": true
+  }
+ },
+ "yangtze": {
+  "4": {
+   "vars": 31,
+   "distinct": 23,
+   "multilevel": true
+  },
+  "6": {
+   "vars": 31,
+   "distinct": 23,
+   "multilevel": true
+  }
+ }
+}

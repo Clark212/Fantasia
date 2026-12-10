@@ -1,0 +1,33 @@
+{
+ "eligible": [
+  "adhd",
+  "bankruptcy",
+  "nanomaterials1",
+  "nanomaterials2",
+  "onlinerisk"
+ ],
+ "groups": {
+  "adhd": [
+   "adhd"
+  ],
+  "bankruptcy": [
+   "bankruptcy"
+  ],
+  "nanomaterials": [
+   "nanomaterials1",
+   "nanomaterials2"
+  ],
+  "onlinerisk": [
+   "onlinerisk"
+  ]
+ },
+ "heldout": [
+  "bankruptcy",
+  "onlinerisk"
+ ],
+ "development": [
+  "adhd",
+  "nanomaterials1",
+  "nanomaterials2"
+ ]
+}
