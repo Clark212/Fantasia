@@ -56,3 +56,14 @@ def test_native_vote_replaces_the_network_guess():
     assert p.predicted_state == {"mode": "open"}
     q = m.predict(entity_id="e", state={"mode": "open"}, action="close")
     assert q.predicted_state == {"mode": "closed"}
+
+
+def test_hybrid_vote_uses_own_counts_when_seen_and_the_network_otherwise():
+    pytest.importorskip("torch")
+    from asm.transition_mechanism import LocalRecurrentTransitionMechanism
+    m = LocalRecurrentTransitionMechanism("door", hybrid_vote=True, train_steps=1)
+    for _ in range(3):
+        m.observe(entity_id="d", state={"mode": "closed"}, action="open", after_state={"mode": "open"})
+    assert m._own_vote({"mode": "closed"}, "open", None, 1.0) is not None
+    assert m.predict(entity_id="d", state={"mode": "closed"}, action="open").predicted_state == {"mode": "open"}
+    assert m._own_vote({"mode": "ajar"}, "open", None, 1.0) is None  # never seen: the network's guess is kept

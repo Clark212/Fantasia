@@ -50,6 +50,20 @@ def test_a_changed_mechanism_makes_old_epochs_stale_but_kept_with_provenance():
     assert layer.mechanism_dist("y", ["x"], {"x": 1})[1] < 0.4
 
 
+def test_project_lends_stale_epochs_passive_records_without_the_stale_variables():
+    plain, proj = CausalLayer(passive_fusion="safe"), CausalLayer(passive_fusion="safe")
+    for i in range(4):
+        for layer, project in ((plain, False), (proj, True)):
+            feed(layer, (0.2, 0.8) if i < 2 else (0.8, 0.2), 150, i)
+            stale = layer.consolidate(VARS, 100, 100, project=project)
+    assert stale["y"]  # the same epochs are stale in both
+    assert len(proj.passive_rows) > len(plain.passive_rows)
+    assert all("y" in r for r in plain.passive_rows)
+    assert sum("y" not in r for r in proj.passive_rows) == len(proj.passive_rows) - len(plain.passive_rows)
+    assert proj.mechanism_dist("y", ["x"], {"x": 1})[1] < 0.4  # y still follows the new world only
+    assert CausalLayer.from_state(proj.state()).passive_rows == proj.passive_rows
+
+
 def test_consolidated_prior_keeps_contradicting_families_apart_and_forgets():
     prior = ConsolidatedPrior()
     for i in range(8):

@@ -98,11 +98,13 @@ class LocalRecurrentTransitionMechanism:
         sparse_backoff: bool = False,
         backoff_consistency: bool = False,
         neural_vote: bool = True,
+        hybrid_vote: bool = False,
     ):
         if torch is None:
             raise RuntimeError("PyTorch is required for recurrent transition mechanisms")
         self.mechanism_type = str(mechanism_type)
         self.neural_vote = bool(neural_vote)  # False: native counts replace the network's guess (native benchmark)
+        self.hybrid_vote = bool(hybrid_vote)  # True: the input's own counts when it has any, else the network (GT1b)
         self.input_dim = int(input_dim)
         self.hidden_dim = int(hidden_dim)
         self.max_outcomes = int(max_outcomes)
@@ -1095,13 +1097,18 @@ class LocalRecurrentTransitionMechanism:
         self.outcome_support[slot] = 0
         return slot
 
+    def _own_vote(self, state, action, neighborhood, dt) -> tuple[int, float] | None:
+        """(slot, probability) of the input's own most frequent outcome, or None if the input was never seen."""
+        dist, _, _ = self._conditional_distribution(self._input_signature(state, action, neighborhood, dt), top_k=1,
+                                                    min_support=1)
+        return (int(dist[0][0]), float(dist[0][1])) if dist else None
+
     def _native_vote(self, state, action, neighborhood, dt) -> tuple[int, float]:
         """(slot, probability) from counts alone: the input's own outcomes, else the most specific recorded projection,
         else the most frequent outcome overall (the native counterpart of the network's guess)."""
-        dist, _, _ = self._conditional_distribution(self._input_signature(state, action, neighborhood, dt), top_k=1,
-                                                    min_support=1)
-        if dist:
-            return int(dist[0][0]), float(dist[0][1])
+        own = self._own_vote(state, action, neighborhood, dt)
+        if own is not None:
+            return own
         best = None  # the recorded projection whose outcomes are most consistent (Laplace precision), then most specific
         for key, dropped in self._abstraction_candidates(state, action, neighborhood, dt):
             counts = {int(k): int(v) for k, v in (self.abstraction_stats.get(key) or {}).get("counts", {}).items()
@@ -1147,6 +1154,8 @@ class LocalRecurrentTransitionMechanism:
             raw_conf = float(probs[slot].item())
         if not self.neural_vote:
             slot, raw_conf = self._native_vote(state, action, neighborhood, dt)
+        elif self.hybrid_vote:
+            slot, raw_conf = self._own_vote(state, action, neighborhood, dt) or (slot, raw_conf)
         visible_signature = self._input_signature(state, action, neighborhood, dt)
         consolidated_slot, consolidated_conf, _ = self._query_consolidation(visible_signature)
         if consolidated_slot is not None and 0 <= consolidated_slot < len(self.outcome_to_slot):
@@ -1249,6 +1258,8 @@ class LocalRecurrentTransitionMechanism:
             raw_conf = float(probs[slot].item())
         if not self.neural_vote:
             slot, raw_conf = self._native_vote(state, action, neighborhood, dt)
+        elif self.hybrid_vote:
+            slot, raw_conf = self._own_vote(state, action, neighborhood, dt) or (slot, raw_conf)
 
         visible_signature = self._input_signature(state, action, neighborhood, dt)
         consolidated_slot, consolidated_conf, _ = self._query_consolidation(

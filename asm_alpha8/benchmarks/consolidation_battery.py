@@ -23,6 +23,7 @@ layer and own design choices, the same seeds): all (unbounded memory), fifo (old
 unbounded, records after the change only). Scores at the end, against the final world: tv, regret, records stored.
 Usage: PYTHONHASHSEED=0 python benchmarks/consolidation_battery.py <network.bif | lab> <out.jsonl> --bases=a:b
        [--spread=tight|loose] [--n-a=5] [--n-b=5] [--corrupt] [--combined] [--track=1] [--max-states=N]
+--t1-extra=projected: an extra Track 1 arm, consolidate(project=True) (the planning-loss fix, development).
 --combined: Track 1 inside Track 2 (each earlier system learned in 4 sessions with bounded memory).
 """
 import json
@@ -40,6 +41,7 @@ from strategy_hardening import CONDITIONS, shifted, tv_of  # noqa: E402
 
 KINDS = ("related_a", "related_b", "changed", "foreign")
 SESSIONS, KEEP_PASSIVE, KEEP_DESIGN = 8, 200, 80
+EXTRA_T1 = tuple(a for a in next((x.split("=", 1)[1] for x in sys.argv if x.startswith("--t1-extra=")), "").split(",") if a)
 
 
 def stored(layer) -> int:
@@ -59,7 +61,8 @@ def run_stream(path: str, base: int) -> dict:
     for kind in ("stable", "changed"):
         final = w1 if kind == "changed" else w0
         true = {(x, a): M.truth(final, {x: a}) for x in obs for a in range(final["k"][x])}
-        layers = {arm: M.CausalLayer(passive_fusion="safe") for arm in ("all", "fifo", "consolidated", "unguarded", "since_change")}
+        arms = ("all", "fifo", "consolidated", "unguarded", "since_change") + EXTRA_T1
+        layers = {arm: M.CausalLayer(passive_fusion="safe") for arm in arms}
         layers["unguarded"].epoch_fit = lambda e, recent, variables, edges, alpha: {v: True for v in variables}
         stale = {}
         for t in range(SESSIONS):
@@ -68,8 +71,8 @@ def run_stream(path: str, base: int) -> dict:
                 if arm == "since_change" and kind == "changed" and t < SESSIONS // 2:
                     continue
                 M.learn(w, base * 1000 + 50 * ("stable", "changed").index(kind) + t, layer=layer, rounds=2, passive_total=100)
-                if arm in ("fifo", "consolidated", "unguarded"):
-                    found = layer.consolidate(obs, KEEP_PASSIVE, KEEP_DESIGN)
+                if arm in ("fifo", "consolidated", "unguarded") + EXTRA_T1:
+                    found = layer.consolidate(obs, KEEP_PASSIVE, KEEP_DESIGN, project=arm == "projected")
                     if arm == "consolidated":
                         stale = found
                     if arm == "fifo":  # the older records are dropped instead

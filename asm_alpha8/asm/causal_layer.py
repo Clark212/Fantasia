@@ -158,7 +158,8 @@ class CausalLayer:
             layer._hydrate(state)
         return layer
 
-    def consolidate(self, variables: list[str], keep_passive: int, keep_design: int, alpha: float = 0.001) -> dict:
+    def consolidate(self, variables: list[str], keep_passive: int, keep_design: int, alpha: float = 0.001,
+                    project: bool = False) -> dict:
         """0.6.6 Knowledge Consolidation within one system (bounded memory). The records older than the newest
         `keep_passive` passive records and `keep_design` design records become an epoch: the same records with
         duplicates merged into counts (lossless), and their provenance (time span, record counts). Then every epoch is
@@ -166,7 +167,8 @@ class CausalLayer:
         agree with its recent ones, and its passive records only while they agree for every variable. An epoch that
         does not agree is stale: kept, with its provenance, but not used. Consecutive epochs that agree everywhere are
         merged. The layer then holds the epochs in use, expanded, and the recent records; `state()` stores only the
-        epochs and the recent records. Returns {variable: indices of the epochs stale for it}."""
+        epochs and the recent records. With `project` (opt-in), an epoch stale for some variables still lends its
+        passive records with those variables' values removed. Returns {variable: indices of the epochs stale for it}."""
         st = self.state()
         times = sorted({t for rows in st["design"].values() for t, _, _ in rows})
         cut_d = times[-keep_design] if keep_design and len(times) > keep_design else (times[-1] + 1 if not keep_design and times else -1)
@@ -206,6 +208,7 @@ class CausalLayer:
                 merged_fits.append(f)
         for e, f in zip(merged, merged_fits):
             e["fit"] = f
+            e["project"] = bool(project)
         self.epochs = merged
         layer = CausalLayer.from_state({**st, "epochs": self.epochs})
         for k in ("marginal", "see", "design", "design_n", "design_rows", "design_times", "passive_rows", "passive_times",
@@ -251,8 +254,10 @@ class CausalLayer:
         events = []
         for e in self.epochs:
             fit = e.get("fit", {})
-            if all(fit.values()):
-                events += [(e["from"], 0, dict(map(tuple, k))) for k, n in e["passive"] for _ in range(n)]
+            stale = {v for v, ok in fit.items() if not ok}
+            if not stale or e.get("project"):
+                events += [(e["from"], 0, {x: val for x, val in map(tuple, k) if x not in stale})
+                           for k, n in e["passive"] for _ in range(n)]
             for y, rows in e["design"].items():
                 if fit.get(y, True):
                     events += [(e["from"], 1, (dict(map(tuple, k)), {y: v})) for k, v, n in rows for _ in range(n)]

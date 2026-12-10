@@ -13,7 +13,9 @@ Scores per arm:
   seen         accuracy on held-back draws from inputs shown in training (scored against the noise-free table);
   unseen       accuracy on inputs never shown, whose relevant cell was shown with other nuisance values;
   novel        accuracy on inputs whose relevant cell was never shown (no learner can know; chance is 1/n_out).
-Usage: PYTHONHASHSEED=0 python benchmarks/transition_fresh.py <out.jsonl> --worlds=a:b [--train=N]
+Arms (--arms=, default neural,native, as GT1): neural, native (neural_vote=False), hybrid (hybrid_vote=True: the
+input's own counts when it has any, else the network; GT1b).
+Usage: PYTHONHASHSEED=0 python benchmarks/transition_fresh.py <out.jsonl> --worlds=a:b [--train=N] [--arms=...]
 """
 import itertools
 import json
@@ -28,6 +30,7 @@ from asm.transition_mechanism import LocalRecurrentTransitionMechanism  # noqa: 
 
 FEATURES, VALUES, ACTIONS = ("a", "b", "c", "d"), (0, 1, 2), ("push", "pull", "wait")
 CONDITIONS = ((0.0, False), (0.1, False), (0.0, True), (0.1, True))  # (noise, drift)
+ARMS = {"neural": {}, "native": {"neural_vote": False}, "hybrid": {"hybrid_vote": True}}
 
 
 def world(seed: int) -> dict:
@@ -50,14 +53,13 @@ def cell(w: dict, state: dict, action: str) -> tuple:
     return (state[w["relevant"][0]], state[w["relevant"][1]], action)
 
 
-def run_world(seed: int, n_train: int) -> dict:
+def run_world(seed: int, n_train: int, arm_names=("neural", "native")) -> dict:
     w = world(seed)
     shown_cells = {cell(w, s, a) for s, a in w["shown"]}
     out = {"world": seed, "n_out": w["n_out"], "relevant": w["relevant"], "conditions": {}}
     for noise, drift in CONDITIONS:
         rnd = random.Random(f"stream:{seed}:{noise}:{drift}")
-        arms = {name: LocalRecurrentTransitionMechanism(f"fresh{seed}", neural_vote=vote)
-                for name, vote in (("neural", True), ("native", False))}
+        arms = {name: LocalRecurrentTransitionMechanism(f"fresh{seed}", **ARMS[name]) for name in arm_names}
         online = {name: 0 for name in arms}
         for t in range(n_train):
             table = w["drifted"] if drift and t >= n_train // 2 else w["table"]
@@ -86,11 +88,12 @@ def main():
     arg = lambda k, d=None: next((x.split("=", 1)[1] for x in sys.argv if x.startswith(f"--{k}=")), d)  # noqa: E731
     a, b = (int(x) for x in arg("worlds", "0:1").split(":"))
     n_train = int(arg("train", "300"))
+    arm_names = tuple(arg("arms", "neural,native").split(","))
     done = {json.loads(line)["world"] for line in path.open()} if path.exists() else set()
     with path.open("a") as fh:
         for seed in range(a, b):
             if seed not in done:
-                fh.write(json.dumps(run_world(seed, n_train)) + "\n")
+                fh.write(json.dumps(run_world(seed, n_train, arm_names)) + "\n")
                 fh.flush()
 
 
