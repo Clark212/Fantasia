@@ -17,6 +17,8 @@ Usage: PYTHONHASHSEED=0 python benchmarks/planning_battery.py <network.bif | lab
        [--rounds=4,8,16] [--max-states=N] [--arms=coverage,goal]
 --joint: plans of up to two variables (`plan_report(max_vars=2)`), regret against the best single or joint setting.
 --stable (with --stream): the same stream without the change (a safety check).
+--revert (with --stream): the change undone after three quarters of the stream; plans scored against the first world
+             (G67c: archived memories should come back).
 --stream: instead, 0.6.6 Track 1's changed stream (`run_stream`, arms STREAM_ARMS), e.g. --arms=all,consolidated
 """
 import json
@@ -51,7 +53,10 @@ STREAM_ARMS = {"all": ("all", "coverage", ()), "consolidated": ("consolidated", 
                "projected_goal": ("projected", "goal", ()), "projected_topup_goal": ("projected", "coverage", ()),
                # split with a more lenient design-record test (design_alpha .01 or .05)
                "split01_goal": ("split01", "goal", ()), "split01_topup_goal": ("split01", "coverage", ()),
-               "split05_goal": ("split05", "goal", ()), "split05_topup_goal": ("split05", "coverage", ())}
+               "split05_goal": ("split05", "goal", ()), "split05_topup_goal": ("split05", "coverage", ()),
+               # G67c: consolidate(adaptive=True), epochs kept active while they help predict recent records
+               "adaptive": ("adaptive", "coverage", ()), "adaptive_goal": ("adaptive", "goal", ()),
+               "adaptive_topup_goal": ("adaptive", "coverage", ())}
 
 
 JOINT = "--joint" in sys.argv  # plans of up to two variables, scored against the best single or joint setting
@@ -135,10 +140,13 @@ def run_stream(path: str, base: int, arms) -> dict:
     obs = w0["observed"]
     changed_var = random.Random(f"cons-t1:{base}").choice(obs)
     w1 = w0 if "--stable" in sys.argv else mixed(w0, random.Random(f"cons-t1-change:{base}"), 1.0, only={changed_var})
-    true = {s: M.truth(w1, dict(s)) for s in settings(w1)}
-    seen = M.truth(w1, {})
+    revert = "--revert" in sys.argv
+    at = lambda t: w1 if SESSIONS // 2 <= t < (3 * SESSIONS // 4 if revert else SESSIONS) else w0  # noqa: E731
+    wf = at(SESSIONS - 1)
+    true = {s: M.truth(wf, dict(s)) for s in settings(wf)}
+    seen = M.truth(wf, {})
     out = {"base": base, "network": w0["network"], "observed": obs, "goals": goals(w0), "joint": JOINT,
-           "changed_variable": changed_var,
+           "changed_variable": changed_var, "revert": revert,
            "conditions": {"changed": {}}}
     for arm in arms:
         memory, design, opts = STREAM_ARMS[arm]
@@ -146,15 +154,16 @@ def run_stream(path: str, base: int, arms) -> dict:
         for y, g in out["goals"] if design == "goal" else [(None, None)]:
             layer = M.CausalLayer(passive_fusion="safe", **{o: True for o in opts})
             for t in range(SESSIONS):
-                M.learn(w1 if t >= SESSIONS // 2 else w0, base * 1000 + 50 + t, layer=layer, rounds=2, passive_total=100,
+                M.learn(at(t), base * 1000 + 50 + t, layer=layer, rounds=2, passive_total=100,
                         goal=y)
                 if memory != "all":
                     layer.consolidate(obs, KEEP_PASSIVE, KEEP_DESIGN, split=memory.startswith("split"),
                                       project=memory == "projected",
-                                      design_alpha={"split01": 0.01, "split05": 0.05}.get(memory))
-            more = (lambda yy, gg: topup(layer, w1, base, yy, gg, arm.split("_", 1)[1])) if "topup" in arm else \
+                                      design_alpha={"split01": 0.01, "split05": 0.05}.get(memory),
+                                      adaptive=memory == "adaptive")
+            more = (lambda yy, gg: topup(layer, wf, base, yy, gg, arm.split("_", 1)[1])) if "topup" in arm else \
                 (lambda yy, gg: layer)  # noqa: E731
-            res += [score(more(yy, gg), w1, true, yy, gg, seen[yy][gg]) for yy, gg in out["goals"] if y in (None, yy)]
+            res += [score(more(yy, gg), wf, true, yy, gg, seen[yy][gg]) for yy, gg in out["goals"] if y in (None, yy)]
         out["conditions"]["changed"][arm] = res
     return out
 

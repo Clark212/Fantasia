@@ -162,7 +162,8 @@ class CausalLayer:
         return layer
 
     def consolidate(self, variables: list[str], keep_passive: int, keep_design: int, alpha: float = 0.001,
-                    project: bool = False, split: bool = False, design_alpha: float | None = None) -> dict:
+                    project: bool = False, split: bool = False, design_alpha: float | None = None,
+                    adaptive: bool = False) -> dict:
         """0.6.6 Knowledge Consolidation within one system (bounded memory). The records older than the newest
         `keep_passive` passive records and `keep_design` design records become an epoch: the same records with
         duplicates merged into counts (lossless), and their provenance (time span, record counts). Then every epoch is
@@ -175,7 +176,9 @@ class CausalLayer:
         are judged apart: an epoch's design records serve y while y's design records agree (a change upstream of y
         moves y's passive distribution, not its mechanism), and its passive records serve with the variables whose
         passive records disagree removed; `design_alpha` (default `alpha`) is the level of the design-record test.
-        Returns {variable: indices of the epochs stale for it}."""
+        With `adaptive` (G67c, opt-in; implies `split`), an epoch's records for a variable stay active while they help
+        predict its recent records (`epoch_helps`) and are archived otherwise; every consolidation re-judges every
+        epoch, so an archived epoch is recovered once it helps again. Returns {variable: indices of the epochs stale for it}."""
         st = self.state()
         times = sorted({t for rows in st["design"].values() for t, _, _ in rows})
         cut_d = times[-keep_design] if keep_design and len(times) > keep_design else (times[-1] + 1 if not keep_design and times else -1)
@@ -194,7 +197,9 @@ class CausalLayer:
             st["design"] = {y: [x for x in rows if x[0] >= cut_d] for y, rows in st["design"].items()}
         recent = CausalLayer.from_state({**st, "epochs": []})
         edges = recent.causal_graph(variables) if self.epochs else []
-        fits = [self.epoch_fit(e, recent, variables, edges, alpha, split, design_alpha) for e in self.epochs]
+        split = split or adaptive
+        fits = [self.epoch_helps(e, recent, variables, edges) if adaptive else
+                self.epoch_fit(e, recent, variables, edges, alpha, split, design_alpha) for e in self.epochs]
         merged, merged_fits = [], []  # consecutive epochs that agree everywhere become one
         for e, f in zip(self.epochs, fits):
             if merged and all(map(all if split else bool, merged_fits[-1].values())) and \
@@ -261,6 +266,40 @@ class CausalLayer:
                 p_min = min(p_min, ps_min[-1])
             out[v] = (ps_min[0] >= (alpha if design_alpha is None else design_alpha), ps_min[1] >= alpha) if split \
                 else min(1.0, 2 * p_min) >= alpha
+        return out
+
+    def epoch_helps(self, e: dict, recent: CausalLayer, variables: list[str], edges: list, folds: int = 5) -> dict:
+        """G67c: {variable: (the epoch's design records help, its passive records help)}. Records help when adding them
+        does not lower the cross-validated log-likelihood of v's recent records (`folds` interleaved folds), each
+        predicted from counts per cell of v's parents in the recent graph (add-half smoothing). Nothing recent to
+        predict: they help."""
+        out = {}
+        for v in variables:
+            ps, res = sorted(a for a, b in edges if b == v), []
+            sources = (([(dict(map(tuple, k)), val, n) for k, val, n in e["design"].get(v, [])],
+                        [(s_, val, 1) for s_, val in recent.design_rows.get(v, [])]),
+                       ([(dict(map(tuple, k)), dict(map(tuple, k)).get(v), n) for k, n in e["passive"]],
+                        [(r, r.get(v), 1) for r in recent.passive_rows]))
+            for old, new in sources:
+                key = lambda s_: tuple(s_.get(p) for p in ps)  # noqa: E731
+                new = [(key(s_), val) for s_, val, _ in new if val is not None]
+                counts = Counter()
+                for s_, val, n in old:
+                    if val is not None:
+                        counts[(key(s_), val)] += n
+                old = counts
+                vals = {val for _, val in new} | {val for _, val in old}
+                score = [0.0, 0.0]  # without, with the epoch
+                for f in range(folds):
+                    train = Counter((k, val) for i, (k, val) in enumerate(new) if i % folds != f)
+                    for with_old, c in enumerate((train, train + old)):
+                        tot = Counter()
+                        for (k, _), n in c.items():
+                            tot[k] += n
+                        score[with_old] += sum(math.log((c[(k, val)] + 0.5) / (tot[k] + 0.5 * len(vals)))
+                                               for i, (k, val) in enumerate(new) if i % folds == f)
+                res.append(score[1] >= score[0])
+            out[v] = tuple(res)
         return out
 
     def _hydrate(self, state: dict) -> None:

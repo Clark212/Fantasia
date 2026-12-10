@@ -54,3 +54,24 @@ def test_split_consolidation_keeps_design_records_whose_mechanism_agrees():
     whole = CausalLayer.from_state({**CausalLayer().state(), "epochs": [{k: v for k, v in epoch.items()
                                                                           if not k.startswith("fit_")}]})
     assert not whole.design_rows["y"] and not whole.passive_rows  # 0.6.6: the stale epoch is not used at all
+
+
+def test_adaptive_consolidation_archives_unhelpful_epochs_and_recovers_them():
+    """G67c: an epoch whose y mechanism differs from the recent one is archived for y; once the world reverts, the
+    same epoch helps again and is active once more."""
+    def feed(layer, rnd, n, copy):
+        for _ in range(n):
+            x = rnd.randrange(2)
+            y = (x if copy else 1 - x) if rnd.random() < 0.9 else rnd.randrange(2)
+            layer.observe({"x": x, "y": y})
+            layer.observe_design({"x": x}, {"y": y})
+    rnd, layer = random.Random(1), CausalLayer()
+    feed(layer, rnd, 150, True)
+    layer.consolidate(["x", "y"], 50, 50, adaptive=True)
+    feed(layer, rnd, 150, False)
+    stale = layer.consolidate(["x", "y"], 50, 50, adaptive=True)
+    assert stale["y"] and not layer.epochs[stale["y"][0]]["fit_design"]["y"]
+    feed(layer, rnd, 150, True)
+    layer.consolidate(["x", "y"], 50, 50, adaptive=True)
+    assert layer.epochs[0]["fit_design"]["y"]  # recovered from the archive
+    assert CausalLayer.from_state(layer.state()).epochs == layer.epochs
