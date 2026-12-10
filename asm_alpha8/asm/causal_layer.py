@@ -163,7 +163,7 @@ class CausalLayer:
 
     def consolidate(self, variables: list[str], keep_passive: int, keep_design: int, alpha: float = 0.001,
                     project: bool = False, split: bool = False, design_alpha: float | None = None,
-                    adaptive: bool = False) -> dict:
+                    adaptive: bool = False, help_margin: float = 0.0) -> dict:
         """0.6.6 Knowledge Consolidation within one system (bounded memory). The records older than the newest
         `keep_passive` passive records and `keep_design` design records become an epoch: the same records with
         duplicates merged into counts (lossless), and their provenance (time span, record counts). Then every epoch is
@@ -178,7 +178,8 @@ class CausalLayer:
         passive records disagree removed; `design_alpha` (default `alpha`) is the level of the design-record test.
         With `adaptive` (G67c, opt-in; implies `split`), an epoch's records for a variable stay active while they help
         predict its recent records (`epoch_helps`) and are archived otherwise; every consolidation re-judges every
-        epoch, so an archived epoch is recovered once it helps again. Returns {variable: indices of the epochs stale for it}."""
+        epoch, so an archived epoch is recovered once it helps again; `help_margin` (nats) is the loss of held-out
+        log-likelihood tolerated before an epoch is archived. Returns {variable: indices of the epochs stale for it}."""
         st = self.state()
         times = sorted({t for rows in st["design"].values() for t, _, _ in rows})
         cut_d = times[-keep_design] if keep_design and len(times) > keep_design else (times[-1] + 1 if not keep_design and times else -1)
@@ -198,7 +199,7 @@ class CausalLayer:
         recent = CausalLayer.from_state({**st, "epochs": []})
         edges = recent.causal_graph(variables) if self.epochs else []
         split = split or adaptive
-        fits = [self.epoch_helps(e, recent, variables, edges) if adaptive else
+        fits = [self.epoch_helps(e, recent, variables, edges, margin=help_margin) if adaptive else
                 self.epoch_fit(e, recent, variables, edges, alpha, split, design_alpha) for e in self.epochs]
         merged, merged_fits = [], []  # consecutive epochs that agree everywhere become one
         for e, f in zip(self.epochs, fits):
@@ -268,9 +269,10 @@ class CausalLayer:
                 else min(1.0, 2 * p_min) >= alpha
         return out
 
-    def epoch_helps(self, e: dict, recent: CausalLayer, variables: list[str], edges: list, folds: int = 5) -> dict:
+    def epoch_helps(self, e: dict, recent: CausalLayer, variables: list[str], edges: list, folds: int = 5,
+                    margin: float = 0.0) -> dict:
         """G67c: {variable: (the epoch's design records help, its passive records help)}. Records help when adding them
-        does not lower the cross-validated log-likelihood of v's recent records (`folds` interleaved folds), each
+        does not lower by more than `margin` nats the cross-validated log-likelihood of v's recent records (`folds` interleaved folds), each
         predicted from counts per cell of v's parents in the recent graph (add-half smoothing). Nothing recent to
         predict: they help."""
         out = {}
@@ -298,7 +300,7 @@ class CausalLayer:
                             tot[k] += n
                         score[with_old] += sum(math.log((c[(k, val)] + 0.5) / (tot[k] + 0.5 * len(vals)))
                                                for i, (k, val) in enumerate(new) if i % folds == f)
-                res.append(score[1] >= score[0])
+                res.append(score[1] >= score[0] - margin)
             out[v] = tuple(res)
         return out
 

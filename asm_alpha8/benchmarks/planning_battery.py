@@ -56,7 +56,10 @@ STREAM_ARMS = {"all": ("all", "coverage", ()), "consolidated": ("consolidated", 
                "split05_goal": ("split05", "goal", ()), "split05_topup_goal": ("split05", "coverage", ()),
                # G67c: consolidate(adaptive=True), epochs kept active while they help predict recent records
                "adaptive": ("adaptive", "coverage", ()), "adaptive_goal": ("adaptive", "goal", ()),
-               "adaptive_topup_goal": ("adaptive", "coverage", ())}
+               "adaptive_topup_goal": ("adaptive", "coverage", ()),
+               # the same, archiving only past a held-out log-likelihood loss of 2 or 5 nats (`help_margin`)
+               **{f"adaptive{m}{s}": (f"adaptive{m}", d, ()) for m in (2, 5)
+                  for s, d in (("_goal", "goal"), ("_topup_goal", "coverage"))}}
 
 
 JOINT = "--joint" in sys.argv  # plans of up to two variables, scored against the best single or joint setting
@@ -160,7 +163,8 @@ def run_stream(path: str, base: int, arms) -> dict:
                     layer.consolidate(obs, KEEP_PASSIVE, KEEP_DESIGN, split=memory.startswith("split"),
                                       project=memory == "projected",
                                       design_alpha={"split01": 0.01, "split05": 0.05}.get(memory),
-                                      adaptive=memory == "adaptive")
+                                      adaptive=memory.startswith("adaptive"),
+                                      help_margin=float(memory[8:] or 0) if memory.startswith("adaptive") else 0.0)
             more = (lambda yy, gg: topup(layer, wf, base, yy, gg, arm.split("_", 1)[1])) if "topup" in arm else \
                 (lambda yy, gg: layer)  # noqa: E731
             res += [score(more(yy, gg), wf, true, yy, gg, seen[yy][gg]) for yy, gg in out["goals"] if y in (None, yy)]
