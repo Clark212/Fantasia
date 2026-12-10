@@ -17,7 +17,26 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   not promoted (Structural Transfer & Analogical Procedure Generalization, toward M4); alpha 7.8 delivered 0.4.7 and
   0.4.8 ("Latent Dependency Structure & Higher-Order Epistemic Routing"). DEV steps are experiments inside
   alpha 8 (side tracks), not milestones; none is promoted. The alpha.8.1–8.9 plan and its evidence: `ROADMAP.md`, Stage 4.
-- Latest: **0.6.6 Knowledge Consolidation reached (2026-12-09; the owner's Decision B): gate G66 passed (71 of 71)
+- Latest: **0.6.7 Planning Reliability & Generalization not reached (2026-12-10): gate G67 28 of 32; stopped for the
+  owner** (`asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7.md`; pre-registration
+  `benchmarks/preregistration/planning_reliability_study.md`; battery `benchmarks/planning_battery.py`,
+  `planning_analyze.py`, `planning_gate.py`; records `benchmarks/results/planning_reliability/`).
+  - **The method (all opt-in):**
+    - `CausalLayer.next_design(goal=y)` (goal-directed designs);
+    - `plan_report` (identified = established ancestors + predicted gain > .05);
+    - `plan_dist(max_vars=2)`;
+    - `level_correction` (development only, not in the candidate).
+  - **External data:** bnRep from CRAN (`tools/bnrep_*.py`). bankruptcy and onlinerisk are held-out; adhd and
+    nanomaterials1/2 were used for development.
+  - **The result:** C1-C3 and C6-C10 pass (goal known lab −.075, onlinerisk −.016; joint −.096, −.023; goal revealed
+    with a one-round top-up −.017, −.003).
+  - **C4 and C5 fail:** in changed worlds the candidate is only level with unbounded memory (onlinerisk −.005
+    [−.023, .013], −.009 [−.031, .012]).
+  - **bankruptcy:** all deltas 0 (no headroom).
+  - **Next:** the owner's call: (a) accept as open; (b) a second changed-world attempt; or (c) a non-inferiority rule
+    for a new run.
+  - **The full `test_alpha8_*` suite was stopped at 30 min on a loaded machine; re-run it.**
+- Earlier: **0.6.6 Knowledge Consolidation reached (2026-12-09; the owner's Decision B): gate G66 passed (71 of 71)
   on lab bases 13000-13039 and survey and asia (external)** (`asm_alpha8/STAGE6_KNOWLEDGE_CONSOLIDATION_0_6_6.md`;
   pre-registration `benchmarks/preregistration/consolidation_study.md`; battery `benchmarks/consolidation_battery.py`,
   `consolidation_analyze.py`; records `benchmarks/results/consolidation/`).
@@ -43,7 +62,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - 0.6.6: accept the evidence, restrict default promotion (nothing of 0.6.6 becomes a default);
   - planning loss: fix before 0.6.7;
   - 0.6.7: Planning Reliability & Generalization.
-  - **GT1b (in development):** `LocalRecurrentTransitionMechanism(hybrid_vote=True)` (opt-in) uses the input's own
+  - **GT1b (held-out run in progress; pre-registration `benchmarks/preregistration/transition_hybrid_study.md`):** `LocalRecurrentTransitionMechanism(hybrid_vote=True)` (opt-in) uses the input's own
     counts when it has any, and the network otherwise. `transition_fresh.py --arms=neural,native,hybrid`,
     `transition_fresh_analyze.py --candidate=hybrid`. Development worlds 100-119 are in
     `results/transition_fresh/development_hybrid/`.

@@ -372,6 +372,17 @@ of 28) on win95pts (external) and fresh lab worlds.**
   ≤ .013, inside the margin.
 - **Not gated, unfavourable:** after a change, planning regret is worse than with unbounded memory on asia (−.031).
 - **Opt-in; next:** 0.6.7 (the owner's call).
+
+**0.6.7 Planning Reliability & Generalization, not reached (2026-12-10; gate G67, 28 of 32, with bankruptcy and
+onlinerisk from bnRep external; `asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7.md`):**
+- **What works:**
+  - goal-directed experiments cut planning regret, on lab (−.075) and onlinerisk (−.016), for single and joint plans;
+  - when the goal comes late, one round of goal-directed data after an unidentified plan still helps (lab −.017);
+  - "identified" plans are the best action .71 of the time, against .43 for unidentified ones.
+- **What fails:** in changed worlds, goal-directed designs on consolidated memory remove most of the 0.6.6 loss but
+  only come level with unbounded memory. On onlinerisk the lower bound passes the margin (C4, C5).
+- **bankruptcy has no headroom** (all deltas 0).
+- **Opt-in; stopped for the owner.**
 Learn how to learn more effectively.
 
 **0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;

@@ -1,0 +1,275 @@
+{
+ "control_random": {
+  "lab": [
+   0.0825
+  ],
+  "bankruptcy": [
+   0.0
+  ],
+  "onlinerisk": [
+   0.0152
+  ]
+ },
+ "checks": [
+  {
+   "check": "C1 goal known, single (coverage - goal): pooled",
+   "delta": 0.0416,
+   "interval": [
+    0.0308,
+    0.0534
+   ],
+   "pass": true
+  },
+  {
+   "check": "C1 goal known, single (coverage - goal): lab",
+   "delta": 0.0752,
+   "interval": [
+    0.0577,
+    0.0939
+   ],
+   "pass": true
+  },
+  {
+   "check": "C1 goal known, single (coverage - goal): bankruptcy",
+   "delta": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "pass": true
+  },
+  {
+   "check": "C1 goal known, single (coverage - goal): onlinerisk",
+   "delta": 0.0161,
+   "interval": [
+    0.004,
+    0.0325
+   ],
+   "pass": true
+  },
+  {
+   "check": "C2 goal known, joint (coverage - goal): pooled",
+   "delta": 0.0538,
+   "interval": [
+    0.0401,
+    0.0688
+   ],
+   "pass": true
+  },
+  {
+   "check": "C2 goal known, joint (coverage - goal): lab",
+   "delta": 0.0962,
+   "interval": [
+    0.0741,
+    0.1209
+   ],
+   "pass": true
+  },
+  {
+   "check": "C2 goal known, joint (coverage - goal): bankruptcy",
+   "delta": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "pass": true
+  },
+  {
+   "check": "C2 goal known, joint (coverage - goal): onlinerisk",
+   "delta": 0.0225,
+   "interval": [
+    0.0074,
+    0.0412
+   ],
+   "pass": true
+  },
+  {
+   "check": "C3 goal revealed, single (topup_coverage - topup_goal): pooled",
+   "delta": 0.0089,
+   "interval": [
+    0.0057,
+    0.0126
+   ],
+   "pass": true
+  },
+  {
+   "check": "C3 goal revealed, single (topup_coverage - topup_goal): lab",
+   "delta": 0.0165,
+   "interval": [
+    0.0103,
+    0.0234
+   ],
+   "pass": true
+  },
+  {
+   "check": "C3 goal revealed, single (topup_coverage - topup_goal): bankruptcy",
+   "delta": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "pass": true
+  },
+  {
+   "check": "C3 goal revealed, single (topup_coverage - topup_goal): onlinerisk",
+   "delta": 0.0027,
+   "interval": [
+    0.0003,
+    0.0059
+   ],
+   "pass": true
+  },
+  {
+   "check": "C4 changed, goal known (all - consolidated_goal): pooled",
+   "delta": 0.0029,
+   "interval": [
+    -0.0064,
+    0.0122
+   ],
+   "pass": false
+  },
+  {
+   "check": "C4 changed, goal known (all - consolidated_goal): lab",
+   "delta": 0.0082,
+   "interval": [
+    -0.0072,
+    0.0244
+   ],
+   "pass": true
+  },
+  {
+   "check": "C4 changed, goal known (all - consolidated_goal): bankruptcy",
+   "delta": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "pass": true
+  },
+  {
+   "check": "C4 changed, goal known (all - consolidated_goal): onlinerisk",
+   "delta": -0.0048,
+   "interval": [
+    -0.023,
+    0.0128
+   ],
+   "pass": false
+  },
+  {
+   "check": "C5 changed, goal revealed (all - consolidated_topup_goal): pooled",
+   "delta": -0.0021,
+   "interval": [
+    -0.0114,
+    0.0069
+   ],
+   "pass": false
+  },
+  {
+   "check": "C5 changed, goal revealed (all - consolidated_topup_goal): lab",
+   "delta": 0.0001,
+   "interval": [
+    -0.0144,
+    0.0157
+   ],
+   "pass": true
+  },
+  {
+   "check": "C5 changed, goal revealed (all - consolidated_topup_goal): bankruptcy",
+   "delta": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "pass": true
+  },
+  {
+   "check": "C5 changed, goal revealed (all - consolidated_topup_goal): onlinerisk",
+   "delta": -0.0085,
+   "interval": [
+    -0.0313,
+    0.0118
+   ],
+   "pass": false
+  },
+  {
+   "check": "C6 environmental: shifted passive data (coverage - goal): pooled",
+   "delta": 0.0415,
+   "interval": [
+    0.0304,
+    0.0535
+   ],
+   "pass": true
+  },
+  {
+   "check": "C7 intervention: off-target tools (coverage - goal): pooled",
+   "delta": 0.0335,
+   "interval": [
+    0.0225,
+    0.0455
+   ],
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, easy: lab",
+   "n": 1720,
+   "extra_regret": -0.0009,
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, easy: bankruptcy",
+   "n": 1440,
+   "extra_regret": 0.0,
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, easy: onlinerisk",
+   "n": 1304,
+   "extra_regret": -0.0011,
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, no headroom: lab",
+   "n": 1260,
+   "extra_regret": -0.0052,
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, no headroom: bankruptcy",
+   "n": 1440,
+   "extra_regret": 0.0,
+   "pass": true
+  },
+  {
+   "check": "C8 negative transfer, no headroom: onlinerisk",
+   "n": 1260,
+   "extra_regret": -0.0,
+   "pass": true
+  },
+  {
+   "check": "C9 calibration (Brier): lab",
+   "coverage": 0.5222,
+   "goal": 0.4865,
+   "pass": true
+  },
+  {
+   "check": "C9 calibration (Brier): bankruptcy",
+   "coverage": 0.9389,
+   "goal": 0.6931,
+   "pass": true
+  },
+  {
+   "check": "C9 calibration (Brier): onlinerisk",
+   "coverage": 0.7583,
+   "goal": 0.6875,
+   "pass": true
+  },
+  {
+   "check": "C10 identified plans are best more often (plannable goals, pooled)",
+   "identified": 0.7063,
+   "unidentified": 0.4301,
+   "pass": true
+  }
+ ],
+ "passed": 28,
+ "of": 32
+}
