@@ -1,0 +1,60 @@
+{
+ "eligible": [
+  "BOPfailure3",
+  "cng",
+  "dragline",
+  "grounding",
+  "inverters",
+  "lithium",
+  "oildepot",
+  "propellant",
+  "shipping",
+  "windturbine"
+ ],
+ "groups": {
+  "BOPfailure": [
+   "BOPfailure3"
+  ],
+  "cng": [
+   "cng"
+  ],
+  "dragline": [
+   "dragline"
+  ],
+  "grounding": [
+   "grounding"
+  ],
+  "inverters": [
+   "inverters"
+  ],
+  "lithium": [
+   "lithium"
+  ],
+  "oildepot": [
+   "oildepot"
+  ],
+  "propellant": [
+   "propellant"
+  ],
+  "shipping": [
+   "shipping"
+  ],
+  "windturbine": [
+   "windturbine"
+  ]
+ },
+ "heldout": [
+  "lithium"
+ ],
+ "development": [
+  "BOPfailure3",
+  "cng",
+  "dragline",
+  "grounding",
+  "inverters",
+  "oildepot",
+  "propellant",
+  "shipping",
+  "windturbine"
+ ]
+}

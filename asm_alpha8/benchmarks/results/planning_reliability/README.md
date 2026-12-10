@@ -27,3 +27,12 @@ The proposal: `asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7_PROPOSAL.md`.
   - Two groups are drawn as held-out with the seed string `0.6.7:bnrep-selection`.
 - **Held-out:** bankruptcy and onlinerisk. They must not be run before the pre-registration is committed.
 - **Development:** adhd, nanomaterials1 and nanomaterials2, plus lab worlds and networks used before.
+
+## G67b (the owner's "b", 2026-12-10): a fresh external network
+The five networks the first rule allowed are all used. `bnrep_selection_b.json` comes from `tools/bnrep_select.py
+bnrep_scan.json --any-levels --exclude=adhd,bankruptcy,nanomaterials1,nanomaterials2,onlinerisk --held=1
+--seed=0.6.7b:bnrep-selection`. Only the multi-level condition is dropped; the rest of the rule is the same. Without
+the new options the script reproduces `bnrep_selection.json`.
+- **Held-out:** lithium (binary; 30 distinct worlds of 40). It must not be run before G67b's pre-registration is
+  committed.
+- **Development:** the other nine; inverters is used.

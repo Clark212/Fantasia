@@ -43,7 +43,10 @@ STREAM_ARMS = {"all": ("all", "coverage", ()), "consolidated": ("consolidated", 
                "consolidated_goal_lc": ("consolidated", "goal", ("level_correction",)),
                # the goal revealed at the end, then `topup` (its seeds, against the final world)
                "all_topup_coverage": ("all", "coverage", ()), "consolidated_topup_coverage": ("consolidated", "coverage", ()),
-               "consolidated_topup_goal": ("consolidated", "coverage", ())}
+               "consolidated_topup_goal": ("consolidated", "coverage", ()),
+               # G67b: consolidate(split=True), design and passive records judged apart
+               "split": ("split", "coverage", ()), "split_goal": ("split", "goal", ()),
+               "split_topup_goal": ("split", "coverage", ())}
 
 
 JOINT = "--joint" in sys.argv  # plans of up to two variables, scored against the best single or joint setting
@@ -140,8 +143,8 @@ def run_stream(path: str, base: int, arms) -> dict:
             for t in range(SESSIONS):
                 M.learn(w1 if t >= SESSIONS // 2 else w0, base * 1000 + 50 + t, layer=layer, rounds=2, passive_total=100,
                         goal=y)
-                if memory == "consolidated":
-                    layer.consolidate(obs, KEEP_PASSIVE, KEEP_DESIGN)
+                if memory in ("consolidated", "split"):
+                    layer.consolidate(obs, KEEP_PASSIVE, KEEP_DESIGN, split=memory == "split")
             more = (lambda yy, gg: topup(layer, w1, base, yy, gg, arm.split("_", 1)[1])) if "topup" in arm else \
                 (lambda yy, gg: layer)  # noqa: E731
             res += [score(more(yy, gg), w1, true, yy, gg, seen[yy][gg]) for yy, gg in out["goals"] if y in (None, yy)]

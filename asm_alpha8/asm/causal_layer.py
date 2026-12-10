@@ -162,7 +162,7 @@ class CausalLayer:
         return layer
 
     def consolidate(self, variables: list[str], keep_passive: int, keep_design: int, alpha: float = 0.001,
-                    project: bool = False) -> dict:
+                    project: bool = False, split: bool = False) -> dict:
         """0.6.6 Knowledge Consolidation within one system (bounded memory). The records older than the newest
         `keep_passive` passive records and `keep_design` design records become an epoch: the same records with
         duplicates merged into counts (lossless), and their provenance (time span, record counts). Then every epoch is
@@ -171,7 +171,10 @@ class CausalLayer:
         does not agree is stale: kept, with its provenance, but not used. Consecutive epochs that agree everywhere are
         merged. The layer then holds the epochs in use, expanded, and the recent records; `state()` stores only the
         epochs and the recent records. With `project` (opt-in), an epoch stale for some variables still lends its
-        passive records with those variables' values removed. Returns {variable: indices of the epochs stale for it}."""
+        passive records with those variables' values removed. With `split` (0.6.7, opt-in), design and passive records
+        are judged apart: an epoch's design records serve y while y's design records agree (a change upstream of y
+        moves y's passive distribution, not its mechanism), and its passive records serve with the variables whose
+        passive records disagree removed. Returns {variable: indices of the epochs stale for it}."""
         st = self.state()
         times = sorted({t for rows in st["design"].values() for t, _, _ in rows})
         cut_d = times[-keep_design] if keep_design and len(times) > keep_design else (times[-1] + 1 if not keep_design and times else -1)
@@ -190,10 +193,11 @@ class CausalLayer:
             st["design"] = {y: [x for x in rows if x[0] >= cut_d] for y, rows in st["design"].items()}
         recent = CausalLayer.from_state({**st, "epochs": []})
         edges = recent.causal_graph(variables) if self.epochs else []
-        fits = [self.epoch_fit(e, recent, variables, edges, alpha) for e in self.epochs]
+        fits = [self.epoch_fit(e, recent, variables, edges, alpha, split) for e in self.epochs]
         merged, merged_fits = [], []  # consecutive epochs that agree everywhere become one
         for e, f in zip(self.epochs, fits):
-            if merged and all(merged_fits[-1].values()) and all(f.values()):
+            if merged and all(map(all if split else bool, merged_fits[-1].values())) and \
+                    all(map(all if split else bool, f.values())):
                 m = merged[-1]
                 cp = Counter({tuple(map(tuple, k)): n for k, n in m["passive"]})
                 cp.update({tuple(map(tuple, k)): n for k, n in e["passive"]})
@@ -210,6 +214,9 @@ class CausalLayer:
                 merged.append(e)
                 merged_fits.append(f)
         for e, f in zip(merged, merged_fits):
+            if split:  # f: {v: (design agrees, passive agrees)}
+                e["fit_design"], e["fit_passive"] = {v: d for v, (d, _) in f.items()}, {v: q for v, (_, q) in f.items()}
+                f = {v: d and q for v, (d, q) in f.items()}
             e["fit"] = f
             e["project"] = bool(project)
         self.epochs = merged
@@ -220,14 +227,16 @@ class CausalLayer:
         self._fits, self._graphs = {}, {}
         return {v: [i for i, e in enumerate(self.epochs) if not e["fit"].get(v, True)] for v in variables}
 
-    def epoch_fit(self, e: dict, recent: CausalLayer, variables: list[str], edges: list, alpha: float) -> dict:
+    def epoch_fit(self, e: dict, recent: CausalLayer, variables: list[str], edges: list, alpha: float,
+                  split: bool = False) -> dict:
         """0.6.6: {variable: does the epoch agree with the recent records?} Per variable, G-tests of homogeneity between
         the epoch's and the recent records over the cells of v's parents in the recent graph: design records (as a
-        target), and passive records (Bonferroni over the two); nothing to compare agrees."""
+        target), and passive records (Bonferroni over the two); nothing to compare agrees. 0.6.7 `split`:
+        {variable: (design records agree, passive records agree)}, each at `alpha`."""
         from .meta_learning import chi2_sf
         out = {}
         for v in variables:
-            ps, p_min = sorted(a for a, b in edges if b == v), 1.0
+            ps, p_min, ps_min = sorted(a for a, b in edges if b == v), 1.0, []
             old_d = [(dict(map(tuple, k)), val, n) for k, val, n in e["design"].get(v, [])]
             old_p = [(dict(map(tuple, k)), dict(map(tuple, k)).get(v), n) for k, n in e["passive"]]
             new_d = [(s_, val, 1) for s_, val in recent.design_rows.get(v, [])]
@@ -247,18 +256,18 @@ class CausalLayer:
                         tot = a[val] + b[val]
                         g += sum(2 * o * math.log(o * (na + nb) / (tot * n)) for o, n in ((a[val], na), (b[val], nb)) if o)
                     df += len(vals) - 1
-                if df:
-                    p_min = min(p_min, chi2_sf(g, int(df)))
-            out[v] = min(1.0, 2 * p_min) >= alpha
+                ps_min.append(chi2_sf(g, int(df)) if df else 1.0)
+                p_min = min(p_min, ps_min[-1])
+            out[v] = (ps_min[0] >= alpha, ps_min[1] >= alpha) if split else min(1.0, 2 * p_min) >= alpha
         return out
 
     def _hydrate(self, state: dict) -> None:
         """0.6.6: rebuild the records from `state`: the epochs' records in use (see `consolidate`), then the recent."""
         events = []
         for e in self.epochs:
-            fit = e.get("fit", {})
-            stale = {v for v, ok in fit.items() if not ok}
-            if not stale or e.get("project"):
+            fit = e.get("fit_design", e.get("fit", {}))
+            stale = {v for v, ok in e.get("fit_passive", fit).items() if not ok}
+            if not stale or e.get("project") or "fit_passive" in e:
                 events += [(e["from"], 0, {x: val for x, val in map(tuple, k) if x not in stale})
                            for k, n in e["passive"] for _ in range(n)]
             for y, rows in e["design"].items():
