@@ -1,0 +1,99 @@
+{
+ "checks": [
+  {
+   "check": "C4 changed, goal known (all - split_goal): pooled",
+   "delta": 0.0074,
+   "interval": [
+    -0.0067,
+    0.0219
+   ],
+   "pass": false
+  },
+  {
+   "check": "C4 changed, goal known (all - split_goal): lab",
+   "delta": -0.0029,
+   "interval": [
+    -0.0202,
+    0.0131
+   ],
+   "pass": false
+  },
+  {
+   "check": "C4 changed, goal known (all - split_goal): inverters",
+   "delta": 0.0281,
+   "interval": [
+    0.0067,
+    0.0567
+   ],
+   "pass": true
+  },
+  {
+   "check": "C5 changed, goal revealed (all - split_topup_goal): pooled",
+   "delta": 0.0025,
+   "interval": [
+    -0.0034,
+    0.0097
+   ],
+   "pass": true
+  },
+  {
+   "check": "C5 changed, goal revealed (all - split_topup_goal): lab",
+   "delta": -0.0002,
+   "interval": [
+    -0.0069,
+    0.0073
+   ],
+   "pass": true
+  },
+  {
+   "check": "C5 changed, goal revealed (all - split_topup_goal): inverters",
+   "delta": 0.008,
+   "interval": [
+    0.0,
+    0.0226
+   ],
+   "pass": true
+  },
+  {
+   "check": "S stable, goal known (all - split_goal): pooled",
+   "delta": 0.0138,
+   "interval": [
+    0.005,
+    0.024
+   ],
+   "pass": true
+  },
+  {
+   "check": "S stable, goal known (all - split_goal): lab",
+   "delta": 0.0172,
+   "interval": [
+    0.0045,
+    0.0318
+   ],
+   "pass": true
+  },
+  {
+   "check": "S stable, goal known (all - split_goal): inverters",
+   "delta": 0.007,
+   "interval": [
+    0.0005,
+    0.0161
+   ],
+   "pass": true
+  }
+ ],
+ "passed": 7,
+ "of": 9,
+ "reference_all_minus": {
+  "lab": {
+   "consolidated_goal": 0.0082,
+   "consolidated_topup_goal": 0.0001,
+   "split": -0.0063
+  },
+  "inverters": {
+   "consolidated_goal": 0.0297,
+   "consolidated_topup_goal": 0.0187,
+   "split": -0.003
+  }
+ }
+}

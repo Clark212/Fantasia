@@ -162,7 +162,7 @@ class CausalLayer:
         return layer
 
     def consolidate(self, variables: list[str], keep_passive: int, keep_design: int, alpha: float = 0.001,
-                    project: bool = False, split: bool = False) -> dict:
+                    project: bool = False, split: bool = False, design_alpha: float | None = None) -> dict:
         """0.6.6 Knowledge Consolidation within one system (bounded memory). The records older than the newest
         `keep_passive` passive records and `keep_design` design records become an epoch: the same records with
         duplicates merged into counts (lossless), and their provenance (time span, record counts). Then every epoch is
@@ -174,7 +174,8 @@ class CausalLayer:
         passive records with those variables' values removed. With `split` (0.6.7, opt-in), design and passive records
         are judged apart: an epoch's design records serve y while y's design records agree (a change upstream of y
         moves y's passive distribution, not its mechanism), and its passive records serve with the variables whose
-        passive records disagree removed. Returns {variable: indices of the epochs stale for it}."""
+        passive records disagree removed; `design_alpha` (default `alpha`) is the level of the design-record test.
+        Returns {variable: indices of the epochs stale for it}."""
         st = self.state()
         times = sorted({t for rows in st["design"].values() for t, _, _ in rows})
         cut_d = times[-keep_design] if keep_design and len(times) > keep_design else (times[-1] + 1 if not keep_design and times else -1)
@@ -193,7 +194,7 @@ class CausalLayer:
             st["design"] = {y: [x for x in rows if x[0] >= cut_d] for y, rows in st["design"].items()}
         recent = CausalLayer.from_state({**st, "epochs": []})
         edges = recent.causal_graph(variables) if self.epochs else []
-        fits = [self.epoch_fit(e, recent, variables, edges, alpha, split) for e in self.epochs]
+        fits = [self.epoch_fit(e, recent, variables, edges, alpha, split, design_alpha) for e in self.epochs]
         merged, merged_fits = [], []  # consecutive epochs that agree everywhere become one
         for e, f in zip(self.epochs, fits):
             if merged and all(map(all if split else bool, merged_fits[-1].values())) and \
@@ -228,7 +229,7 @@ class CausalLayer:
         return {v: [i for i, e in enumerate(self.epochs) if not e["fit"].get(v, True)] for v in variables}
 
     def epoch_fit(self, e: dict, recent: CausalLayer, variables: list[str], edges: list, alpha: float,
-                  split: bool = False) -> dict:
+                  split: bool = False, design_alpha: float | None = None) -> dict:
         """0.6.6: {variable: does the epoch agree with the recent records?} Per variable, G-tests of homogeneity between
         the epoch's and the recent records over the cells of v's parents in the recent graph: design records (as a
         target), and passive records (Bonferroni over the two); nothing to compare agrees. 0.6.7 `split`:
@@ -258,7 +259,8 @@ class CausalLayer:
                     df += len(vals) - 1
                 ps_min.append(chi2_sf(g, int(df)) if df else 1.0)
                 p_min = min(p_min, ps_min[-1])
-            out[v] = (ps_min[0] >= alpha, ps_min[1] >= alpha) if split else min(1.0, 2 * p_min) >= alpha
+            out[v] = (ps_min[0] >= (alpha if design_alpha is None else design_alpha), ps_min[1] >= alpha) if split \
+                else min(1.0, 2 * p_min) >= alpha
         return out
 
     def _hydrate(self, state: dict) -> None:

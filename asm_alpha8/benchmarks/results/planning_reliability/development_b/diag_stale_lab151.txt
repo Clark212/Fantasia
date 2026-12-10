@@ -1,0 +1,6 @@
+('changed', 'design stale') 19
+('changed', 'n') 122
+('changed', 'passive stale') 80
+('other', 'design stale') 0
+('other', 'n') 366
+('other', 'passive stale') 35

@@ -40,3 +40,17 @@ def test_goal_directed_design_targets_the_least_covered_of_the_goal_and_its_caus
     layer.observe({"x": 0, "y": 0, "z": 1})
     assert layer.next_design(["x", "y", "z"], goal="y") == (["x"], ["y", "z"])
     assert _layer(200, False, level_correction=True).next_design(["x", "y"], goal="y") == (["y"], ["x"])
+
+
+def test_split_consolidation_keeps_design_records_whose_mechanism_agrees():
+    """G67b: an epoch whose y passive records disagree but whose y design records agree still lends y's design
+    records; its passive records come back without y."""
+    epoch = {"from": 0, "to": 1, "n_passive": 2, "n_design": 1, "project": False,
+             "passive": [[[["x", 0], ["y", 1]], 2]], "design": {"y": [[[["x", 0]], 1, 3]]},
+             "fit": {"x": True, "y": False}, "fit_design": {"x": True, "y": True}, "fit_passive": {"x": True, "y": False}}
+    layer = CausalLayer.from_state({**CausalLayer().state(), "epochs": [epoch]})
+    assert len(layer.design_rows["y"]) == 3
+    assert layer.passive_rows == [{"x": 0}, {"x": 0}]
+    whole = CausalLayer.from_state({**CausalLayer().state(), "epochs": [{k: v for k, v in epoch.items()
+                                                                          if not k.startswith("fit_")}]})
+    assert not whole.design_rows["y"] and not whole.passive_rows  # 0.6.6: the stale epoch is not used at all
