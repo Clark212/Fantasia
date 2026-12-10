@@ -35,7 +35,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **bankruptcy:** all deltas 0 (no headroom).
   - **Next:** the owner's call: (a) accept as open; (b) a second changed-world attempt; or (c) a non-inferiority rule
     for a new run.
-  - **The full `test_alpha8_*` suite was stopped at 30 min on a loaded machine; re-run it.**
+  - **The full `test_alpha8_*` suite: see Tests below (re-run 2026-12-10).**
   - **G67b (the owner's "b", 2026-12-10), development only** (`results/planning_reliability/development_b/README.md`):
     - **Tried:** `consolidate(split=True)` and `design_alpha` (both opt-in); a "source" rule and `project` (both no
       better).
@@ -44,6 +44,13 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     - **The rehearsal fails C4** (7/9, 6/9).
     - **The fresh held-out sets are drawn but not run:** lithium (`bnrep_selection_b.json`) and lab 15200+. The owner
       decides.
+  - **G67c (the owner's "Adaptive Memory Preservation", 2026-12-10), development only**
+    (`results/planning_reliability/development_c/README.md`): `consolidate(adaptive=True, help_margin=m)` (opt-in)
+    keeps an epoch's records active per variable and kind while they help predict recent records (5-fold CV
+    log-likelihood, `epoch_helps`) and archives them otherwise; every consolidation re-judges, so archived epochs
+    return. battery `--revert` (change undone at 3/4). **No variant beats G67b's split** (changed +.000 to +.006 vs
+    +.009; revert +.006 vs +.010): the noisy rule archives ~20% of matching epochs. Not pre-registered; held-out sets
+    still fresh. **The owner decides.**
 - Earlier: **0.6.6 Knowledge Consolidation reached (2026-12-09; the owner's Decision B): gate G66 passed (71 of 71)
   on lab bases 13000-13039 and survey and asia (external)** (`asm_alpha8/STAGE6_KNOWLEDGE_CONSOLIDATION_0_6_6.md`;
   pre-registration `benchmarks/preregistration/consolidation_study.md`; battery `benchmarks/consolidation_battery.py`,
@@ -70,7 +77,9 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - 0.6.6: accept the evidence, restrict default promotion (nothing of 0.6.6 becomes a default);
   - planning loss: fix before 0.6.7;
   - 0.6.7: Planning Reliability & Generalization.
-  - **GT1b (held-out run in progress; pre-registration `benchmarks/preregistration/transition_hybrid_study.md`):** `LocalRecurrentTransitionMechanism(hybrid_vote=True)` (opt-in) uses the input's own
+  - **GT1b passed 13 of 13 (2026-12-10; `asm_alpha8/TRANSITION_HYBRID_GT1B.md`; pre-registration
+    `benchmarks/preregistration/transition_hybrid_study.md`):** online +.106, seen +.010, unseen identical, Stage 4
+    agent identical; default unchanged (the owner's call). `LocalRecurrentTransitionMechanism(hybrid_vote=True)` (opt-in) uses the input's own
     counts when it has any, and the network otherwise. `transition_fresh.py --arms=neural,native,hybrid`,
     `transition_fresh_analyze.py --candidate=hybrid`. Development worlds 100-119 are in
     `results/transition_fresh/development_hybrid/`.

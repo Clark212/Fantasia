@@ -751,6 +751,20 @@
       "why": "single/joint/revealed pass (lab -.075 regret, onlinerisk -.016); changed worlds only level with unbounded memory (C4, C5 fail; onlinerisk past the margin); bankruptcy has no headroom",
       "promoted": false,
       "report": "asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7.md"
+    },
+    {
+      "dev": "GT1b",
+      "date": "2026-12-10",
+      "title": "Hybrid transition guess on fresh worlds: own counts when seen, network when unseen",
+      "gate": "GT1b: hybrid within .02 of neural online, seen, unseen and per condition; planning within .03",
+      "kind": "at_least",
+      "needed": 13,
+      "value_reached": 13,
+      "of": 13,
+      "passed": true,
+      "why": "online +.106, seen +.010, unseen identical (GT1's -.031 fixed); Stage 4 agent identical in all 10 worlds; opt-in, default unchanged",
+      "promoted": false,
+      "report": "asm_alpha8/TRANSITION_HYBRID_GT1B.md"
     }
   ]
 }

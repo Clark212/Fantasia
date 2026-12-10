@@ -78,5 +78,9 @@ Random controls stay at chance in both arms (alpha 3.11 and 3.12: 8 against 9, a
   worlds native is far better online (+.166) and level on seen inputs (+.010), but worse on unseen inputs (−.031
   [−.039, −.023]; T3). In the Stage 4 agent (20 fresh worlds) every episode is identical in both modes. Neural stays
   the default.
+- **GT1b, the hybrid (2026-12-10; `TRANSITION_HYBRID_GT1B.md`): passed (13 of 13).** `hybrid_vote=True` (opt-in) uses
+  an input's own counts when it has any and the network otherwise: online +.106, seen +.010, unseen identical, the
+  Stage 4 agent identical in 10 fresh worlds. Making it the default is the owner's call; it still needs the network
+  for unseen inputs.
 - **Not yet benchmarked against a native version:** the recurrent reader and writer, the RWKV core, and the social
   probe.

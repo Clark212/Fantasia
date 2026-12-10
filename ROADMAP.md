@@ -383,6 +383,11 @@ onlinerisk from bnRep external; `asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7.md
   only come level with unbounded memory. On onlinerisk the lower bound passes the margin (C4, C5).
 - **bankruptcy has no headroom** (all deltas 0).
 - **Opt-in; stopped for the owner.**
+- **G67b (the owner's "b") and G67c (the owner's "Adaptive Memory Preservation"), development only:** neither split
+  memory nor an adaptive archive (epochs active while they help predict recent records, recoverable later) beats
+  unbounded memory reliably in changed or reverted worlds (`results/planning_reliability/development_b/`,
+  `development_c/`). No held-out run; lithium and lab 15200+ stay fresh.
+- **GT1b passed (13 of 13; `asm_alpha8/TRANSITION_HYBRID_GT1B.md`):** the hybrid transition guess (opt-in).
 Learn how to learn more effectively.
 
 **0.6.0 reached (2026-11-30; second attempt, gate G60b passed on 600 fresh populations, 51 of 51;
