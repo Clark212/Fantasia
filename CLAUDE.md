@@ -36,6 +36,14 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **Next:** the owner's call: (a) accept as open; (b) a second changed-world attempt; or (c) a non-inferiority rule
     for a new run.
   - **The full `test_alpha8_*` suite was stopped at 30 min on a loaded machine; re-run it.**
+  - **G67b (the owner's "b", 2026-12-10), development only** (`results/planning_reliability/development_b/README.md`):
+    - **Tried:** `consolidate(split=True)` and `design_alpha` (both opt-in); a "source" rule and `project` (both no
+      better).
+    - **The result:** in changed worlds no variant beats unbounded memory reliably (±.01 per set). split makes the
+      worst set safer, and only the goal-revealed setting's pooled interval clears 0.
+    - **The rehearsal fails C4** (7/9, 6/9).
+    - **The fresh held-out sets are drawn but not run:** lithium (`bnrep_selection_b.json`) and lab 15200+. The owner
+      decides.
 - Earlier: **0.6.6 Knowledge Consolidation reached (2026-12-09; the owner's Decision B): gate G66 passed (71 of 71)
   on lab bases 13000-13039 and survey and asia (external)** (`asm_alpha8/STAGE6_KNOWLEDGE_CONSOLIDATION_0_6_6.md`;
   pre-registration `benchmarks/preregistration/consolidation_study.md`; battery `benchmarks/consolidation_battery.py`,
