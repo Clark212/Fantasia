@@ -78,7 +78,9 @@ class CausalLayer:
     def __init__(self, *, min_support: int = 20, alpha: float = 0.05, negligible: float = 0.1,
                  prior_strength: float = 20.0, controlled: bool = False, mechanism_model: str = "table",
                  interactions: bool = False, population=None, allocation: str = "decision", claim_prior=None,
-                 passive_fusion: str = "off", corroborate: bool = False, design_priority: str = "coverage") -> None:
+                 passive_fusion: str = "off", corroborate: bool = False, design_priority: str = "coverage",
+                 level_correction: bool = False) -> None:
+        self.level_correction = bool(level_correction)  # 0.6.7: Bonferroni also over a pair's level pairs and values
         if design_priority not in ("coverage", "value"):
             raise ValueError("design_priority must be 'coverage' or 'value'")
         self.design_priority = design_priority  # 0.6.2: which variable the next design targets first
@@ -127,7 +129,8 @@ class CausalLayer:
                              "prior_strength": self.prior_strength, "controlled": self.controlled,
                              "mechanism_model": self.mechanism_model, "interactions": self.interactions,
                              "allocation": self.allocation, "passive_fusion": self.passive_fusion,
-                             "corroborate": self.corroborate, "design_priority": self.design_priority},
+                             "corroborate": self.corroborate, "design_priority": self.design_priority,
+                             **({"level_correction": True} if self.level_correction else {})},
                 "passive": [[t, r] for t, r in list(zip(self.passive_times, self.passive_rows))[hp:]],
                 "design": {y: [[t, st, v] for t, (st, v) in list(zip(self.design_times[y], rows))[hd.get(y, 0):]]
                            for y, rows in self.design_rows.items()},
@@ -389,14 +392,19 @@ class CausalLayer:
         return {"p": {v: (c.get(v, 0) + k * base.get(v, 0.0)) / (n + k) for v in set(c) | set(base)}, "n": n,
                 "source": "intervention"}
 
-    def _z(self, table: dict) -> float:
-        """The two-sided critical value with Bonferroni over the (x, y) pairs this table can test."""
+    def _z(self, table: dict, within: int = 1) -> float:
+        """The two-sided critical value with Bonferroni over the (x, y) pairs this table can test (and, 0.6.7, over
+        `within` comparisons inside a pair)."""
         m = max(1, len({(x, y) for (x, _, y) in table}))
-        return NormalDist().inv_cdf(1 - self.alpha / (2 * m))
+        return NormalDist().inv_cdf(1 - self.alpha / (2 * m * within))
 
     def _contrast(self, table: dict, y: str, x: str, z: float | None = None) -> tuple[float, float] | None:
         """(largest |P(y=v | x=a) - P(y=v | x=b)|, its Agresti-Caffo half-width) over x's values with enough support."""
         arms = [c for (xx, _, yy), c in table.items() if xx == x and yy == y and sum(c.values()) >= self.min_support]
+        if z is None and self.level_correction and len(arms) > 1:
+            # 0.6.7: the largest comparison is used, so control the error over all of them (two values: one difference)
+            values = set().union(*arms)
+            z = self._z(table, len(arms) * (len(arms) - 1) // 2 * (1 if len(values) <= 2 else len(values)))
         z, best = z or self._z(table), None
         for i in range(len(arms)):
             for j in range(i + 1, len(arms)):

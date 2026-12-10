@@ -162,7 +162,7 @@ def tools(w: dict, seed: int, rate: float) -> dict:
 
 def learn(w: dict, seed: int, binary: bool = False, tool: dict | None = None, passive_w: dict | None = None,
           rounds: int = 20, layer: CausalLayer | None = None, passive_total: int = 1000, goal: str | None = None,
-          **kw) -> CausalLayer:
+          design: str = "coverage", **kw) -> CausalLayer:
     obs = w["observed"]
     push = random.Random(seed * 7919 + 5)
     rnd, coin = random.Random(seed * 7919 + 1), random.Random(seed * 7919 + 3)
@@ -172,7 +172,11 @@ def learn(w: dict, seed: int, binary: bool = False, tool: dict | None = None, pa
     for _ in range(rounds):  # 0.6.2: fewer rounds = a smaller design budget (20 records each); passive stays 1000
         for _ in range(passive_total // rounds):  # 0.6.3: few examples = fewer passive records too
             layer.observe(conv(sample(passive_w or w, rnd)))  # 0.6.1: passive records may come from another environment
-        targets, randomized = layer.next_design(obs) if goal is None else layer.next_design(obs, goal=goal)
+        if design == "random":  # 0.6.7 control: a random target, everything else randomized
+            t = random.Random(f"random-design:{seed}:{layer.clock}").choice(obs)
+            targets, randomized = [t], [v for v in obs if v != t]
+        else:
+            targets, randomized = layer.next_design(obs) if goal is None else layer.next_design(obs, goal=goal)
         for _ in range(20):
             setting = {v: coin.randrange(w["k"][v]) for v in randomized}
             forced = dict(setting)
