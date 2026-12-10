@@ -38,6 +38,19 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     4000-4019) is identical episode for episode, because the planner uses frequencies and the vote never acts. Neural
     stays the default. **Next:** the owner's call (close, or pre-register a hybrid: counts when seen, network when
     unseen).
+- **The owner's decisions (2026-12-10):**
+  - GT1: run a pre-registered hybrid experiment (GT1b);
+  - 0.6.6: accept the evidence, restrict default promotion (nothing of 0.6.6 becomes a default);
+  - planning loss: fix before 0.6.7;
+  - 0.6.7: Planning Reliability & Generalization.
+  - **GT1b (in development):** `LocalRecurrentTransitionMechanism(hybrid_vote=True)` (opt-in) uses the input's own
+    counts when it has any, and the network otherwise. `transition_fresh.py --arms=neural,native,hybrid`,
+    `transition_fresh_analyze.py --candidate=hybrid`. Development worlds 100-119 are in
+    `results/transition_fresh/development_hybrid/`.
+  - **The planning loss (development diagnosis, `results/consolidation/development_planning/README.md`):** it is not
+    forgetting. Re-learning a changed variable takes experiments from others, so some goal causes stay untested (fewer
+    than `min_support` records per level) and the plan is arbitrary. Three variants did not fix it: `project=True`
+    (opt-in, kept), allocation counting, and a stale-epoch plan fallback.
 - Earlier: **0.6.5 Integrated Stage 6 learner reached (2026-12-07; the owner's "Integrated stack"): gate G65 passed
   (28 of 28) on sachs (external) and lab bases 9000-9039** (`asm_alpha8/STAGE6_INTEGRATED_LEARNER_0_6_5.md`;
   pre-registration `benchmarks/preregistration/integrated_study.md`; battery `benchmarks/integrated_battery.py`,
