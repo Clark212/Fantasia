@@ -7,12 +7,15 @@ off-target tools, strategy_hardening.CONDITIONS) and budget (design rounds of 20
              revealed after the experiments; the same data also serve the goal-known comparison);
   goal       per goal, its own layer: `next_design(goal=y)` (the goal known before the experiments);
   random     a control: each round's target drawn at random (learned once, as coverage);
-  *_lc       the same with CausalLayer(level_correction=True) (Bonferroni over a pair's level pairs and values).
+  *_lc       the same with CausalLayer(level_correction=True) (Bonferroni over a pair's level pairs and values);
+  topup_*    the goal revealed after coverage's experiments, then one more round: topup_coverage (a control: always,
+             today's choice) or topup_goal (only for an unidentified plan, goal-directed); see `topup`.
 Scores per goal and arm: regret (best true P(y = desired | do(x = a)) over single settings, less the chosen one's),
 best (regret ~ 0), `identified` (CausalLayer.plan_report), `cautious` (regret when unidentified plans are not acted
 on) and `plannable` (some action beats the no-action baseline by more than .05).
 Usage: PYTHONHASHSEED=0 python benchmarks/planning_battery.py <network.bif | lab> <out.jsonl> --bases=a:b
        [--rounds=4,8,16] [--max-states=N] [--arms=coverage,goal]
+--joint: plans of up to two variables (`plan_report(max_vars=2)`), regret against the best single or joint setting.
 --stream: instead, 0.6.6 Track 1's changed stream (`run_stream`, arms STREAM_ARMS), e.g. --arms=all,consolidated
 """
 import json
@@ -30,13 +33,33 @@ from strategy_hardening import CONDITIONS, shifted  # noqa: E402
 
 # arm -> (design choice: coverage | goal | random, CausalLayer options switched on)
 ARMS = {"coverage": ("coverage", ()), "goal": ("goal", ()), "random": ("random", ()),
-        "coverage_lc": ("coverage", ("level_correction",)), "goal_lc": ("goal", ("level_correction",))}
+        "coverage_lc": ("coverage", ("level_correction",)), "goal_lc": ("goal", ("level_correction",)),
+        "topup_coverage": ("coverage", ()), "topup_goal": ("coverage", ())}
 
 
 # --stream: arm -> (memory: all | consolidated, design: coverage | goal, CausalLayer options switched on)
 STREAM_ARMS = {"all": ("all", "coverage", ()), "consolidated": ("consolidated", "coverage", ()),
                "all_goal": ("all", "goal", ()), "consolidated_goal": ("consolidated", "goal", ()),
-               "consolidated_goal_lc": ("consolidated", "goal", ("level_correction",))}
+               "consolidated_goal_lc": ("consolidated", "goal", ("level_correction",)),
+               # the goal revealed at the end, then `topup` (its seeds, against the final world)
+               "all_topup_coverage": ("all", "coverage", ()), "consolidated_topup_coverage": ("consolidated", "coverage", ()),
+               "consolidated_topup_goal": ("consolidated", "coverage", ())}
+
+
+JOINT = "--joint" in sys.argv  # plans of up to two variables, scored against the best single or joint setting
+
+
+TOPUP = ("topup_coverage", "topup_goal")
+
+
+def topup(layer, w: dict, base: int, y: str, g: int, arm: str):
+    """A copy of the layer after one more round (100 passive, 20 design records): the control `topup_coverage` always
+    spends it on today's coverage choice; `topup_goal` only when the plan is not identified, on a goal-directed
+    design (asking for more data); otherwise the layer is used as it is."""
+    if arm == "topup_goal" and layer.plan_report(y, w["observed"], g, max_vars=2 if JOINT else 1)["identified"]:
+        return layer
+    more = M.CausalLayer.from_state(layer.state())
+    return M.learn(w, base * 1000 + 777, layer=more, rounds=1, passive_total=100, goal=y if arm == "topup_goal" else None)
 
 
 def goals(w: dict, n: int = 3) -> list:
@@ -48,13 +71,22 @@ def goals(w: dict, n: int = 3) -> list:
     return out
 
 
+def settings(w: dict) -> list:
+    """The candidate actions: every single setting, and with --joint every setting of two variables too."""
+    obs = w["observed"]
+    out = [((x, a),) for x in obs for a in range(w["k"][x])]
+    if JOINT:
+        out += [((x, a), (z, b)) for i, x in enumerate(obs) for z in obs[i + 1:] for a in range(w["k"][x])
+                for b in range(w["k"][z])]
+    return out
+
+
 def score(layer, w: dict, true: dict, y: str, goal: int, base: float) -> dict:
     """regret of the plan; `cautious`: the regret when an unidentified plan is not acted on (doing nothing costs the
     best value less the no-action baseline); `plannable`: some action beats the baseline by more than .05."""
-    obs = w["observed"]
-    value = {(x, a): true[(x, a)][y][goal] for x in obs if x != y for a in range(w["k"][x])}
-    rep = layer.plan_report(y, obs, goal)
-    chosen = next(iter(rep["setting"].items()), None)
+    value = {tuple(sorted(s)): true[s][y][goal] for s in true if all(x != y for x, _ in s)}
+    rep = layer.plan_report(y, w["observed"], goal, max_vars=2 if JOINT else 1)
+    chosen = tuple(sorted(rep["setting"].items()))
     top = max(value.values())
     regret = top - value.get(chosen, min(value.values()))
     return {"regret": round(regret, 5), "best": regret < 1e-9, "identified": rep["identified"],
@@ -65,9 +97,9 @@ def score(layer, w: dict, true: dict, y: str, goal: int, base: float) -> dict:
 def run_world(path: str, base: int, rounds_list: list, arms=("coverage", "goal")) -> dict:
     w = M.lab_world(base) if path == "lab" else M.world(path, base)
     obs = w["observed"]
-    true = {(x, a): M.truth(w, {x: a}) for x in obs for a in range(w["k"][x])}
+    true = {s: M.truth(w, dict(s)) for s in settings(w)}
     seen = M.truth(w, {})
-    out = {"base": base, "network": w["network"], "observed": obs, "goals": goals(w), "conditions": {}}
+    out = {"base": base, "network": w["network"], "observed": obs, "goals": goals(w), "joint": JOINT, "conditions": {}}
     for env, rate in CONDITIONS:
         kw = {"tool": M.tools(w, base, rate), "passive_w": shifted(w, base) if env == "shifted" else None}
         for rounds in rounds_list:
@@ -75,7 +107,10 @@ def run_world(path: str, base: int, rounds_list: list, arms=("coverage", "goal")
             res = {}
             for arm in arms:
                 opts = {o: True for o in ARMS[arm][1]}
-                if ARMS[arm][0] == "goal":
+                if arm in TOPUP:  # the goal revealed after the experiments; then one more round of 20 design records
+                    layer = M.learn(w, base, **common)
+                    res[arm] = [score(topup(layer, w, base, y, g, arm), w, true, y, g, seen[y][g]) for y, g in out["goals"]]
+                elif ARMS[arm][0] == "goal":
                     res[arm] = [score(M.learn(w, base, goal=y, **common, **opts), w, true, y, g, seen[y][g])
                                 for y, g in out["goals"]]
                 else:
@@ -92,9 +127,10 @@ def run_stream(path: str, base: int, arms) -> dict:
     obs = w0["observed"]
     changed_var = random.Random(f"cons-t1:{base}").choice(obs)
     w1 = mixed(w0, random.Random(f"cons-t1-change:{base}"), 1.0, only={changed_var})
-    true = {(x, a): M.truth(w1, {x: a}) for x in obs for a in range(w1["k"][x])}
+    true = {s: M.truth(w1, dict(s)) for s in settings(w1)}
     seen = M.truth(w1, {})
-    out = {"base": base, "network": w0["network"], "observed": obs, "goals": goals(w0), "changed_variable": changed_var,
+    out = {"base": base, "network": w0["network"], "observed": obs, "goals": goals(w0), "joint": JOINT,
+           "changed_variable": changed_var,
            "conditions": {"changed": {}}}
     for arm in arms:
         memory, design, opts = STREAM_ARMS[arm]
@@ -106,7 +142,9 @@ def run_stream(path: str, base: int, arms) -> dict:
                         goal=y)
                 if memory == "consolidated":
                     layer.consolidate(obs, KEEP_PASSIVE, KEEP_DESIGN)
-            res += [score(layer, w1, true, yy, gg, seen[yy][gg]) for yy, gg in out["goals"] if y in (None, yy)]
+            more = (lambda yy, gg: topup(layer, w1, base, yy, gg, arm.split("_", 1)[1])) if "topup" in arm else \
+                (lambda yy, gg: layer)  # noqa: E731
+            res += [score(more(yy, gg), w1, true, yy, gg, seen[yy][gg]) for yy, gg in out["goals"] if y in (None, yy)]
         out["conditions"]["changed"][arm] = res
     return out
 

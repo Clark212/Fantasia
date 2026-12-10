@@ -980,22 +980,24 @@ class CausalLayer:
                 out[vals[y]] += n / (total or 1) * w
         return {a: out[a] for a in self.domain(y)}
 
-    def plan_dist(self, y: str, variables: list[str], desired) -> tuple[dict, float]:
-        """(the single-variable setting predicted to make y == desired most likely, that probability), any values."""
+    def plan_dist(self, y: str, variables: list[str], desired, max_vars: int = 1) -> tuple[dict, float]:
+        """(the setting of at most max_vars variables predicted to make y == desired most likely, that probability), any
+        values. A larger setting replaces a smaller one only if it predicts strictly more."""
         best = ({}, -1.0)
-        for x in sorted(v for v in variables if v != y):
-            for a in self.domain(x):
-                p = self.simulate_do_dist({x: a}, y, variables).get(desired, 0.0)
-                if p > best[1] + 1e-12:
-                    best = ({x: a}, p)
+        for k in range(1, max_vars + 1):
+            for xs in itertools.combinations(sorted(v for v in variables if v != y), k):
+                for vals in itertools.product(*[self.domain(x) for x in xs]):
+                    p = self.simulate_do_dist(dict(zip(xs, vals)), y, variables).get(desired, 0.0)
+                    if p > best[1] + 1e-12:
+                        best = (dict(zip(xs, vals)), p)
         return best
 
-    def plan_report(self, y: str, variables: list[str], desired, margin: float = 0.05) -> dict:
+    def plan_report(self, y: str, variables: list[str], desired, margin: float = 0.05, max_vars: int = 1) -> dict:
         """0.6.7: `plan_dist`'s plan, its predicted gain over doing nothing (`baseline`: the predicted P(y = desired)
-        without an action), and whether it is identified: its variable is an established ancestor of y in the learned
+        without an action), and whether it is identified: its variables are established ancestors of y in the learned
         graph and the predicted gain exceeds `margin`. When it is not, nothing learned says the action helps (a choice
         among equal predictions is arbitrary), so the caller should not rely on it."""
-        setting, p = self.plan_dist(y, variables, desired)
+        setting, p = self.plan_dist(y, variables, desired, max_vars)
         baseline = self.simulate_do_dist({}, y, variables).get(desired, 0.0)
         edges, anc, stack = self.causal_graph(variables), set(), [y]
         while stack:
@@ -1005,7 +1007,7 @@ class CausalLayer:
                     anc.add(a)
                     stack.append(a)
         return {"setting": setting, "p": p, "baseline": baseline,
-                "identified": bool(setting) and next(iter(setting)) in anc and p - baseline > margin}
+                "identified": bool(setting) and set(setting) <= anc and p - baseline > margin}
 
     def plan(self, y: str, variables: list[str], max_vars: int = 1, desired: int = 1) -> tuple[dict, float]:
         """(the best setting of at most max_vars variables other than y, its predicted P(y = desired))."""
