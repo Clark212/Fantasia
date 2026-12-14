@@ -1902,6 +1902,7 @@ class TransitionMechanismBank:
         abstraction_exception_limit: int = 512,
         sparse_backoff: bool = False,
         backoff_consistency: bool = False,
+        hybrid_vote: bool = True,
     ):
         self.path = str(db_path)
         self.input_dim = int(input_dim)
@@ -1941,6 +1942,7 @@ class TransitionMechanismBank:
         self.abstraction_exception_limit = max(16, int(abstraction_exception_limit))
         self.sparse_backoff = bool(sparse_backoff)
         self.backoff_consistency = bool(backoff_consistency)
+        self.hybrid_vote = bool(hybrid_vote)  # passed to every mechanism (GT1b; the default since 2026-12-14)
         self.scheduler_calls = 0
         self.scheduler_dense_equivalent_calls = 0
         self.scheduler_fallbacks = 0
@@ -2468,6 +2470,7 @@ class TransitionMechanismBank:
             abstraction_exception_limit=self.abstraction_exception_limit,
             sparse_backoff=self.sparse_backoff,
             backoff_consistency=self.backoff_consistency,
+            hybrid_vote=self.hybrid_vote,
         )
 
     def _get(self, mechanism_type: str, *, create: bool) -> LocalRecurrentTransitionMechanism | None:

@@ -90,7 +90,9 @@ Random controls stay at chance in both arms (alpha 3.11 and 3.12: 8 against 9, a
     `test_v030a4.py::test_seismic_reduces_calls_vs_dense`. The prediction is the same, but a seen input's confidence
     is now its count frequency with a pseudo-count held back for unseen outcomes (3 of 3 → .75 raw, .264 calibrated,
     against the network's .352), so seismic routing makes a second call (2, the test wants 1). It passes with
-    `hybrid_vote=0`. The test is not edited; the owner decides.
+    `hybrid_vote=0`. **The owner's "b" (2026-12-14):** the test pins `hybrid_vote=False` through a new
+    `TransitionMechanismBank(hybrid_vote=...)` pass-through (default True), and `test_seismic_hybrid_recovery_call`
+    records the cost (2 calls, the same choice). Historical suite: 471 passed, 1 skipped.
   - the 20 transition and planning release jobs (as the native benchmark, `results/native_vs_neural/hybrid/`):
     **18 of 20**, the same two ablation checks as native (alpha 3.6 and 3.8: the ablations no longer forget, 16/16).
   - online accuracy equals native's where inputs are seen and neural's where they are not:
