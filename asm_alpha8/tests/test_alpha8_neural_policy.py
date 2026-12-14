@@ -67,3 +67,12 @@ def test_hybrid_vote_uses_own_counts_when_seen_and_the_network_otherwise():
     assert m._own_vote({"mode": "closed"}, "open", None, 1.0) is not None
     assert m.predict(entity_id="d", state={"mode": "closed"}, action="open").predicted_state == {"mode": "open"}
     assert m._own_vote({"mode": "ajar"}, "open", None, 1.0) is None  # never seen: the network's guess is kept
+
+
+def test_hybrid_vote_is_the_default_and_can_be_switched_off():
+    """The owner's decision after GT1b (2026-12-14): hybrid_vote is the default; hybrid_vote=False restores the
+    network's guess alone, and neural_vote=False still means native counts everywhere."""
+    pytest.importorskip("torch")
+    from asm.transition_mechanism import LocalRecurrentTransitionMechanism
+    assert LocalRecurrentTransitionMechanism("door", train_steps=1).hybrid_vote
+    assert not LocalRecurrentTransitionMechanism("door", hybrid_vote=False, train_steps=1).hybrid_vote

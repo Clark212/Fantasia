@@ -98,13 +98,16 @@ class LocalRecurrentTransitionMechanism:
         sparse_backoff: bool = False,
         backoff_consistency: bool = False,
         neural_vote: bool = True,
-        hybrid_vote: bool = False,
+        hybrid_vote: bool = True,
     ):
         if torch is None:
             raise RuntimeError("PyTorch is required for recurrent transition mechanisms")
         self.mechanism_type = str(mechanism_type)
         self.neural_vote = bool(neural_vote)  # False: native counts replace the network's guess (native benchmark)
-        self.hybrid_vote = bool(hybrid_vote)  # True: the input's own counts when it has any, else the network (GT1b)
+        # True (the default since 2026-12-14, the owner's call after GT1b passed): the input's own counts when it has
+        # any, else the network. False: the network's guess alone (alpha 7.9 to GT1; reproduce older records with
+        # tools/with_transition_options.py hybrid_vote=0).
+        self.hybrid_vote = bool(hybrid_vote)
         self.input_dim = int(input_dim)
         self.hidden_dim = int(hidden_dim)
         self.max_outcomes = int(max_outcomes)
