@@ -75,3 +75,19 @@ def test_adaptive_consolidation_archives_unhelpful_epochs_and_recovers_them():
     layer.consolidate(["x", "y"], 50, 50, adaptive=True)
     assert layer.epochs[0]["fit_design"]["y"]  # recovered from the archive
     assert CausalLayer.from_state(layer.state()).epochs == layer.epochs
+
+
+def test_direct_plan_reads_the_best_setting_from_the_goals_own_design_records():
+    assert _layer(200, True).direct_plan("y", 2) == {"x": 2}
+    assert CausalLayer().direct_plan("y", 1) == {}
+
+
+def test_direct_fallback_is_opt_in_and_replaces_only_unidentified_plans():
+    noisy, real = _layer(200, False, level_correction=True), _layer(200, True)
+    plain = noisy.plan_report("y", ["x", "y"], 2)
+    assert not plain["identified"] and plain["direct"] is False  # the default never falls back
+    mixed = noisy.plan_report("y", ["x", "y"], 2, fallback="direct")
+    assert mixed["direct"] and mixed["setting"] == noisy.direct_plan("y", 2) and not mixed["identified"]
+    assert real.plan_report("y", ["x", "y"], 2, fallback="direct") == real.plan_report("y", ["x", "y"], 2)
+    empty = CausalLayer().plan_report("y", ["x", "y"], 1, fallback="direct")
+    assert not empty["direct"] and empty["setting"] == CausalLayer().plan_report("y", ["x", "y"], 1)["setting"]

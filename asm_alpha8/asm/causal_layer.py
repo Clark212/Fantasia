@@ -1044,11 +1044,13 @@ class CausalLayer:
                         best = (dict(zip(xs, vals)), p)
         return best
 
-    def plan_report(self, y: str, variables: list[str], desired, margin: float = 0.05, max_vars: int = 1) -> dict:
+    def plan_report(self, y: str, variables: list[str], desired, margin: float = 0.05, max_vars: int = 1,
+                    fallback: str = "none") -> dict:
         """0.6.7: `plan_dist`'s plan, its predicted gain over doing nothing (`baseline`: the predicted P(y = desired)
         without an action), and whether it is identified: its variables are established ancestors of y in the learned
         graph and the predicted gain exceeds `margin`. When it is not, nothing learned says the action helps (a choice
-        among equal predictions is arbitrary), so the caller should not rely on it."""
+        among equal predictions is arbitrary), so the caller should not rely on it. `fallback='direct'` (G67d, opt-in):
+        an unidentified plan is replaced by `direct_plan` (`direct` is then True); `identified` is unchanged."""
         setting, p = self.plan_dist(y, variables, desired, max_vars)
         baseline = self.simulate_do_dist({}, y, variables).get(desired, 0.0)
         edges, anc, stack = self.causal_graph(variables), set(), [y]
@@ -1058,8 +1060,23 @@ class CausalLayer:
                 if b == v and a not in anc:
                     anc.add(a)
                     stack.append(a)
-        return {"setting": setting, "p": p, "baseline": baseline,
-                "identified": bool(setting) and set(setting) <= anc and p - baseline > margin}
+        rep = {"setting": setting, "p": p, "baseline": baseline, "direct": False,
+               "identified": bool(setting) and set(setting) <= anc and p - baseline > margin}
+        if fallback == "direct" and not rep["identified"] and (d := self.direct_plan(y, desired)):
+            rep.update(setting=d, direct=True)
+        return rep
+
+    def direct_plan(self, y: str, desired) -> dict:
+        """G67d: the single setting {x: a} with the highest P(y = desired | do(x = a)), read straight from the active
+        design records with y as the target (every other variable is randomized there, so no graph is needed), each
+        add-half smoothed: (hits + .5) / (n + 1). Ties go to the larger (x, a). {} without such records."""
+        n, hit = {}, {}
+        for s, v in self.design_rows.get(y, []):
+            for x, a in s.items():
+                if x != y:
+                    n[(x, a)] = n.get((x, a), 0) + 1
+                    hit[(x, a)] = hit.get((x, a), 0) + (v == desired)
+        return dict([max(n, key=lambda k: ((hit[k] + 0.5) / (n[k] + 1), k))]) if n else {}
 
     def plan(self, y: str, variables: list[str], max_vars: int = 1, desired: int = 1) -> tuple[dict, float]:
         """(the best setting of at most max_vars variables other than y, its predicted P(y = desired))."""
