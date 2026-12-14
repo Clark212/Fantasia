@@ -57,6 +57,11 @@ STREAM_ARMS = {"all": ("all", "coverage", ()), "consolidated": ("consolidated", 
                # G67c: consolidate(adaptive=True), epochs kept active while they help predict recent records
                "adaptive": ("adaptive", "coverage", ()), "adaptive_goal": ("adaptive", "goal", ()),
                "adaptive_topup_goal": ("adaptive", "coverage", ()),
+               # after G67c (development): planning from the goal's own experiments (`direct_plan`), alone or when
+               # the model's plan is unidentified; suffixes on any memory/design arm
+               **{f"{a}_{p}": (*v, ) for a, v in (("all", ("all", "coverage", ())), ("all_goal", ("all", "goal", ())),
+                                                   ("split_goal", ("split", "goal", ())))
+                  for p in ("direct", "mixed")},
                # the same, archiving only past a held-out log-likelihood loss of 2 or 5 nats (`help_margin`)
                **{f"adaptive{m}{s}": (f"adaptive{m}", d, ()) for m in (2, 5)
                   for s, d in (("_goal", "goal"), ("_topup_goal", "coverage"))}}
@@ -97,11 +102,26 @@ def settings(w: dict) -> list:
     return out
 
 
-def score(layer, w: dict, true: dict, y: str, goal: int, base: float) -> dict:
+def direct_plan(layer, y: str, goal: int) -> dict:
+    """Development (after G67c): the single setting with the highest P(y = goal | do(x = a)) read straight from the
+    layer's active design records with y as the target (every other variable randomized there), add-half smoothed."""
+    n, hit = {}, {}
+    for s_, v in layer.design_rows.get(y, []):
+        for x, a in s_.items():
+            if x != y:
+                n[(x, a)] = n.get((x, a), 0) + 1
+                hit[(x, a)] = hit.get((x, a), 0) + (v == goal)
+    return dict([max(n, key=lambda k: ((hit[k] + 0.5) / (n[k] + 1), k))]) if n else {}
+
+
+def score(layer, w: dict, true: dict, y: str, goal: int, base: float, plan: str = "model") -> dict:
     """regret of the plan; `cautious`: the regret when an unidentified plan is not acted on (doing nothing costs the
-    best value less the no-action baseline); `plannable`: some action beats the baseline by more than .05."""
+    best value less the no-action baseline); `plannable`: some action beats the baseline by more than .05.
+    `plan`: model (plan_report), direct (`direct_plan`), or mixed (the model's plan when identified, else direct)."""
     value = {tuple(sorted(s)): true[s][y][goal] for s in true if all(x != y for x, _ in s)}
     rep = layer.plan_report(y, w["observed"], goal, max_vars=2 if JOINT else 1)
+    if plan == "direct" or (plan == "mixed" and not rep["identified"]):
+        rep = {**rep, "setting": direct_plan(layer, y, goal) or rep["setting"]}
     chosen = tuple(sorted(rep["setting"].items()))
     top = max(value.values())
     regret = top - value.get(chosen, min(value.values()))
@@ -167,7 +187,8 @@ def run_stream(path: str, base: int, arms) -> dict:
                                       help_margin=float(memory[8:] or 0) if memory.startswith("adaptive") else 0.0)
             more = (lambda yy, gg: topup(layer, wf, base, yy, gg, arm.split("_", 1)[1])) if "topup" in arm else \
                 (lambda yy, gg: layer)  # noqa: E731
-            res += [score(more(yy, gg), wf, true, yy, gg, seen[yy][gg]) for yy, gg in out["goals"] if y in (None, yy)]
+            plan = arm.rsplit("_", 1)[1] if arm.endswith(("_direct", "_mixed")) else "model"
+            res += [score(more(yy, gg), wf, true, yy, gg, seen[yy][gg], plan) for yy, gg in out["goals"] if y in (None, yy)]
         out["conditions"]["changed"][arm] = res
     return out
 

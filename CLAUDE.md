@@ -50,7 +50,14 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     log-likelihood, `epoch_helps`) and archives them otherwise; every consolidation re-judges, so archived epochs
     return. battery `--revert` (change undone at 3/4). **No variant beats G67b's split** (changed +.000 to +.006 vs
     +.009; revert +.006 vs +.010): the noisy rule archives ~20% of matching epochs. Not pre-registered; held-out sets
-    still fresh. **The owner decides.**
+    still fresh.
+  - **The owner's decision (2026-12-14): keep 0.6.7 open; choose a different research approach before touching the
+    held-out sets.** Chosen: **direct plan evaluation** (development only, `results/planning_reliability/development_d/`).
+    80-100% of unbounded memory's changed-world regret on asia, inverters and lab comes from *unidentified* plans
+    (no established cause, so the choice is arbitrary), which no memory policy fixes. The goal's own design records
+    randomize every other variable, so P(y = goal | do(x = a)) can be read from them directly. Battery prototype:
+    `planning_battery.direct_plan`, arms `*_direct` (always) and `*_mixed` (the model's plan when identified).
+    Library code only if development shows a gain over both unbounded memory and split.
 - Earlier: **0.6.6 Knowledge Consolidation reached (2026-12-09; the owner's Decision B): gate G66 passed (71 of 71)
   on lab bases 13000-13039 and survey and asia (external)** (`asm_alpha8/STAGE6_KNOWLEDGE_CONSOLIDATION_0_6_6.md`;
   pre-registration `benchmarks/preregistration/consolidation_study.md`; battery `benchmarks/consolidation_battery.py`,
