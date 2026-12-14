@@ -57,7 +57,10 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     (no established cause, so the choice is arbitrary), which no memory policy fixes. The goal's own design records
     randomize every other variable, so P(y = goal | do(x = a)) can be read from them directly. Battery prototype:
     `planning_battery.direct_plan`, arms `*_direct` (always) and `*_mixed` (the model's plan when identified).
-    Library code only if development shows a gain over both unbounded memory and split.
+    **Development result:** split + mixed is the first variant to clear every C4/C5-style check against unbounded
+    memory on development data (changed +.012 [.004], every set > −.02; top-up +.005 [.001]; stable +.005; revert
+    +.009). But its edge over split is small: +.003 changed and top-up (intervals reach 0), −.001 stable and revert.
+    `*_direct` alone is worse (−.013). No library code, no pre-registration, held-out sets untouched; the owner decides.
 - Earlier: **0.6.6 Knowledge Consolidation reached (2026-12-09; the owner's Decision B): gate G66 passed (71 of 71)
   on lab bases 13000-13039 and survey and asia (external)** (`asm_alpha8/STAGE6_KNOWLEDGE_CONSOLIDATION_0_6_6.md`;
   pre-registration `benchmarks/preregistration/consolidation_study.md`; battery `benchmarks/consolidation_battery.py`,
