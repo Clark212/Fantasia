@@ -1,0 +1,42 @@
+{
+  "version": "0.4.0-alpha.7.9",
+  "benchmark": "ASM v0.3.0-alpha.8 Long-Horizon Consolidation",
+  "gates": {
+    "main_post_hammer_overall_min": 0.95,
+    "main_each_group_min": 28,
+    "main_restart_overall_min": 0.95,
+    "anchor_limit_max": 96,
+    "fixed_consolidation_bytes": 43008,
+    "ablation_overall_max": 0.8,
+    "gain_over_ablation_min": 0.15,
+    "fresh_lockbox_overall_min": 0.95,
+    "fresh_lockbox_each_group_min": 28
+  },
+  "summary": {
+    "main_post_hammer": 1.0,
+    "main_restart": 1.0,
+    "ablation": 1.0,
+    "gain": 0.0,
+    "fresh_lockbox_post": 1.0,
+    "fresh_lockbox_restart": 1.0,
+    "full_anchors": 96,
+    "consolidation_bytes": 43008,
+    "consolidation_used_cells": 256
+  },
+  "checks": {
+    "main_overall_retention": true,
+    "main_each_group_retention": true,
+    "main_restart_retention": true,
+    "main_restart_exact": true,
+    "full_anchor_budget_stays_96": true,
+    "consolidation_storage_is_fixed_43008_bytes": true,
+    "alpha7_style_ablation_reproduced": false,
+    "consolidation_material_gain": false,
+    "fresh_lockbox_overall": true,
+    "fresh_lockbox_each_group": true,
+    "fresh_lockbox_restart_exact": true,
+    "fixed_bytes_same_across_192_and_256_outcomes": true
+  },
+  "passed": 10,
+  "total": 12
+}

@@ -79,7 +79,10 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - 0.6.7: Planning Reliability & Generalization.
   - **GT1b passed 13 of 13 (2026-12-10; `asm_alpha8/TRANSITION_HYBRID_GT1B.md`; pre-registration
     `benchmarks/preregistration/transition_hybrid_study.md`):** online +.106, seen +.010, unseen identical, Stage 4
-    agent identical; default unchanged (the owner's call). `LocalRecurrentTransitionMechanism(hybrid_vote=True)` (opt-in) uses the input's own
+    agent identical. **Default since 2026-12-14 (the owner's call):** regression on it (`asm_alpha8/NEURAL_COMPONENT_POLICY.md`):
+    alpha8 702/3 skipped; historical 469/1 skipped/**1 failed** (`test_v030a4::test_seismic_reduces_calls_vs_dense`:
+    lower count-based confidence makes seismic routing call twice; passes with `hybrid_vote=0`; test not edited,
+    the owner decides); release transition jobs 18/20 (the same two ablation checks as native). `LocalRecurrentTransitionMechanism(hybrid_vote=True)` (opt-in) uses the input's own
     counts when it has any, and the network otherwise. `transition_fresh.py --arms=neural,native,hybrid`,
     `transition_fresh_analyze.py --candidate=hybrid`. Development worlds 100-119 are in
     `results/transition_fresh/development_hybrid/`.
@@ -601,7 +604,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (701 passed, 3 skipped, 2026-12-10 after G67c; 689 on 2026-12-08; historical 470 passed, 1 skipped; one DEV10 timing test is load-sensitive). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (701 passed, 3 skipped, 2026-12-10 after G67c; 689 on 2026-12-08; historical 470 passed, 1 skipped before the hybrid default, 469 + 1 failed after it; one DEV10 timing test is load-sensitive). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:

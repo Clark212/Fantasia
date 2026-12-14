@@ -82,5 +82,27 @@ Random controls stay at chance in both arms (alpha 3.11 and 3.12: 8 against 9, a
   an input's own counts when it has any and the network otherwise: online +.106, seen +.010, unseen identical, the
   Stage 4 agent identical in 10 fresh worlds. Making it the default is the owner's call; it still needs the network
   for unseen inputs.
+- **The hybrid is the default (the owner's decision, 2026-12-14):** `LocalRecurrentTransitionMechanism(hybrid_vote=True)`
+  by default; `hybrid_vote=False` restores the network's guess alone (older records:
+  `tools/with_transition_options.py hybrid_vote=0`). Regression on the new default:
+  - `test_alpha8_*`: 702 passed, 3 skipped.
+  - historical torch suite: 469 passed, 1 skipped, **1 failed**:
+    `test_v030a4.py::test_seismic_reduces_calls_vs_dense`. The prediction is the same, but a seen input's confidence
+    is now its count frequency with a pseudo-count held back for unseen outcomes (3 of 3 → .75 raw, .264 calibrated,
+    against the network's .352), so seismic routing makes a second call (2, the test wants 1). It passes with
+    `hybrid_vote=0`. The test is not edited; the owner decides.
+  - the 20 transition and planning release jobs (as the native benchmark, `results/native_vs_neural/hybrid/`):
+    **18 of 20**, the same two ablation checks as native (alpha 3.6 and 3.8: the ablations no longer forget, 16/16).
+  - online accuracy equals native's where inputs are seen and neural's where they are not:
+
+    | benchmark | neural | native | hybrid |
+    |---|---|---|---|
+    | alpha 3.8 no-consolidation ablation | .407 | .875 | .875 |
+    | alpha 3.9 main (1024 outcomes) | .273 | .818 | .818 |
+    | alpha 3.10 main (1536 outcomes) | .202 | .800 | .800 |
+    | alpha 3.12 structured train | .211 | .473 | .211 |
+    | alpha 3.7 elastic capacity | .646 | .933 | .933 |
+    | alpha 3.6 continual retention | .786 | .971 | .971 |
+    | alpha 4.1 planning | .573 | .594 | .573 |
 - **Not yet benchmarked against a native version:** the recurrent reader and writer, the RWKV core, and the social
   probe.
