@@ -60,7 +60,8 @@ STREAM_ARMS = {"all": ("all", "coverage", ()), "consolidated": ("consolidated", 
                # after G67c (development): planning from the goal's own experiments (`direct_plan`), alone or when
                # the model's plan is unidentified; suffixes on any memory/design arm
                **{f"{a}_{p}": (*v, ) for a, v in (("all", ("all", "coverage", ())), ("all_goal", ("all", "goal", ())),
-                                                   ("split_goal", ("split", "goal", ())))
+                                                   ("split_goal", ("split", "goal", ())),
+                                                   ("split_topup_goal", ("split", "coverage", ())))
                   for p in ("direct", "mixed")},
                # the same, archiving only past a held-out log-likelihood loss of 2 or 5 nats (`help_margin`)
                **{f"adaptive{m}{s}": (f"adaptive{m}", d, ()) for m in (2, 5)
@@ -185,7 +186,8 @@ def run_stream(path: str, base: int, arms) -> dict:
                                       design_alpha={"split01": 0.01, "split05": 0.05}.get(memory),
                                       adaptive=memory.startswith("adaptive"),
                                       help_margin=float(memory[8:] or 0) if memory.startswith("adaptive") else 0.0)
-            more = (lambda yy, gg: topup(layer, wf, base, yy, gg, arm.split("_", 1)[1])) if "topup" in arm else \
+            more = (lambda yy, gg: topup(layer, wf, base, yy, gg, arm.split("_", 1)[1].removesuffix("_mixed")
+                                         .removesuffix("_direct"))) if "topup" in arm else \
                 (lambda yy, gg: layer)  # noqa: E731
             plan = arm.rsplit("_", 1)[1] if arm.endswith(("_direct", "_mixed")) else "model"
             res += [score(more(yy, gg), wf, true, yy, gg, seen[yy][gg], plan) for yy, gg in out["goals"] if y in (None, yy)]
