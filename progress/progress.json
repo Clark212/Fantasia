@@ -10,7 +10,7 @@
       "0.6.1": "not reached after three attempts (G61 16/22 child, G61b 20/22 munin, G61c 21/22 hepar2); the owner's decision (2026-12-02): accept and go to 0.6.2. Limit: an off-target push with no visible effect looks like a passive shift",
       "0.6.2": "not reached: G62 19 of 22 (2026-12-02); lab 11/11, andes never worse but no gain; the owner's decision (2026-12-02): accept and go to 0.6.3",
       "0.6.4": "not reached: G64 27 of 28 (2026-12-05; link 14/14, lab loose related tv interval reaches 0); a second attempt (ranked mappings) did not fix it in development; the owner's decision (2026-12-07): accept and go to 0.6.5",
-      "0.6.7": "not reached: G67 28 of 32 (2026-12-10); planning gains in both settings, but changed worlds only level with unbounded memory (C4, C5). G67b and G67c (memory policies) did not beat it in development. The owner's decision (2026-12-14): keep 0.6.7 open; a different research approach before any held-out run"
+      "0.6.7": "not reached: G67 28 of 32 (2026-12-10); planning gains in both settings, but changed worlds only level with unbounded memory (C4, C5). G67b and G67c (memory policies) did not beat it in development. The owner's decision (2026-12-14): keep 0.6.7 open; a different research approach before any held-out run. G67d (the owner's \"A\", direct plan evaluation): 11 of 12 (2026-12-14), D1 changed-world pooled better fails"
     },
     "in_progress": [
       "0.4.9"
@@ -765,6 +765,20 @@
       "why": "online +.106, seen +.010, unseen identical (GT1's -.031 fixed); Stage 4 agent identical in all 10 worlds; opt-in, default unchanged",
       "promoted": false,
       "report": "asm_alpha8/TRANSITION_HYBRID_GT1B.md"
+    },
+    {
+      "dev": "G67d",
+      "date": "2026-12-14",
+      "title": "0.6.7 changed-world planning: split memory + direct plan evaluation for unidentified plans (lithium external)",
+      "gate": "G67d: G67's C4/C5 rules plus revert and stable no-loss checks vs unbounded memory, on lab 15200-15279 and lithium",
+      "kind": "at_least",
+      "needed": 12,
+      "value_reached": 11,
+      "of": 12,
+      "passed": false,
+      "why": "D1 changed-world pooled +.0048 [-.0022, .0118] misses 'better'; no check loses beyond the margin; lithium has no headroom; a battery pairing defect (also in G67's records, verdict unchanged) found and fixed, result re-scored",
+      "promoted": false,
+      "report": "asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7_D.md"
     }
   ]
 }

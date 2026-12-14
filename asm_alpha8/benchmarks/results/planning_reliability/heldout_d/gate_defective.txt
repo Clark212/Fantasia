@@ -1,0 +1,11 @@
+G67d gate on the records as written (before the fix; NOT a result). Printed by planning_gate_d.py at the time, when
+planning_gate.deltas still paired lists by position (zip) and so truncated duplicated scores and, in 31 lab and 11
+lithium worlds, compared different goals. Kept only so that the first reading is on record.
+
+D1 changed, goal known: pooled +.0067 [.0004, .0131] PASS; lab +.0100 [.0006, .0196]; lithium -.0001 [-.0002, .0]
+D2 changed, goal revealed: pooled +.0021 [-.0042, .0084]; lab +.0035; lithium -.0008  (top-up arms were not affected)
+D3 changed then reverted: pooled +.0043 [-.0031, .0116]; lab +.0065; lithium -.0001
+D4 stable: pooled +.0052 [.0003, .0108]; lab +.0081; lithium -.0005
+"G67d: 12 of 12"
+
+The valid result is rescored/gate.json (11 of 12; D1 fails): see asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7_D.md.

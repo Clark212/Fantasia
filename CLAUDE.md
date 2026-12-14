@@ -61,6 +61,17 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     memory on development data (changed +.012 [.004], every set > −.02; top-up +.005 [.001]; stable +.005; revert
     +.009). But its edge over split is small: +.003 changed and top-up (intervals reach 0), −.001 stable and revert.
     `*_direct` alone is worse (−.013). No library code, no pre-registration, held-out sets untouched; the owner decides.
+  - **G67d (the owner's "A", 2026-12-14): not passed, 11 of 12** (`asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7_D.md`;
+    pre-registration `benchmarks/preregistration/planning_direct_study.md`; records `results/planning_reliability/heldout_d/`,
+    result `heldout_d/rescored/gate.json`). Opt-in `CausalLayer.direct_plan` and `plan_report(fallback='direct')`;
+    candidate split + mixed vs unbounded memory on lab 15200-15279 and lithium 0-39 (both now used). D1 changed-world
+    pooled +.0048 [−.0022, .0118] fails "better"; D2-D4 no loss; lab better in every setting (stable significant);
+    lithium no headroom (±.001). **A battery defect was found and fixed:** goal-directed stream arms scored goals
+    sharing a variable twice and out of order, and the gates paired by position (G67 lab 35/80 worlds misordered).
+    `planning_gate.deltas` now refuses such lists; `benchmarks/planning_rescore.py` re-scores old records (verified
+    equal to the fixed battery on 14 worlds). G67 re-scored: still 28 of 32; the rehearsal still 20 of 20; G67b/G67c
+    development numbers not re-scored. Suite 704 passed, 3 skipped. **Next: the owner's call** (accept as not reached;
+    a pre-registered non-inferiority rule for changed worlds; or another direction).
 - Earlier: **0.6.6 Knowledge Consolidation reached (2026-12-09; the owner's Decision B): gate G66 passed (71 of 71)
   on lab bases 13000-13039 and survey and asia (external)** (`asm_alpha8/STAGE6_KNOWLEDGE_CONSOLIDATION_0_6_6.md`;
   pre-registration `benchmarks/preregistration/consolidation_study.md`; battery `benchmarks/consolidation_battery.py`,
@@ -615,7 +626,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (701 passed, 3 skipped, 2026-12-10 after G67c; 689 on 2026-12-08; historical 471 passed, 1 skipped with the hybrid default (2026-12-14); one DEV10 timing test is load-sensitive). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (704 passed, 3 skipped, 2026-12-14 after G67d; 701 on 2026-12-10; 689 on 2026-12-08; historical 471 passed, 1 skipped with the hybrid default (2026-12-14); one DEV10 timing test is load-sensitive). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:

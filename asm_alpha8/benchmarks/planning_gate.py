@@ -18,6 +18,10 @@ def mean(x):
 
 
 def deltas(rows, control, cand, keep=lambda c: True):
+    for r in rows:  # one score per goal in both arms, in goal order (the G67d fix; see planning_rescore.py)
+        for c, res in r["conditions"].items():
+            if keep(c) and not len(res[control]) == len(res[cand]) == len(r["goals"]):
+                raise ValueError(f"base {r['base']} {c}: {control}/{cand} not one score per goal; re-score the records")
     return [mean([a["regret"] - b["regret"] for c, res in r["conditions"].items() if keep(c)
                   for a, b in zip(res[control], res[cand])]) for r in rows]
 

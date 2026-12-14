@@ -163,8 +163,9 @@ def run_stream(path: str, base: int, arms) -> dict:
            "conditions": {"changed": {}}}
     for arm in arms:
         memory, design, opts = STREAM_ARMS[arm]
-        res = []
-        for y, g in out["goals"] if design == "goal" else [(None, None)]:
+        res = {}  # goal index -> score; one layer per distinct goal variable (G67d fix: goals sharing a variable
+        # were scored once per goal, duplicating and, unless adjacent, misordering them against the control's list)
+        for y in dict.fromkeys(y for y, _ in out["goals"]) if design == "goal" else [None]:
             layer = M.CausalLayer(passive_fusion="safe", **{o: True for o in opts})
             for t in range(SESSIONS):
                 M.learn(at(t), base * 1000 + 50 + t, layer=layer, rounds=2, passive_total=100,
@@ -179,8 +180,9 @@ def run_stream(path: str, base: int, arms) -> dict:
                                          .removesuffix("_direct"))) if "topup" in arm else \
                 (lambda yy, gg: layer)  # noqa: E731
             plan = arm.rsplit("_", 1)[1] if arm.endswith(("_direct", "_mixed")) else "model"
-            res += [score(more(yy, gg), wf, true, yy, gg, seen[yy][gg], plan) for yy, gg in out["goals"] if y in (None, yy)]
-        out["conditions"]["changed"][arm] = res
+            res.update({i: score(more(yy, gg), wf, true, yy, gg, seen[yy][gg], plan)
+                        for i, (yy, gg) in enumerate(out["goals"]) if y in (None, yy)})
+        out["conditions"]["changed"][arm] = [res[i] for i in range(len(out["goals"]))]
     return out
 
 
