@@ -144,3 +144,7 @@ The fallback could act on 56% of plans in streams and 65% in top-ups.
   unbounded memory at a fraction of the storage". On this run that would pass: every lower bound is above −.02, and
   memory is consolidated as in 0.6.6 (about a third of the storage).
 - **(c) A different direction for 0.6.7** or the next milestone.
+
+## The owner's decision (2026-12-17)
+"a": 0.6.7 is accepted as not reached in changed worlds and stays open. The direct-plan fallback stays opt-in;
+nothing becomes a default.

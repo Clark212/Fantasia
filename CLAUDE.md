@@ -70,8 +70,10 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     sharing a variable twice and out of order, and the gates paired by position (G67 lab 35/80 worlds misordered).
     `planning_gate.deltas` now refuses such lists; `benchmarks/planning_rescore.py` re-scores old records (verified
     equal to the fixed battery on 14 worlds). G67 re-scored: still 28 of 32; the rehearsal still 20 of 20; G67b/G67c
-    development numbers not re-scored. Suite 704 passed, 3 skipped. **Next: the owner's call** (accept as not reached;
-    a pre-registered non-inferiority rule for changed worlds; or another direction).
+    development numbers not re-scored. Suite 704 passed, 3 skipped.
+  - **The owner's decision (2026-12-17): "a".** 0.6.7 is accepted as not reached in changed worlds and stays open
+    (`progress.json` `open`); `direct_plan` / `fallback='direct'`, `consolidate(split=True)` and `adaptive=True` stay
+    opt-in. **Next: the owner's call.**
 - Earlier: **0.6.6 Knowledge Consolidation reached (2026-12-09; the owner's Decision B): gate G66 passed (71 of 71)
   on lab bases 13000-13039 and survey and asia (external)** (`asm_alpha8/STAGE6_KNOWLEDGE_CONSOLIDATION_0_6_6.md`;
   pre-registration `benchmarks/preregistration/consolidation_study.md`; battery `benchmarks/consolidation_battery.py`,

@@ -391,6 +391,8 @@ onlinerisk from bnRep external; `asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7.md
   Split memory plus direct plan evaluation for unidentified plans (opt-in) is never worse than unbounded memory beyond
   the margin, but its changed-world gain (+.005 pooled, +.007 lab) does not clear 0 on lab 15200+ and lithium. A
   battery pairing defect was found and fixed; G67's verdict is unchanged after re-scoring.
+- **The owner's decision (2026-12-17): "a".** 0.6.7 is recorded as not reached in changed worlds and left open;
+  every method stays opt-in.
 - **GT1b passed (13 of 13; `asm_alpha8/TRANSITION_HYBRID_GT1B.md`):** the hybrid transition guess (opt-in).
 Learn how to learn more effectively.
 
