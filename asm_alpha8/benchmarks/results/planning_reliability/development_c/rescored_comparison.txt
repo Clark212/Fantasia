@@ -1,0 +1,80 @@
+margin_asia.jsonl                        adaptive2_goal           first +0.0048  re-scored +0.0048 [-0.0000, +0.0134]
+margin_asia.jsonl                        adaptive2_topup_goal     first +0.0011  re-scored +0.0011 [-0.0000, +0.0034]
+margin_asia.jsonl                        adaptive5_goal           first +0.0048  re-scored +0.0037 [-0.0000, +0.0111]  CHANGED
+margin_asia.jsonl                        adaptive5_topup_goal     first +0.0048  re-scored +0.0048 [-0.0000, +0.0134]
+margin_inverters.jsonl                   adaptive2_goal           first +0.0141  re-scored +0.0141 [+0.0022, +0.0312]
+margin_inverters.jsonl                   adaptive2_topup_goal     first +0.0080  re-scored +0.0080 [+0.0000, +0.0226]
+margin_inverters.jsonl                   adaptive5_goal           first +0.0130  re-scored +0.0130 [+0.0013, +0.0301]
+margin_inverters.jsonl                   adaptive5_topup_goal     first +0.0076  re-scored +0.0076 [+0.0000, +0.0222]
+margin_lab151.jsonl                      adaptive2_goal           first -0.0033  re-scored -0.0033 [-0.0194, +0.0137]  CHANGED
+margin_lab151.jsonl                      adaptive2_topup_goal     first +0.0003  re-scored +0.0003 [-0.0045, +0.0065]
+margin_lab151.jsonl                      adaptive5_goal           first -0.0012  re-scored -0.0012 [-0.0190, +0.0186]  CHANGED
+margin_lab151.jsonl                      adaptive5_topup_goal     first -0.0016  re-scored -0.0016 [-0.0058, +0.0016]
+margin_onlinerisk.jsonl                  adaptive2_goal           first +0.0053  re-scored +0.0053 [-0.0017, +0.0177]
+margin_onlinerisk.jsonl                  adaptive2_topup_goal     first -0.0008  re-scored -0.0008 [-0.0031, +0.0007]
+margin_onlinerisk.jsonl                  adaptive5_goal           first +0.0053  re-scored +0.0053 [-0.0017, +0.0177]
+margin_onlinerisk.jsonl                  adaptive5_topup_goal     first +0.0000  re-scored +0.0000 [+0.0000, +0.0000]
+revert_asia.jsonl                        consolidated_goal        first +0.0108  re-scored +0.0085 [+0.0015, +0.0208]  CHANGED
+revert_asia.jsonl                        split_goal               first +0.0108  re-scored +0.0085 [+0.0015, +0.0208]  CHANGED
+revert_asia.jsonl                        split_topup_goal         first +0.0053  re-scored +0.0053 [+0.0015, +0.0106]
+revert_asia.jsonl                        adaptive_goal            first +0.0099  re-scored +0.0099 [+0.0010, +0.0234]
+revert_asia.jsonl                        adaptive_topup_goal      first -0.0205  re-scored -0.0205 [-0.0764, +0.0171]
+revert_inverters.jsonl                   consolidated_goal        first +0.0126  re-scored +0.0126 [+0.0010, +0.0298]  CHANGED
+revert_inverters.jsonl                   split_goal               first +0.0126  re-scored +0.0126 [+0.0010, +0.0297]  CHANGED
+revert_inverters.jsonl                   split_topup_goal         first +0.0039  re-scored +0.0039 [+0.0000, +0.0115]
+revert_inverters.jsonl                   adaptive_goal            first +0.0124  re-scored +0.0124 [+0.0008, +0.0297]
+revert_inverters.jsonl                   adaptive_topup_goal      first +0.0071  re-scored +0.0071 [-0.0032, +0.0232]
+revert_lab151.jsonl                      consolidated_goal        first +0.0094  re-scored +0.0096 [-0.0075, +0.0313]  CHANGED
+revert_lab151.jsonl                      split_goal               first +0.0171  re-scored +0.0173 [+0.0035, +0.0349]  CHANGED
+revert_lab151.jsonl                      split_topup_goal         first +0.0023  re-scored +0.0023 [-0.0002, +0.0056]
+revert_lab151.jsonl                      adaptive_goal            first +0.0025  re-scored +0.0028 [-0.0135, +0.0181]  CHANGED
+revert_lab151.jsonl                      adaptive_topup_goal      first -0.0139  re-scored -0.0139 [-0.0330, +0.0019]
+revert_onlinerisk.jsonl                  consolidated_goal        first -0.0007  re-scored -0.0007 [-0.0021, +0.0000]
+revert_onlinerisk.jsonl                  split_goal               first +0.0003  re-scored +0.0003 [-0.0020, +0.0028]
+revert_onlinerisk.jsonl                  split_topup_goal         first -0.0001  re-scored -0.0001 [-0.0002, +0.0000]
+revert_onlinerisk.jsonl                  adaptive_goal            first -0.0004  re-scored -0.0004 [-0.0026, +0.0021]
+revert_onlinerisk.jsonl                  adaptive_topup_goal      first -0.0007  re-scored -0.0007 [-0.0020, +0.0000]
+stable_asia.jsonl                        adaptive_goal            first +0.0069  re-scored +0.0069 [-0.0015, +0.0207]
+stable_asia.jsonl                        adaptive_topup_goal      first +0.0075  re-scored +0.0075 [-0.0007, +0.0211]
+stable_inverters.jsonl                   adaptive_goal            first +0.0074  re-scored +0.0074 [+0.0009, +0.0168]
+stable_inverters.jsonl                   adaptive_topup_goal      first +0.0040  re-scored +0.0040 [-0.0001, +0.0092]
+stable_lab151.jsonl                      adaptive_goal            first -0.0027  re-scored -0.0024 [-0.0168, +0.0094]  CHANGED
+stable_lab151.jsonl                      adaptive_topup_goal      first -0.0106  re-scored -0.0106 [-0.0297, +0.0062]
+stable_onlinerisk.jsonl                  adaptive_goal            first +0.0003  re-scored +0.0003 [-0.0020, +0.0028]
+stable_onlinerisk.jsonl                  adaptive_topup_goal      first -0.0007  re-scored -0.0007 [-0.0020, +0.0000]
+stream_asia.jsonl                        consolidated_goal        first +0.0006  re-scored -0.0005 [-0.0114, +0.0099]  CHANGED
+stream_asia.jsonl                        split_goal               first +0.0048  re-scored +0.0037 [-0.0000, +0.0111]  CHANGED
+stream_asia.jsonl                        split_topup_goal         first +0.0011  re-scored +0.0011 [-0.0000, +0.0034]
+stream_asia.jsonl                        adaptive_goal            first -0.0026  re-scored -0.0026 [-0.0204, +0.0107]
+stream_asia.jsonl                        adaptive_topup_goal      first -0.0270  re-scored -0.0270 [-0.0823, +0.0077]
+stream_inverters.jsonl                   consolidated_goal        first +0.0297  re-scored +0.0297 [+0.0082, +0.0580]
+stream_inverters.jsonl                   split_goal               first +0.0281  re-scored +0.0281 [+0.0067, +0.0567]
+stream_inverters.jsonl                   split_topup_goal         first +0.0080  re-scored +0.0080 [+0.0000, +0.0226]
+stream_inverters.jsonl                   adaptive_goal            first +0.0262  re-scored +0.0262 [+0.0044, +0.0552]
+stream_inverters.jsonl                   adaptive_topup_goal      first +0.0170  re-scored +0.0170 [+0.0006, +0.0428]
+stream_lab151.jsonl                      consolidated_goal        first -0.0014  re-scored -0.0004 [-0.0227, +0.0231]  CHANGED
+stream_lab151.jsonl                      split_goal               first -0.0012  re-scored -0.0012 [-0.0190, +0.0186]  CHANGED
+stream_lab151.jsonl                      split_topup_goal         first +0.0003  re-scored +0.0003 [-0.0045, +0.0065]
+stream_lab151.jsonl                      adaptive_goal            first -0.0229  re-scored -0.0155 [-0.0379, +0.0041]  CHANGED
+stream_lab151.jsonl                      adaptive_topup_goal      first -0.0153  re-scored -0.0153 [-0.0383, +0.0055]
+stream_onlinerisk.jsonl                  consolidated_goal        first -0.0048  re-scored -0.0048 [-0.0230, +0.0128]
+stream_onlinerisk.jsonl                  split_goal               first +0.0053  re-scored +0.0053 [-0.0017, +0.0177]
+stream_onlinerisk.jsonl                  split_topup_goal         first +0.0000  re-scored +0.0000 [+0.0000, +0.0000]
+stream_onlinerisk.jsonl                  adaptive_goal            first +0.0010  re-scored -0.0047 [-0.0133, +0.0001]  CHANGED
+stream_onlinerisk.jsonl                  adaptive_topup_goal      first -0.0097  re-scored -0.0097 [-0.0232, -0.0005]
+POOLED consolidated_goal        first +0.0060 [-0.0037, +0.0168]  re-scored +0.0060 [-0.0038, +0.0169]  (160 worlds)
+POOLED split_goal               first +0.0092 [+0.0012, +0.0189]  re-scored +0.0090 [+0.0011, +0.0184]  (160 worlds)
+POOLED split_topup_goal         first +0.0023 [-0.0005, +0.0066]  re-scored +0.0023 [-0.0005, +0.0066]  (160 worlds)
+POOLED adaptive_goal            first +0.0004 [-0.0111, +0.0118]  re-scored +0.0008 [-0.0086, +0.0109]  (160 worlds)
+POOLED adaptive_topup_goal      first -0.0087 [-0.0250, +0.0044]  re-scored -0.0087 [-0.0250, +0.0044]  (160 worlds)
+revert POOLED consolidated_goal        first +0.0080 [+0.0017, +0.0155]  re-scored +0.0075 [+0.0013, +0.0149]  (160 worlds)
+revert POOLED split_goal               first +0.0102 [+0.0045, +0.0170]  re-scored +0.0097 [+0.0040, +0.0164]  (160 worlds)
+revert POOLED split_topup_goal         first +0.0029 [+0.0009, +0.0054]  re-scored +0.0029 [+0.0009, +0.0054]  (160 worlds)
+revert POOLED adaptive_goal            first +0.0061 [+0.0002, +0.0126]  re-scored +0.0062 [+0.0003, +0.0127]  (160 worlds)
+revert POOLED adaptive_topup_goal      first -0.0070 [-0.0226, +0.0044]  re-scored -0.0070 [-0.0226, +0.0044]  (160 worlds)
+stable POOLED adaptive_goal            first +0.0030 [-0.0020, +0.0080]  re-scored +0.0030 [-0.0019, +0.0081]  (160 worlds)
+stable POOLED adaptive_topup_goal      first +0.0001 [-0.0057, +0.0057]  re-scored +0.0001 [-0.0057, +0.0057]  (160 worlds)
+margin POOLED adaptive2_goal           first +0.0052 [-0.0011, +0.0124]  re-scored +0.0052 [-0.0010, +0.0122]  (160 worlds)
+margin POOLED adaptive2_topup_goal     first +0.0021 [-0.0007, +0.0065]  re-scored +0.0021 [-0.0007, +0.0065]  (160 worlds)
+margin POOLED adaptive5_goal           first +0.0055 [-0.0013, +0.0131]  re-scored +0.0052 [-0.0013, +0.0127]  (160 worlds)
+margin POOLED adaptive5_topup_goal     first +0.0027 [-0.0005, +0.0073]  re-scored +0.0027 [-0.0005, +0.0073]  (160 worlds)

@@ -69,8 +69,9 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
     lithium no headroom (±.001). **A battery defect was found and fixed:** goal-directed stream arms scored goals
     sharing a variable twice and out of order, and the gates paired by position (G67 lab 35/80 worlds misordered).
     `planning_gate.deltas` now refuses such lists; `benchmarks/planning_rescore.py` re-scores old records (verified
-    equal to the fixed battery on 14 worlds). G67 re-scored: still 28 of 32; the rehearsal still 20 of 20; G67b/G67c
-    development numbers not re-scored. Suite 704 passed, 3 skipped.
+    equal to the fixed battery on 14 worlds). G67 re-scored: still 28 of 32; the rehearsal still 20 of 20. G67b/G67c
+    re-scored (2026-12-18, `planning_rescore_compare.py`, `rescored_comparison.txt`): conclusions unchanged; G67b's
+    rehearsal 7 → 8 and 6 → 7 of 9, C4 pooled still fails. Suite 704 passed, 3 skipped.
   - **The owner's decision (2026-12-17): "a".** 0.6.7 is accepted as not reached in changed worlds and stays open
     (`progress.json` `open`); `direct_plan` / `fallback='direct'`, `consolidate(split=True)` and `adaptive=True` stay
     opt-in. **Next: the owner's call.**

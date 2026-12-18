@@ -48,3 +48,16 @@ C4 "pooled better" fails both times (lab151's goal-known delta is −.003).
 - split v1 makes the worst case safer, and the goal-revealed setting is the only one whose pooled interval clears 0.
   It does not make the goal-known case better.
 - The held-out run (lab 15200+, lithium) was not started; the decision goes back to the owner.
+
+## Re-scored after the G67d battery fix (2026-12-18)
+The goal-directed arms here carry the pairing defect found in G67d (`asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7_D.md`).
+`benchmarks/planning_rescore_compare.py` writes the re-scored records to `rescored/` and every delta, first and
+re-scored, to `rescored_comparison.txt`. The records above are unchanged.
+- Pooled over the six sets, goal known: split +.012 [.004, .020] → +.013 [.005, .021]; consolidated +.015 → +.015.
+  Goal revealed (coverage designs) is unaffected.
+- lab151 goal known: split −.003 → −.001 [−.017, .014]; consolidated +.008 → +.009. alarm split +.042 → +.048; asia
+  split +.005 → +.004, consolidated +.001 → −.001.
+- The rehearsal (`rescored/rehearsal/gate_*.json`): lab151 + inverters 7 → **8 of 9**, lab151 + onlinerisk 6 → **7 of
+  9**. C4 "pooled better" still fails in both (+.009 [−.005, .023]; +.001 [−.010, .012]); lab151's per-set C4 now
+  passes.
+- **The conclusion is unchanged:** no variant beats unbounded memory reliably in changed worlds.

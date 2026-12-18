@@ -48,3 +48,15 @@ moves it toward split but not past it.
 - **No G67c variant beats G67b's split memory, or unbounded memory, on development data.** Even the revert condition,
   built for recovery, shows no gain.
 - **Not pre-registered; no held-out run.** lithium and lab 15200+ stay fresh. The decision goes back to the owner.
+
+## Re-scored after the G67d battery fix (2026-12-18)
+The goal-directed arms here carry the pairing defect found in G67d (`asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7_D.md`).
+`benchmarks/planning_rescore_compare.py` writes the re-scored records to `rescored/` and every delta to
+`rescored_comparison.txt` (pooled lines for changed, revert, stable and margin at the end). Every pooled delta moves
+by at most .0005:
+- changed: split +.0092 → +.0090; adaptive +.0004 → +.0008;
+- revert: split +.0102 → +.0097; adaptive +.0061 → +.0062;
+- stable: adaptive +.0030 → +.0030;
+- margins: adaptive 2 +.0052 → +.0052; adaptive 5 +.0055 → +.0052.
+
+**The conclusion is unchanged:** no adaptive variant beats G67b's split.

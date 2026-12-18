@@ -1,0 +1,99 @@
+{
+ "checks": [
+  {
+   "check": "C4 changed, goal known (all - split_goal): pooled",
+   "delta": 0.0009,
+   "interval": [
+    -0.0103,
+    0.0117
+   ],
+   "pass": false
+  },
+  {
+   "check": "C4 changed, goal known (all - split_goal): lab",
+   "delta": -0.0013,
+   "interval": [
+    -0.0173,
+    0.0137
+   ],
+   "pass": true
+  },
+  {
+   "check": "C4 changed, goal known (all - split_goal): onlinerisk",
+   "delta": 0.0053,
+   "interval": [
+    -0.0017,
+    0.0177
+   ],
+   "pass": true
+  },
+  {
+   "check": "C5 changed, goal revealed (all - split_topup_goal): pooled",
+   "delta": -0.0001,
+   "interval": [
+    -0.0046,
+    0.005
+   ],
+   "pass": false
+  },
+  {
+   "check": "C5 changed, goal revealed (all - split_topup_goal): lab",
+   "delta": -0.0002,
+   "interval": [
+    -0.0069,
+    0.0073
+   ],
+   "pass": true
+  },
+  {
+   "check": "C5 changed, goal revealed (all - split_topup_goal): onlinerisk",
+   "delta": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "pass": true
+  },
+  {
+   "check": "S stable, goal known (all - split_goal): pooled",
+   "delta": 0.0117,
+   "interval": [
+    0.0032,
+    0.0216
+   ],
+   "pass": true
+  },
+  {
+   "check": "S stable, goal known (all - split_goal): lab",
+   "delta": 0.0173,
+   "interval": [
+    0.0046,
+    0.0319
+   ],
+   "pass": true
+  },
+  {
+   "check": "S stable, goal known (all - split_goal): onlinerisk",
+   "delta": 0.0003,
+   "interval": [
+    -0.002,
+    0.0028
+   ],
+   "pass": true
+  }
+ ],
+ "passed": 7,
+ "of": 9,
+ "reference_all_minus": {
+  "lab": {
+   "consolidated_goal": 0.009,
+   "consolidated_topup_goal": 0.0001,
+   "split": -0.0063
+  },
+  "onlinerisk": {
+   "consolidated_goal": -0.0048,
+   "consolidated_topup_goal": -0.0085,
+   "split": 0.0
+  }
+ }
+}
