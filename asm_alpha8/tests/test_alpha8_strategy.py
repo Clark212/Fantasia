@@ -4,7 +4,7 @@ import random
 import pytest
 
 from asm.causal_layer import CausalLayer
-from asm.strategy import StrategySelector, holdout_losses, passive_features
+from asm.strategy import StrategySelector, fresh_test, holdout_losses, passive_features, shift_test
 
 
 def _layer(shift=0.0, seed=0):
@@ -53,3 +53,17 @@ def test_selector_learns_from_experience_and_overrides_only_on_clear_evidence():
                                                             "overridden": True})
     assert sel.choose((0.05,), ["a", "b"], noisy)[0] == "a"
     assert StrategySelector.from_state(sel.state()).memory == sel.memory
+
+
+def test_fresh_test_tells_a_passive_shift_from_a_push():
+    """0.6.1 d: fresh passive records, compared with the earlier ones, reject only when the earlier passive data came from
+    another environment; the design records (where a tool's push would show) play no part."""
+    def fresh(layer, n=150, seed=9):
+        rnd = random.Random(seed)
+        for _ in range(n):  # the current environment: x uniform (the shift was in the earlier passive data only)
+            x = rnd.randrange(3)
+            layer.observe({"x": x, "y": x if rnd.random() < 0.8 else rnd.randrange(3)})
+        return fresh_test(layer, ["x", "y"], n)
+    assert fresh(_layer(0.9)) < 1e-6 and shift_test(_layer(0.9), ["x", "y"]) < 1e-6
+    assert fresh(_layer(0.0)) > 0.01
+    assert fresh_test(_layer(0.0), ["x", "y"], 0) == 1.0  # no fresh records: no evidence

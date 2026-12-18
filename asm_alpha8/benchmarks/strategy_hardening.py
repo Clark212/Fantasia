@@ -25,7 +25,11 @@ roots' distributions) can be trusted. The gated arm is therefore the learned cho
 Runs set PYTHONHASHSEED=0 (set iteration in the layer makes results depend on Python's hash seed).
 The practice set (`--practice=OUT`) stores the selector's experience: features and the true tv of each strategy on
 development worlds; held-out runs load it (`--selector=FILE`) and use no truth for their choices.
-Usage: python benchmarks/strategy_hardening.py <network.bif | lab> <out.jsonl> --worlds=a:b [--max-states=N]
+0.6.1 d (fourth attempt): `--fresh=N` adds N fresh passive records from the current (unshifted) world after learning,
+to the layer every arm uses; `fresh_test` (asm/strategy.py) compares them with the earlier passive records. Arms
+  select_fresh       the learned choice, restricted to the no-passive strategies when `fresh_test` rejects at SHIFT_ALPHA;
+  select_fresh_pass  the same, but restricted to the passive-using strategies when it does not reject.
+Usage: python benchmarks/strategy_hardening.py <network.bif | lab> <out.jsonl> --worlds=a:b [--max-states=N] [--fresh=N]
          (--practice=selector.json | --selector=selector.json)
 """
 import copy
@@ -37,7 +41,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import multilevel_causal as M  # noqa: E402
-from asm.strategy import StrategySelector, holdout_losses, passive_features, shift_test  # noqa: E402
+from asm.strategy import StrategySelector, fresh_test, holdout_losses, passive_features, shift_test  # noqa: E402
 
 NAMES = [f"{f}{'+corrob' if c else ''}" for c in (False, True) for f in ("none", "safe", "pool")]
 CONDITIONS = [(env, rate) for env in ("same", "shifted") for rate in (0.0, 0.5)]
@@ -69,7 +73,7 @@ def tv_of(layer, w, true) -> float:
     return round(sum(tv) / len(tv), 5)
 
 
-def run_world(path: str, seed: int, sel: StrategySelector | None, practice: bool = False) -> dict:
+def run_world(path: str, seed: int, sel: StrategySelector | None, practice: bool = False, fresh: int = 0) -> dict:
     w = M.lab_world(seed) if path == "lab" else M.world(path, seed)
     obs = w["observed"]
     true = {(x, a): M.truth(w, {x: a}) for x in obs for a in range(w["k"][x])}
@@ -77,6 +81,9 @@ def run_world(path: str, seed: int, sel: StrategySelector | None, practice: bool
     out = {"world": seed, "network": w["network"], "observed": obs, "conditions": {}}
     for env, rate in CONDITIONS:
         layer = M.learn(w, seed, tool=M.tools(w, seed, rate), passive_w=shifted(w, seed) if env == "shifted" else None)
+        frnd = random.Random(seed * 7919 + 11)  # 0.6.1 d: fresh passive records from the current environment, for every arm
+        for _ in range(fresh):
+            layer.observe(M.sample(w, frnd))
         tv = {}
         for n in NAMES:
             strats[n](layer)
@@ -84,6 +91,8 @@ def run_world(path: str, seed: int, sel: StrategySelector | None, practice: bool
         feats = passive_features(layer, obs)
         shift_p = shift_test(layer, obs)
         rec = {**tv, "oracle": min(tv.values()), "features": [round(f, 5) for f in feats], "shift_p": shift_p}
+        if fresh:
+            rec["fresh_p"] = fresh_p = fresh_test(layer, obs, fresh)
         if not practice:
             check = holdout_losses(layer, obs, strats, seed=seed, dist=True)
             # the self-check scores fit to the task's own design records; when a tool pushes variables those records
@@ -93,6 +102,11 @@ def run_world(path: str, seed: int, sel: StrategySelector | None, practice: bool
             guarded = sel.choose(feats, [n for n in NAMES if n.startswith("none")])[0] if shift_p < SHIFT_ALPHA else info["learned"]
             rec.update(select_test=tv[guarded], chosen_test=guarded, select=tv[info["learned"]], select_check=tv[chosen], check_only=tv[best_check], learned=info["learned"],
                        chosen_with_check=chosen, check_best=best_check, overridden=info["overridden"])
+            if fresh:  # 0.6.1 d: fresh passive records decide whether the earlier ones are from another environment
+                no_passive = [n for n in NAMES if n.startswith("none")]
+                f_only = sel.choose(feats, no_passive)[0] if fresh_p < SHIFT_ALPHA else info["learned"]
+                f_pass = sel.choose(feats, no_passive if fresh_p < SHIFT_ALPHA else [n for n in NAMES if n not in no_passive])[0]
+                rec.update(select_fresh=tv[f_only], chosen_fresh=f_only, select_fresh_pass=tv[f_pass], chosen_fresh_pass=f_pass)
         out["conditions"][f"{env},{rate}"] = rec
     return out
 
@@ -102,13 +116,13 @@ def main():
     arg = lambda k, d=None: next((a.split("=", 1)[1] for a in sys.argv if a.startswith(f"--{k}=")), d)  # noqa: E731
     a, b = (int(x) for x in arg("worlds", "0:1").split(":"))
     M.MAX_STATES = int(arg("max-states", "4"))
-    practice = arg("practice")
+    practice, fresh = arg("practice"), int(arg("fresh", "0"))
     sel = None if practice else StrategySelector.from_state(json.loads(Path(arg("selector")).read_text()))
     done = {json.loads(line)["world"] for line in out.open()} if out.exists() else set()
     with out.open("a") as fh:
         for seed in range(a, b):
             if seed not in done:
-                fh.write(json.dumps(run_world(path, seed, sel, practice=bool(practice))) + "\n")
+                fh.write(json.dumps(run_world(path, seed, sel, practice=bool(practice), fresh=fresh)) + "\n")
                 fh.flush()
 
 

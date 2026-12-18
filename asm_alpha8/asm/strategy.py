@@ -72,22 +72,40 @@ def _likely_roots(layer: CausalLayer, variables: list[str]):
             yield v, design, passive
 
 
+def _same_dist_p(x: list, y: list, values) -> float | None:
+    """The chi-square p-value that samples x and y come from one distribution over `values`; None with under two seen."""
+    from .meta_learning import chi2_sf
+    stat, vals = 0.0, [a for a in values if x.count(a) + y.count(a)]
+    for a in vals:
+        tot = x.count(a) + y.count(a)
+        for obs, n in ((x.count(a), len(x)), (y.count(a), len(y))):
+            e = n * tot / (len(x) + len(y))
+            stat += (obs - e) ** 2 / e
+    return chi2_sf(stat, len(vals) - 1) if len(vals) > 1 else None
+
+
+def _bonferroni(ps: list) -> float:
+    ps = [p for p in ps if p is not None]
+    return min(1.0, min(ps) * len(ps)) if ps else 1.0
+
+
 def shift_test(layer: CausalLayer, variables: list[str]) -> float:
     """0.6.1 c: the p-value (Bonferroni over the likely roots) that passive records and the task's own design records
     show the same distribution for every likely root; 1.0 without any. A small value says the passive data come from
     another environment, with error control that does not depend on earlier tasks."""
-    from .meta_learning import chi2_sf
-    ps = []
-    for v, design, passive in _likely_roots(layer, variables):
-        stat, vals = 0.0, [a for a in layer.domain(v) if design.count(a) + passive.count(a)]
-        for a in vals:
-            tot = design.count(a) + passive.count(a)
-            for obs, n in ((design.count(a), len(design)), (passive.count(a), len(passive))):
-                e = n * tot / (len(design) + len(passive))
-                stat += (obs - e) ** 2 / e
-        if len(vals) > 1:
-            ps.append(chi2_sf(stat, len(vals) - 1))
-    return min(1.0, min(ps) * len(ps)) if ps else 1.0
+    return _bonferroni([_same_dist_p(design, passive, layer.domain(v)) for v, design, passive in _likely_roots(layer, variables)])
+
+
+def fresh_test(layer: CausalLayer, variables: list[str], fresh: int) -> float:
+    """0.6.1 d: the p-value (Bonferroni over the variables) that the last `fresh` passive records, just taken from the
+    current environment, and the earlier passive records show the same distribution for every variable; 1.0 without
+    any. Unlike `shift_test` it involves no intervention, so a tool's off-target push cannot look like a shift: a
+    small value says the earlier passive data come from another environment."""
+    if fresh <= 0 or len(layer.passive_rows) <= fresh:
+        return 1.0
+    old, new = layer.passive_rows[:-fresh], layer.passive_rows[-fresh:]
+    return _bonferroni([_same_dist_p([r[v] for r in old if v in r], [r[v] for r in new if v in r], layer.domain(v))
+                        for v in variables])
 
 
 def holdout_losses(layer: CausalLayer, variables: list[str], strategies: dict, frac: float = 0.25, seed: int = 0,
