@@ -91,3 +91,19 @@ def test_direct_fallback_is_opt_in_and_replaces_only_unidentified_plans():
     assert real.plan_report("y", ["x", "y"], 2, fallback="direct") == real.plan_report("y", ["x", "y"], 2)
     empty = CausalLayer().plan_report("y", ["x", "y"], 1, fallback="direct")
     assert not empty["direct"] and empty["setting"] == CausalLayer().plan_report("y", ["x", "y"], 1)["setting"]
+
+
+def test_view_rebuilds_any_memory_policy_from_the_same_records_without_changing_the_layer():
+    layer, rnd = CausalLayer(passive_fusion="safe"), random.Random(0)
+    for t in range(400):  # y copies x, then the opposite after 200 records
+        x = rnd.randrange(2)
+        y = x if t < 200 else 1 - x
+        layer.observe({"x": x, "y": y})
+        layer.observe_design({"x": x}, {"y": y})
+        if t % 100 == 99:
+            layer.consolidate(["x", "y"], 50, 50, split=True)
+    before = layer.state()
+    assert len(layer.view(["x", "y"], "all").design_rows["y"]) == 400
+    assert len(layer.view(["x", "y"], "split").design_rows["y"]) == len(layer.design_rows["y"]) < 400
+    assert layer.view(["x", "y"], "kept", passive_fusion="none").passive_fusion == "none"
+    assert layer.state() == before

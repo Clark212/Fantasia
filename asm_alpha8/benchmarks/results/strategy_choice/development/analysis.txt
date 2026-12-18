@@ -1,0 +1,12 @@
+lab151      worlds 240 | chosen 0.0222 fixed(split/none/mixed) 0.0188 oracle 0.0079 | default all/safe/model 0.0210 G67d split/safe/mixed 0.0210 | best in hindsight split/none/mixed 0.0188 | fixed-chosen -0.0034 [-0.0076]
+lab152      worlds 240 | chosen 0.0184 fixed(split/none/mixed) 0.0151 oracle 0.0101 | default all/safe/model 0.0202 G67d split/safe/mixed 0.0179 | best in hindsight split/none/mixed 0.0151 | fixed-chosen -0.0033 [-0.0060]
+onlinerisk  worlds 120 | chosen 0.0038 fixed(split/none/mixed) 0.0025 oracle 0.0014 | default all/safe/model 0.0017 G67d split/safe/mixed 0.0017 | best in hindsight all/safe/mixed 0.0016 | fixed-chosen -0.0013 [-0.0039]
+lithium     worlds 120 | chosen 0.0012 fixed(split/none/mixed) 0.0022 oracle 0.0002 | default all/safe/model 0.0019 G67d split/safe/mixed 0.0022 | best in hindsight all/none/model 0.0015 | fixed-chosen +0.0010 [+0.0000]
+inverters   worlds 120 | chosen 0.0015 fixed(split/none/mixed) 0.0014 oracle 0.0005 | default all/safe/model 0.0080 G67d split/safe/mixed 0.0014 | best in hindsight split/safe/mixed 0.0014 | fixed-chosen -0.0001 [-0.0002]
+asia        worlds 120 | chosen 0.0031 fixed(split/none/mixed) 0.0043 oracle 0.0019 | default all/safe/model 0.0030 G67d split/safe/mixed 0.0028 | best in hindsight split/safe/model 0.0019 | fixed-chosen +0.0013 [+0.0001]
+alarm       worlds  60 | chosen 0.0139 fixed(split/none/mixed) 0.0047 oracle 0.0017 | default all/safe/model 0.0085 G67d split/safe/mixed 0.0086 | best in hindsight split/none/model 0.0040 | fixed-chosen -0.0091 [-0.0206]
+bankruptcy  worlds 120 | chosen 0.0000 fixed(split/none/mixed) 0.0000 oracle 0.0000 | default all/safe/model 0.0000 G67d split/safe/mixed 0.0000 | best in hindsight all/safe/model 0.0000 | fixed-chosen +0.0000 [+0.0000]
+POOLED fixed             - chosen -0.0018 [-0.0031, -0.0006]  (1140 worlds)
+POOLED all/safe/model    - chosen +0.0003 [-0.0012, +0.0020]  (1140 worlds)
+POOLED split/safe/mixed  - chosen -0.0008 [-0.0021, +0.0005]  (1140 worlds)
+POOLED regret: chosen 0.0103, fixed 0.0085, oracle 0.0043

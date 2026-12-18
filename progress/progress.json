@@ -16,7 +16,7 @@
       "0.4.9"
     ],
     "in_progress_note": "0.6.3, 0.6.5 and 0.6.6 reached; 0.6.1, 0.6.2, 0.6.4 open (owner's decisions); 0.6.7 not reached (G67 28/32), stopped for the owner",
-    "next": "the owner's call after 0.6.7 (2026-12-17)",
+    "next": "the owner's call on 0.6.8 (development stopped, 2026-12-18)",
     "promoted_in_progress": [
       "0.5.0",
       "0.5.1",
@@ -779,6 +779,16 @@
       "why": "D1 changed-world pooled +.0048 [-.0022, .0118] misses 'better'; no check loses beyond the margin; lithium has no headroom; a battery pairing defect (also in G67's records, verdict unchanged) found and fixed, result re-scored",
       "promoted": false,
       "report": "asm_alpha8/STAGE6_PLANNING_RELIABILITY_0_6_7_D.md"
+    },
+    {
+      "dev": "0.6.8 dev",
+      "date": "2026-12-18",
+      "title": "Learned Strategy Choice Across the Stage 6 Toolkit: development on used sets (no gate run)",
+      "gate": "none: stopped in development (the stated rule: no recoverable headroom, no pre-registration)",
+      "kind": "not_run",
+      "result": "per-goal learned choice worse than the best fixed strategy (-.0018 [-.0031, -.0006]; even with true-regret labels); a fixed choice from practice (split/none/mixed) beats the default view +.0022",
+      "promoted": false,
+      "report": "asm_alpha8/benchmarks/results/strategy_choice/development/README.md"
     }
   ]
 }

@@ -136,7 +136,7 @@ class StrategySelector:
         if not mem:
             return {}
         cols = list(zip(*[f for f, _ in mem]))
-        sd = [(sum((x - sum(c) / len(c)) ** 2 for x in c) / len(c)) ** 0.5 or 1.0 for c in cols]
+        sd = [(sum((x - m) ** 2 for x in c) / len(c)) ** 0.5 or 1.0 for c in cols for m in [sum(c) / len(c)]]
         dist = lambda f: sum(((a - b) / s) ** 2 for a, b, s in zip(f, features, sd))  # noqa: E731
         near = sorted(mem, key=lambda m: dist(m[0]))[: self.k]
         return {n: sum(l[n] for _, l in near) / len(near) for n in names}

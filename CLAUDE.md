@@ -75,6 +75,16 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **The owner's decision (2026-12-17): "a".** 0.6.7 is accepted as not reached in changed worlds and stays open
     (`progress.json` `open`); `direct_plan` / `fallback='direct'`, `consolidate(split=True)` and `adaptive=True` stay
     opt-in. **Next: the owner's call.**
+- **0.6.8 Learned Strategy Choice Across the Stage 6 Toolkit (the owner's scope "A", 2026-12-18): stopped in
+  development, no gate run** (`benchmarks/results/strategy_choice/development/README.md`; battery
+  `benchmarks/strategy_choice_battery.py`, `strategy_choice_analyze.py`). 12 strategies (memory all/consolidated/split
+  × passive safe/none × plan model/mixed) built at plan time from one split-consolidated layer (`CausalLayer.view`,
+  opt-in, tested); 0.6.1's `StrategySelector` on 8 plan-time features, learning from simulated executions, evaluated
+  leave-one-set-out on 8 used sets (1140 world-mode streams). **Per-goal choice is worse than the best fixed strategy**
+  (−.0018 [−.0031, −.0006]; still worse with true-regret labels), so the oracle gap (.0085 → .0043) is chance. A fixed
+  choice from practice picks `split/none/mixed` in every fold: +.0022 [.0006, .0038] vs the default view, +.0010
+  (interval reaches 0) vs G67d's candidate. `StrategySelector.predict` made linear (identical output). **Next: the
+  owner's call.**
 - Earlier: **0.6.6 Knowledge Consolidation reached (2026-12-09; the owner's Decision B): gate G66 passed (71 of 71)
   on lab bases 13000-13039 and survey and asia (external)** (`asm_alpha8/STAGE6_KNOWLEDGE_CONSOLIDATION_0_6_6.md`;
   pre-registration `benchmarks/preregistration/consolidation_study.md`; battery `benchmarks/consolidation_battery.py`,

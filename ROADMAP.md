@@ -414,6 +414,11 @@ Learn how to learn more effectively.
 - **What fails:** loose populations at the smallest budget (40 records), where meta is level with learning alone and
   with single transfer.
 - Two earlier designs (a mechanism-cell prior and an effect-size prior) were rejected in development.
+**0.6.8 Learned Strategy Choice Across the Stage 6 Toolkit (2026-12-18; the owner's scope "A"): stopped in development,
+no gate run** (`asm_alpha8/benchmarks/results/strategy_choice/development/README.md`). Choosing among 12 plan-time
+strategies per goal does not beat the best single strategy (even with true-regret labels); a fixed choice learned from
+practice (split memory, no passive data, direct fallback) is better than the default by .002.
+
 0.6.0 Meta-Learning Foundation · 0.6.1 Learning Strategy Selection · 0.6.2 Adaptive Learning Rates and Priorities ·
 0.6.3 Learning From Few Examples · 0.6.4 Transfer Learning · 0.6.5 Skill Acquisition · 0.6.6 Knowledge Consolidation ·
 0.6.7 Learning Efficiency Optimization · 0.6.8 Adaptive Cognitive Strategies · 0.6.9 Meta-Learning Stage Closure

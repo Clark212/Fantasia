@@ -234,6 +234,32 @@ class CausalLayer:
         self._fits, self._graphs = {}, {}
         return {v: [i for i, e in enumerate(self.epochs) if not e["fit"].get(v, True)] for v in variables}
 
+    def view(self, variables: list[str], memory: str = "kept", alpha: float = 0.001, **settings) -> CausalLayer:
+        """0.6.8 (opt-in): a new layer over the same records with a different memory policy, for choosing a strategy
+        after the fact (every epoch is lossless, so nothing is lost). `memory`: 'kept' (the epochs as they are), 'all'
+        (every epoch in use, as unbounded memory), 'consolidated' (0.6.6's test, re-judged now) or 'split' (0.6.7's).
+        `settings` override the layer's (e.g. passive_fusion). The layer itself is not changed."""
+        st = self.state()
+        if memory != "kept" and st["epochs"]:
+            recent = CausalLayer.from_state({**st, "epochs": []})
+            edges = recent.causal_graph(variables)
+            epochs = []
+            for e in st["epochs"]:
+                e = {k: v for k, v in e.items() if k not in ("fit", "fit_design", "fit_passive")}
+                if memory == "all":
+                    e["fit"] = {v: True for v in variables}
+                elif memory in ("consolidated", "split"):
+                    f = self.epoch_fit(e, recent, variables, edges, alpha, memory == "split")
+                    if memory == "split":
+                        e["fit_design"], e["fit_passive"] = {v: d for v, (d, _) in f.items()}, {v: q for v, (_, q) in f.items()}
+                        f = {v: d and q for v, (d, q) in f.items()}
+                    e["fit"] = f
+                else:
+                    raise ValueError("memory must be 'kept', 'all', 'consolidated' or 'split'")
+                epochs.append(e)
+            st = {**st, "epochs": epochs}
+        return CausalLayer.from_state(st, **settings)
+
     def epoch_fit(self, e: dict, recent: CausalLayer, variables: list[str], edges: list, alpha: float,
                   split: bool = False, design_alpha: float | None = None) -> dict:
         """0.6.6: {variable: does the epoch agree with the recent records?} Per variable, G-tests of homogeneity between
