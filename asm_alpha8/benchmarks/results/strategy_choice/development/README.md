@@ -63,3 +63,6 @@ Pooled regret: learned .0103, fixed .0085, per-goal oracle .0043.
   little of the gap, and it recovers none of it.
 - **The code:** `CausalLayer.view` is kept, opt-in and tested. `StrategySelector.predict` computes each column's mean
   once instead of per element (identical results; the analysis was quadratic before).
+
+## The owner's decision (2026-12-18)
+"a": 0.6.8 is recorded as not reached (no gate run) and stays open. `CausalLayer.view` stays opt-in.
