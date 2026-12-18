@@ -75,6 +75,21 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **The owner's decision (2026-12-17): "a".** 0.6.7 is accepted as not reached in changed worlds and stays open
     (`progress.json` `open`); `direct_plan` / `fallback='direct'`, `consolidate(split=True)` and `adaptive=True` stay
     opt-in. **Next: the owner's call.**
+- **Latest: 0.6.1 Learning Strategy Selection + Generalization Hardening reached (2026-12-18; the owner's "0.6.1",
+  fourth attempt): gate G61d passed (22 of 22) on covid1 (bnRep, external) and lab 17000-17149**
+  (`asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_D.md`; pre-registration
+  `benchmarks/preregistration/strategy_hardening_v4_study.md`; development `results/strategy_hardening/development_v4/`,
+  scorer `benchmarks/strategy_hardening_dev.py`; records `results/strategy_hardening/heldout_v4_*`).
+  - **The method (opt-in):** `asm/strategy.py` `fresh_test` compares 100 fresh passive records with the earlier ones
+    (chi-square per variable, Bonferroni). Battery `--fresh=100` gives every arm the same records. Gated arm
+    `select_fresh_pass`: no-passive strategies when it rejects at .01, passive-using ones otherwise.
+  - **The result:** G61c's miss (H3, off-target tools) +.045 [.037] covid1, +.090 lab; overall .046 vs .073 for the
+    best fixed strategy (covid1). The fresh test rejects in 148/150 shifted and 2-3/150 unshifted covid1 worlds.
+  - **The owner's choices:** fresh passive records; equal passive data for all arms; covid1 instead of mildew (mildew
+    and barley cannot host the battery at 6 states).
+  - **Limits:** needs a fresh passive sample; only the half-way random-mix shift is tested.
+  - **Recording:** `progress.json` `promoted_in_progress` and `externally_validated`; `main` fast-forwarded. Suite
+    706 passed, 3 skipped. **Next: the owner's call** (0.6.9, or an open milestone: 0.4.9, 0.6.2, 0.6.4, 0.6.7, 0.6.8).
 - **0.6.8 Learned Strategy Choice Across the Stage 6 Toolkit (the owner's scope "A", 2026-12-18): stopped in
   development, no gate run** (`benchmarks/results/strategy_choice/development/README.md`; battery
   `benchmarks/strategy_choice_battery.py`, `strategy_choice_analyze.py`). 12 strategies (memory all/consolidated/split
@@ -640,7 +655,7 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
 - Records: reports `asm_alpha8/ALPHA8_CODING_DEV*_IMPLEMENTATION.md`; pre-registrations and amendments
   `asm_alpha8/benchmarks/preregistration/`; raw results `asm_alpha8/benchmarks/results/devN/` (hash-chained JSONL; never
   edit); progress page `README.md` from `progress/`.
-- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (705 passed, 3 skipped, 2026-12-18 after 0.6.8 development; 704 on 2026-12-14; 701 on 2026-12-10; 689 on 2026-12-08; historical 471 passed, 1 skipped with the hybrid default (2026-12-14); one DEV10 timing test is load-sensitive). The rest of
+- Tests: `cd asm_alpha8 && python3 -m pytest -q tests/test_alpha8_*.py` (706 passed, 3 skipped, 2026-12-18 after G61d; 705 after 0.6.8 development; 704 on 2026-12-14; 701 on 2026-12-10; 689 on 2026-12-08; historical 471 passed, 1 skipped with the hybrid default (2026-12-14); one DEV10 timing test is load-sensitive). The rest of
   `tests/` needs PyTorch (not installed by default in a fresh container; CPU wheel from download.pytorch.org): with it,
   470 passed, 1 skipped (2026-11-28); without it, 57 fail and three modules cannot import.
 - Open work:

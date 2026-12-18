@@ -1,0 +1,7 @@
+# G61d held-out, as pre-registered (benchmarks/preregistration/strategy_hardening_v4_study.md, commit 0d6aab1)
+# covid1.bif: tools/bnrep_to_bif.py on bnRep_0.0.6.tar.gz, unpacked in its own directory ($NETS)
+SEL=benchmarks/results/strategy_hardening/development_v4/selector.json
+for a in 0 50 100; do PYTHONHASHSEED=0 python3 -P -s benchmarks/strategy_hardening.py $NETS/covid1.bif benchmarks/results/strategy_hardening/heldout_v4_covid1/covid1_${a}_$((a+50)).jsonl --worlds=$a:$((a+50)) --max-states=6 --fresh=100 --selector=$SEL & done
+PYTHONHASHSEED=0 python3 -P -s benchmarks/strategy_hardening.py lab benchmarks/results/strategy_hardening/heldout_v4_lab/lab.jsonl --worlds=17000:17150 --max-states=6 --fresh=100 --selector=$SEL
+wait
+python3 -P -s benchmarks/strategy_hardening_analyze.py benchmarks/results/strategy_hardening/heldout_v4_covid1 benchmarks/results/strategy_hardening/heldout_v4_lab --arm=select_fresh_pass

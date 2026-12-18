@@ -327,6 +327,13 @@ gate G61 not passed (16 of 22), so 0.6.1 is not reached.**
   - The miss: with off-target tools on hepar2 it is only level with the default. A push with no visible effect looks
     exactly like a passive shift, and separating them needs a third reference.
   - **The owner's decision (2026-12-02):** accept. 0.6.1 stays open (not reached), and the work goes on to 0.6.2.
+- **Fourth attempt (G61d, 2026-12-18; `asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_D.md`): 22 of 22. 0.6.1 is reached,
+  with external replication on covid1 (bnRep).**
+  - The third reference (the owner's choice): a small batch of fresh passive records (`asm/strategy.py` `fresh_test`,
+    opt-in). If they match the earlier passive records, the passive data are trusted and a push is only a push.
+  - All arms see the same passive data. covid1 replaced mildew, which cannot host the battery at 6 states.
+  - Off-target tools (G61c's miss): +.045 [.037] on covid1 and +.090 on lab. ASM's choice beats every fixed strategy
+    (covid1 .046 against .073).
 
 **0.6.2 Adaptive Priorities (2026-12-02; `asm_alpha8/STAGE6_ADAPTIVE_PRIORITIES_0_6_2.md`): gate G62 not passed (19 of
 22), so 0.6.2 is not reached.**

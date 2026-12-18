@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="2938" viewBox="0 0 920 2938" role="img" aria-label="Each DEV step and how much of its pre-registered gate it reached">
-<rect x="0.5" y="0.5" width="919" height="2937" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="2984" viewBox="0 0 920 2984" role="img" aria-label="Each DEV step and how much of its pre-registered gate it reached">
+<rect x="0.5" y="0.5" width="919" height="2983" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="20.0" y="34.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#1f2328" text-anchor="start">Each DEV and its pre-registered gate</text>
 <text x="20.0" y="56.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">The bar is the share of the gate's threshold reached; a gate passed fills it. A version moves only when a pre-registered gate passes.</text>
 <text x="470.0" y="76.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#59636e" text-anchor="middle">0</text>
@@ -394,6 +394,12 @@
 <text x="82.0" y="2882.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#59636e" text-anchor="start">2026-12-18 · none: stopped in development (the stated rule: no…</text>
 <rect x="470" y="2861" width="260" height="14" rx="3" fill="#eaeef2"/>
 <text x="744.0" y="2872.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">not run</text>
-<line x1="730" y1="82" x2="730" y2="2892" stroke="#1f2328" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="20.0" y="2920.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">Promoted: 0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.5.6, 0.5.7 b, 0.5.8, 0.5.9, 0.6.0 b, EXT1, EXT2, EXT3, 0.6.3, 0.6.5, 0.6.6. Version after the latest DEV: v0.4.0-alpha.7.9 (promoted).</text>
+<text x="20.0" y="2911.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">G61d</text>
+<text x="82.0" y="2911.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#1f2328" text-anchor="start">0.6.1 fourth attempt: fresh passive records tell a passive shift from a tool's push (covid1 external)</text>
+<text x="82.0" y="2928.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#59636e" text-anchor="start">2026-12-18 · G61's 22 criteria for select_fresh_pass on covid1…</text>
+<rect x="470" y="2907" width="260" height="14" rx="3" fill="#eaeef2"/>
+<rect x="470" y="2907" width="260.0" height="14" rx="3" fill="#2da44e"/>
+<text x="744.0" y="2918.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#2da44e" text-anchor="start">22 of 22 needed · passed</text>
+<line x1="730" y1="82" x2="730" y2="2938" stroke="#1f2328" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="20.0" y="2966.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">Promoted: 0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.5.6, 0.5.7 b, 0.5.8, 0.5.9, 0.6.0 b, EXT1, EXT2, EXT3, 0.6.3, 0.6.5, 0.6.6, G61d. Version after the latest DEV: v0.4.0-alpha.7.9 (promoted).</text>
 </svg>
