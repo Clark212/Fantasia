@@ -805,6 +805,16 @@
       "why": "H3 (G61c's miss) +.045 [.037] on covid1; beats every fixed strategy overall (.046 vs .073); fresh test rejects 148/150 shifted, 2-3/150 unshifted",
       "promoted": true,
       "report": "asm_alpha8/STAGE6_STRATEGY_SELECTION_0_6_1_D.md"
+    },
+    {
+      "dev": "0.6.2b dev",
+      "date": "2026-12-18",
+      "title": "0.6.2 second attempt: evidence-quality-weighted experiment value (development only, swarm of agents)",
+      "gate": "none: stopped in development before pre-registration (no rule passes G62's criteria on used networks at 100 design records)",
+      "kind": "not_run",
+      "result": "at 5x20 no target rule can act (P1/P2 differences exactly 0); at 10x10 and 20x5 value and quality reach at most 8/11, quality loses tv with off-target tools (hepar2 -.040); a VOI rule also moves nothing; earthquake (bnRep) and lab 18000+ untouched",
+      "promoted": false,
+      "report": "asm_alpha8/benchmarks/results/priorities/development_v2/README.md"
     }
   ]
 }

@@ -90,6 +90,16 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   - **Limits:** needs a fresh passive sample; only the half-way random-mix shift is tested.
   - **Recording:** `progress.json` `promoted_in_progress` and `externally_validated`; `main` fast-forwarded. Suite
     706 passed, 3 skipped. **Next: the owner's call** (0.6.9, or an open milestone: 0.4.9, 0.6.2, 0.6.4, 0.6.7, 0.6.8).
+- **0.6.2 second attempt (the owner's scope, 2026-12-18; "swarm all of it"): stopped in development, no gate run**
+  (`benchmarks/results/priorities/development_v2/README.md`, `development_voi/`). Opt-in `CausalLayer(design_priority=
+  'quality')` (`_evidence_var`: passive records count as far as CAP2's weight trusts them; pushed records count half;
+  tests `tests/test_alpha8_priorities_v2.py`); battery `priority_battery.py --rounds --per-round --arms`,
+  `multilevel_causal.learn(per_round=20)`, `priority_analyze.py --arm` (defaults unchanged, G62 re-scores
+  byte-identically). **At the owner's 5-round budget no target rule can act** (every variable needs its own round);
+  at 10x10 / 20x5 value and quality reach at most 8 of 11 (quality loses tv with off-target tools, hepar2 −.040); a
+  competing VOI rule (worktree agent) also moves nothing. Held-out earthquake (bnRep, SHA-256 e846c6fe...) and lab
+  18000-18149 untouched. G61d independently audited (all checks pass). Suite 709 passed, 3 skipped. **Next: the
+  owner's call.**
 - **0.6.8 Learned Strategy Choice Across the Stage 6 Toolkit (the owner's scope "A", 2026-12-18): stopped in
   development, no gate run** (`benchmarks/results/strategy_choice/development/README.md`; battery
   `benchmarks/strategy_choice_battery.py`, `strategy_choice_analyze.py`). 12 strategies (memory all/consolidated/split

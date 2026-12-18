@@ -1,0 +1,127 @@
+diff --git a/asm_alpha8/asm/causal_layer.py b/asm_alpha8/asm/causal_layer.py
+index 5448034..8646efb 100644
+--- a/asm_alpha8/asm/causal_layer.py
++++ b/asm_alpha8/asm/causal_layer.py
+@@ -81,8 +81,8 @@ class CausalLayer:
+                  passive_fusion: str = "off", corroborate: bool = False, design_priority: str = "coverage",
+                  level_correction: bool = False) -> None:
+         self.level_correction = bool(level_correction)  # 0.6.7: Bonferroni also over a pair's level pairs and values
+-        if design_priority not in ("coverage", "value"):
+-            raise ValueError("design_priority must be 'coverage' or 'value'")
++        if design_priority not in ("coverage", "value", "voi"):
++            raise ValueError("design_priority must be 'coverage', 'value' or 'voi'")
+         self.design_priority = design_priority  # 0.6.2: which variable the next design targets first
+         self.corroborate = bool(corroborate)  # CAP3: a direct cause must also be associated in the passive records
+         self.pushed: dict[str, set] = defaultdict(set)  # CAP3: y -> randomized x that shift y without passive support
+@@ -680,7 +680,7 @@ class CausalLayer:
+                     stack += [a for a, b in edges if b == v]
+             target = min(sorted(anc), key=lambda v: self.design_n[v])
+             return [target], [v for v in variables if v != target]
+-        if self.design_priority == "value":
++        if self.design_priority in ("value", "voi"):
+             saved, graphs = self.min_support, self._graphs
+             self.min_support, self._graphs = max(2, saved // 2), {}
+             try:
+@@ -694,8 +694,9 @@ class CausalLayer:
+             return all((c := self._contrast(self.see, v, u)) is not None and c[0] + c[1] < self.negligible
+                        for u, v in ((a, b), (b, a)))
+         order = sorted(variables, key=lambda v: (self.design_n[v], v))
+-        if self.design_priority == "value" and all(self.design_n[v] >= self.min_support for v in variables):
+-            value = self.design_values(variables)
++        if self.design_priority == "voi" or (self.design_priority == "value" and all(self.design_n[v] >= self.min_support for v in variables)):
++            value = (self.design_values if self.design_priority == "value" else self.design_voi)(variables)  # 0.6.2 b: 'voi'
++            # ranks from the first round (never-seen cells carry their full variance), so a small budget is still steered
+             order = sorted(variables, key=lambda v: (-value[v], self.design_n[v], v))
+         targets = []
+         for v in order:
+@@ -731,6 +732,44 @@ class CausalLayer:
+             out[v] = (1 + len(reach)) * var + open_
+         return out
+ 
++    def design_voi(self, variables: list[str], batch: int = 20) -> dict[str, float]:
++        """0.6.2 b 'voi': the expected drop in the sampling variance of the do-queries v affects from one more design
++        round (`batch` records) with v as a target, spread over its parent configurations, times 1 + its reach, plus
++        'value''s discovery term. Records count by their quality: design records where a tool known to push v
++        (`pushed`) was set count half; a root's passive records add their count only while they agree with its design
++        records (chi-square p >= .01; a shift makes them worthless; none under passive_fusion="none")."""
++        from .strategy import _same_dist_p
++        edges = self.causal_graph(variables)
++        kids = {v: [b for a, b in edges if a == v] for v in variables}
++        out = {}
++        for v in variables:
++            parents, k = sorted(a for a, b in edges if b == v), len(self.domain(v))
++            pushers, rows = self.pushed.get(v, set()), self._rows(v)
++            cells: dict = defaultdict(lambda: [Counter(), 0.0])
++            for st, val in rows:
++                if all(p in st for p in parents):
++                    c = cells[tuple(st[p] for p in parents)]
++                    c[0][val] += 1
++                    c[1] += 0.5 if pushers & set(st) else 1.0
++            passive = [r[v] for r in self.passive_rows if v in r] if not parents and rows and self.passive_fusion != "none" else []
++            if passive and (pv := _same_dist_p([val for _, val in rows], passive, self.domain(v))) is not None and pv >= 0.01:
++                cells[()][1] += len(passive)
++            n_cfg = math.prod(len(self.domain(p)) for p in parents)
++            add = batch / max(1, n_cfg)
++            spread = lambda c: 1 - sum((x / sum(c.values())) ** 2 for x in c.values()) if c else 1 - 1 / k  # noqa: E731
++            gain = sum(spread(c) * (1 / (n + 1) - 1 / (n + 1 + add)) for c, n in cells.values())
++            gain = (gain + (n_cfg - len(cells)) * (1 - 1 / k) * (1 - 1 / (1 + add))) / max(1, n_cfg)
++            reach, stack = set(), list(kids[v])
++            while stack:
++                u = stack.pop()
++                if u not in reach:
++                    reach.add(u)
++                    stack += kids[u]
++            status = self.direct_causes(v, variables)
++            open_ = sum(st == "undetermined" for u, st in status.items() if u != v) / max(1, len(variables) - 1)
++            out[v] = (1 + len(reach)) * gain + open_
++        return out
++
+     @staticmethod
+     def _table(rows: list, parents: list[str]):
+         """One frequency per parent configuration, smoothed toward the records' mean (2 pseudo-records)."""
+diff --git a/asm_alpha8/benchmarks/priority_battery.py b/asm_alpha8/benchmarks/priority_battery.py
+index 13b05c4..06ec1d1 100644
+--- a/asm_alpha8/benchmarks/priority_battery.py
++++ b/asm_alpha8/benchmarks/priority_battery.py
+@@ -10,7 +10,10 @@ world, condition and random streams:
+             most valuable variable first;
+   random    a random first target each round (a reference).
+ Scores: tv over the clean do-queries (CAP1) and the regret of single-variable plans for 3 goals (CAP1).
++0.6.2 b (development): `--rounds=N` (default 10, G62's budget), `--arms=coverage,value,voi` (default G62's three);
++  voi       expected drop in do-query variance per design round, records weighted by quality (`design_voi`).
+ Usage: PYTHONHASHSEED=0 python benchmarks/priority_battery.py <network.bif | lab> <out.jsonl> --worlds=a:b [--max-states=N]
++         [--rounds=N] [--arms=a,b,...]
+ """
+ import json
+ import random
+@@ -49,18 +52,18 @@ def regret(layer, w, true, n_goals: int = 3) -> float:
+     return sum(out) / len(out)
+ 
+ 
+-def run_world(path: str, seed: int) -> dict:
++def run_world(path: str, seed: int, arms=ARMS, rounds: int = 10) -> dict:
+     w = M.lab_world(seed) if path == "lab" else M.world(path, seed)
+     obs = w["observed"]
+     true = {(x, a): M.truth(w, {x: a}) for x in obs for a in range(w["k"][x])}
+     out = {"world": seed, "network": w["network"], "observed": obs, "conditions": {}}
+     for env, rate in CONDITIONS:
+         rec = {}
+-        for arm in ARMS:
++        for arm in arms:
+             layer = RandomPriority(seed, passive_fusion="safe") if arm == "random" else \
+                 CausalLayer(passive_fusion="safe", design_priority=arm)
+             M.learn(w, seed, tool=M.tools(w, seed, rate), passive_w=shifted(w, seed) if env == "shifted" else None,
+-                    rounds=10, layer=layer)
++                    rounds=rounds, layer=layer)
+             rec[arm] = {"tv": tv_of(layer, w, true), "regret": round(regret(layer, w, true), 5),
+                         "designs": {v: layer.design_n[v] for v in obs}}
+         out["conditions"][f"{env},{rate}"] = rec
+@@ -76,7 +79,7 @@ def main():
+     with out.open("a") as fh:
+         for seed in range(a, b):
+             if seed not in done:
+-                fh.write(json.dumps(run_world(path, seed)) + "\n")
++                fh.write(json.dumps(run_world(path, seed, arg("arms", ",".join(ARMS)).split(","), int(arg("rounds", "10")))) + "\n")
+                 fh.flush()
+ 
+ 

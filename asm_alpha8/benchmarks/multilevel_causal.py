@@ -162,7 +162,7 @@ def tools(w: dict, seed: int, rate: float) -> dict:
 
 def learn(w: dict, seed: int, binary: bool = False, tool: dict | None = None, passive_w: dict | None = None,
           rounds: int = 20, layer: CausalLayer | None = None, passive_total: int = 1000, goal: str | None = None,
-          design: str = "coverage", **kw) -> CausalLayer:
+          design: str = "coverage", per_round: int = 20, **kw) -> CausalLayer:
     obs = w["observed"]
     push = random.Random(seed * 7919 + 5)
     rnd, coin = random.Random(seed * 7919 + 1), random.Random(seed * 7919 + 3)
@@ -177,7 +177,7 @@ def learn(w: dict, seed: int, binary: bool = False, tool: dict | None = None, pa
             targets, randomized = [t], [v for v in obs if v != t]
         else:
             targets, randomized = layer.next_design(obs) if goal is None else layer.next_design(obs, goal=goal)
-        for _ in range(20):
+        for _ in range(per_round):  # 0.6.2 second attempt: design records per round (default 20)
             setting = {v: coin.randrange(w["k"][v]) for v in randomized}
             forced = dict(setting)
             for x in sorted(setting):  # CAP3: off-target pushes of imperfect tools (none when `tool` is None)

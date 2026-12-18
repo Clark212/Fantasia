@@ -1,0 +1,55 @@
+alarm   10x10  n=30 coverage tv 0.2680 regret 0.2916  allocation differs: value 0.83 quality 0.98 random 1.00
+    value    8/11  P1 -0.0001[-0.0006]  P2 +0.0000[+0.0000]  P3 -0.0005[-0.0011]
+    quality  8/11  P1 +0.0006[-0.0031]  P2 +0.0122[+0.0000]  P3 +0.0002[-0.0035]
+alarm   10x20  n=30 coverage tv 0.2701 regret 0.2916  allocation differs: value 1.00 random 1.00
+    value    11/11  P1 +0.0234[+0.0140]  P2 +0.1385[+0.0742]  P3 +0.0121[+0.0022]
+alarm   20x5   n=30 coverage tv 0.2683 regret 0.2916  allocation differs: value 0.97 quality 1.00 random 1.00
+    value    8/11  P1 -0.0001[-0.0007]  P2 +0.0000[+0.0000]  P3 -0.0005[-0.0013]
+    quality  8/11  P1 +0.0040[-0.0008]  P2 +0.0127[+0.0000]  P3 +0.0037[-0.0009]
+alarm   5x20   n=30 coverage tv 0.2680 regret 0.2916  allocation differs: value 0.26 quality 0.32 random 1.00
+    value    8/11  P1 +0.0000[+0.0000]  P2 +0.0000[+0.0000]  P3 +0.0019[-0.0005]
+    quality  8/11  P1 +0.0000[+0.0000]  P2 +0.0000[+0.0000]  P3 +0.0019[-0.0005]
+andes   10x10  n=30 coverage tv 0.0877 regret 0.0291  allocation differs: value 1.00 quality 1.00 random 0.99
+    value    8/11  P1 -0.0003[-0.0017]  P2 +0.0025[+0.0000]  P3 -0.0004[-0.0019]
+    quality  7/11  P1 -0.0042[-0.0081]  P2 +0.0016[+0.0000]  P3 -0.0043[-0.0082]  P4 same,0.5 -0.0186[-0.0332]
+andes   10x20  n=30 coverage tv 0.0924 regret 0.0137  allocation differs: value 1.00 random 0.98
+    value    4/11  P1 +0.0017[-0.0047]  P2 -0.0126[-0.0297]  P3 -0.0020[-0.0078]  P5 same,0.0 -0.0133[-0.0297]  P5 same,0.5 -0.0120[-0.0300]  P5 shifted,0.0 -0.0133[-0.0297]  P5 shifted,0.5 -0.0120[-0.0300]
+andes   20x5   n=30 coverage tv 0.0868 regret 0.0291  allocation differs: value 1.00 quality 1.00 random 0.99
+    value    8/11  P1 -0.0003[-0.0022]  P2 +0.0000[+0.0000]  P3 +0.0009[-0.0017]
+    quality  7/11  P1 -0.0024[-0.0072]  P2 +0.0007[+0.0000]  P3 -0.0013[-0.0046]  P4 same,0.5 -0.0115[-0.0248]
+andes   5x20   n=30 coverage tv 0.0881 regret 0.0291  allocation differs: value 0.43 quality 0.42 random 0.99
+    value    8/11  P1 +0.0001[+0.0000]  P2 +0.0000[+0.0000]  P3 -0.0016[-0.0038]
+    quality  8/11  P1 +0.0000[+0.0000]  P2 +0.0000[+0.0000]  P3 -0.0018[-0.0040]
+hepar2  10x10  n=30 coverage tv 0.1011 regret 0.0355  allocation differs: value 1.00 quality 1.00 random 1.00
+    value    6/11  P1 -0.0107[-0.0186]  P2 +0.0062[+0.0000]  P3 -0.0109[-0.0188]  P4 same,0.5 -0.0258[-0.0427]  P4 shifted,0.5 -0.0181[-0.0329]
+    quality  8/11  P1 -0.0106[-0.0177]  P2 +0.0066[+0.0004]  P3 -0.0108[-0.0180]  P4 same,0.5 -0.0399[-0.0573]
+hepar2  10x20  n=30 coverage tv 0.1076 regret 0.0230  allocation differs: value 1.00 random 1.00
+    value    2/11  P1 -0.0006[-0.0117]  P2 -0.0058[-0.0261]  P3 +0.0062[+0.0000]  P4 same,0.5 +0.0045[-0.0203]  P4 shifted,0.5 -0.0063[-0.0248]  P5 same,0.0 -0.0043[-0.0247]  P5 same,0.5 -0.0072[-0.0276]  P5 shifted,0.0 -0.0043[-0.0247]  P5 shifted,0.5 -0.0072[-0.0276]
+hepar2  20x5   n=30 coverage tv 0.1012 regret 0.0355  allocation differs: value 1.00 quality 1.00 random 0.98
+    value    6/11  P1 -0.0087[-0.0168]  P2 +0.0000[+0.0000]  P3 -0.0085[-0.0166]  P4 same,0.5 -0.0255[-0.0430]  P4 shifted,0.5 -0.0117[-0.0261]
+    quality  6/11  P1 -0.0108[-0.0192]  P2 +0.0040[-0.0000]  P3 -0.0106[-0.0190]  P4 same,0.5 -0.0359[-0.0539]  P4 shifted,0.5 -0.0119[-0.0286]
+hepar2  5x20   n=30 coverage tv 0.1011 regret 0.0355  allocation differs: value 0.38 quality 0.39 random 0.95
+    value    8/11  P1 +0.0000[+0.0000]  P2 +0.0000[+0.0000]  P3 +0.0007[-0.0025]
+    quality  8/11  P1 +0.0000[+0.0000]  P2 +0.0000[+0.0000]  P3 +0.0007[-0.0025]
+lab     10x10  n=30 coverage tv 0.1466 regret 0.1450  allocation differs: value 1.00 quality 1.00 random 1.00
+    value    8/11  P1 -0.0007[-0.0044]  P2 +0.0033[+0.0000]  P3 +0.0018[-0.0033]
+    quality  8/11  P1 -0.0021[-0.0075]  P2 +0.0091[+0.0025]  P3 +0.0004[-0.0060]  P4 same,0.5 -0.0154[-0.0321]
+lab     10x20  n=30 coverage tv 0.1551 regret 0.1347  allocation differs: value 1.00 random 1.00
+    value    9/11  P1 +0.0094[+0.0024]  P2 +0.0173[-0.0032]  P3 +0.0035[-0.0034]
+lab     20x5   n=30 coverage tv 0.1461 regret 0.1450  allocation differs: value 0.89 quality 1.00 random 0.97
+    value    8/11  P1 -0.0006[-0.0021]  P2 +0.0000[+0.0000]  P3 -0.0004[-0.0017]
+    quality  7/11  P1 -0.0067[-0.0131]  P2 +0.0116[+0.0015]  P3 -0.0065[-0.0131]  P4 same,0.5 -0.0271[-0.0429]  P4 shifted,0.5 -0.0127[-0.0231]
+lab     5x20   n=30 coverage tv 0.1463 regret 0.1450  allocation differs: value 0.88 quality 0.72 random 1.00
+    value    8/11  P1 +0.0001[+0.0000]  P2 +0.0000[+0.0000]  P3 +0.0014[-0.0015]
+    quality  8/11  P1 -0.0000[-0.0000]  P2 +0.0000[+0.0000]  P3 +0.0013[-0.0016]
+munin   10x10  n=30 coverage tv 0.2782 regret 0.3261  allocation differs: value 0.97 quality 0.99 random 1.00
+    value    8/11  P1 -0.0001[-0.0036]  P2 +0.0054[+0.0000]  P3 -0.0006[-0.0041]
+    quality  7/11  P1 -0.0019[-0.0062]  P2 +0.0054[+0.0000]  P3 -0.0024[-0.0067]  P4 same,0.5 -0.0096[-0.0230]
+munin   10x20  n=30 coverage tv 0.2779 regret 0.3235  allocation differs: value 1.00 random 1.00
+    value    9/11  P1 +0.0154[+0.0027]  P2 +0.1063[+0.0546]  P3 +0.0131[-0.0002]  P4 same,0.5 -0.0243[-0.0561]
+munin   20x5   n=30 coverage tv 0.2777 regret 0.3261  allocation differs: value 0.98 quality 1.00 random 1.00
+    value    8/11  P1 +0.0002[-0.0031]  P2 +0.0057[+0.0000]  P3 +0.0000[-0.0033]
+    quality  8/11  P1 -0.0000[-0.0032]  P2 +0.0108[+0.0000]  P3 -0.0002[-0.0035]
+munin   5x20   n=30 coverage tv 0.2780 regret 0.3261  allocation differs: value 0.43 quality 0.41 random 0.93
+    value    8/11  P1 -0.0007[-0.0026]  P2 +0.0000[+0.0000]  P3 +0.0010[-0.0018]
+    quality  8/11  P1 -0.0009[-0.0027]  P2 +0.0000[+0.0000]  P3 +0.0008[-0.0020]

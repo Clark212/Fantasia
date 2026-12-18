@@ -1,0 +1,30 @@
+== alarm: 30 worlds; coverage tv 0.2680 regret 0.2916  value tv 0.2680 regret 0.2916  voi tv 0.2680 regret 0.2916
+   coverage - value tv: +0.0000 [+0.0000, +0.0000]
+   coverage - value regret: +0.0000 [+0.0000, +0.0000]
+   voi - value tv: +0.0000 [+0.0000, +0.0000]
+   voi - value regret: +0.0000 [+0.0000, +0.0000]
+   G62 criteria for value: 8/10; failed: ['P1', 'P2']
+== andes: 30 worlds; coverage tv 0.0926 regret 0.0647  value tv 0.0926 regret 0.0647  voi tv 0.0932 regret 0.0647
+   coverage - value tv: -0.0000 [-0.0001, +0.0000]
+   coverage - value regret: +0.0000 [+0.0000, +0.0000]
+   voi - value tv: +0.0006 [+0.0000, +0.0019]
+   voi - value regret: +0.0000 [+0.0000, +0.0000]
+   G62 criteria for value: 8/10; failed: ['P1', 'P2']
+== hepar2: 30 worlds; coverage tv 0.1091 regret 0.0434  value tv 0.1111 regret 0.0434  voi tv 0.1111 regret 0.0434
+   coverage - value tv: -0.0020 [-0.0061, +0.0000]
+   coverage - value regret: +0.0000 [+0.0000, +0.0000]
+   voi - value tv: +0.0000 [+0.0000, +0.0000]
+   voi - value regret: +0.0000 [+0.0000, +0.0000]
+   G62 criteria for value: 8/10; failed: ['P1', 'P2']
+== lab: 30 worlds; coverage tv 0.1463 regret 0.1450  value tv 0.1462 regret 0.1450  voi tv 0.1463 regret 0.1450
+   coverage - value tv: +0.0001 [+0.0000, +0.0003]
+   coverage - value regret: +0.0000 [+0.0000, +0.0000]
+   voi - value tv: +0.0001 [+0.0000, +0.0003]
+   voi - value regret: +0.0000 [+0.0000, +0.0000]
+   G62 criteria for value: 8/10; failed: ['P1', 'P2']
+== munin: 30 worlds; coverage tv 0.2828 regret 0.3921  value tv 0.2827 regret 0.3921  voi tv 0.2832 regret 0.3921
+   coverage - value tv: +0.0001 [+0.0000, +0.0002]
+   coverage - value regret: +0.0000 [+0.0000, +0.0000]
+   voi - value tv: +0.0005 [+0.0000, +0.0016]
+   voi - value regret: +0.0000 [+0.0000, +0.0000]
+   G62 criteria for value: 8/10; failed: ['P1', 'P2']

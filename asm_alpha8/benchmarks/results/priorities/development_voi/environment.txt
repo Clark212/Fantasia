@@ -1,0 +1,4 @@
+9808357
+uncommitted: design_voi + battery --rounds/--arms (committed with these records)
+Fri Dec 18 14:16:54 UTC 2026
+PYTHONHASHSEED=0

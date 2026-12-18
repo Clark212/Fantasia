@@ -1,0 +1,5 @@
+andes 23 s
+lab 34 s
+hepar2 25 s
+munin 72 s
+alarm 64 s

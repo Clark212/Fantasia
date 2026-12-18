@@ -81,8 +81,8 @@ class CausalLayer:
                  passive_fusion: str = "off", corroborate: bool = False, design_priority: str = "coverage",
                  level_correction: bool = False) -> None:
         self.level_correction = bool(level_correction)  # 0.6.7: Bonferroni also over a pair's level pairs and values
-        if design_priority not in ("coverage", "value"):
-            raise ValueError("design_priority must be 'coverage' or 'value'")
+        if design_priority not in ("coverage", "value", "quality"):
+            raise ValueError("design_priority must be 'coverage', 'value' or 'quality'")
         self.design_priority = design_priority  # 0.6.2: which variable the next design targets first
         self.corroborate = bool(corroborate)  # CAP3: a direct cause must also be associated in the passive records
         self.pushed: dict[str, set] = defaultdict(set)  # CAP3: y -> randomized x that shift y without passive support
@@ -680,7 +680,7 @@ class CausalLayer:
                     stack += [a for a, b in edges if b == v]
             target = min(sorted(anc), key=lambda v: self.design_n[v])
             return [target], [v for v in variables if v != target]
-        if self.design_priority == "value":
+        if self.design_priority in ("value", "quality"):
             saved, graphs = self.min_support, self._graphs
             self.min_support, self._graphs = max(2, saved // 2), {}
             try:
@@ -694,7 +694,7 @@ class CausalLayer:
             return all((c := self._contrast(self.see, v, u)) is not None and c[0] + c[1] < self.negligible
                        for u, v in ((a, b), (b, a)))
         order = sorted(variables, key=lambda v: (self.design_n[v], v))
-        if self.design_priority == "value" and all(self.design_n[v] >= self.min_support for v in variables):
+        if self.design_priority in ("value", "quality") and all(self.design_n[v] >= self.min_support for v in variables):
             value = self.design_values(variables)
             order = sorted(variables, key=lambda v: (-value[v], self.design_n[v], v))
         targets = []
@@ -720,6 +720,8 @@ class CausalLayer:
             n_cfg = math.prod(len(self.domain(p)) for p in parents)
             var = sum(sum(c[a] / n * (1 - c[a] / n) for a in c) / (n + 1) for c in cells.values() if (n := sum(c.values())))
             var = (var + max(0, n_cfg - len(cells))) / max(1, n_cfg)
+            if self.design_priority == "quality":
+                var = self._evidence_var(v, parents)
             reach, stack = set(), list(kids[v])
             while stack:
                 u = stack.pop()
@@ -730,6 +732,25 @@ class CausalLayer:
             open_ = sum(st == "undetermined" for u, st in status.items() if u != v) / max(1, len(variables) - 1)
             out[v] = (1 + len(reach)) * var + open_
         return out
+
+    def _evidence_var(self, v: str, parents: list[str]) -> float:
+        """0.6.2 b 'quality': the uncertainty left in v's mechanism given how good its evidence is, the mean over all
+        parent configurations of its sampling variance. Passive records count only as far as the layer trusts them
+        (`_own_dist`: CAP2's weight, which shrinks with their measured bias, so shifted or confounded passive data add
+        little, and nothing when passive fusion is off or 'none'). When a tool pushes v (CAP3), v's design records are
+        not clean interventions: each counts half per pushing tool, and passive records are not used."""
+        cfgs = list(itertools.product(*[self.domain(p) for p in parents]))
+        q = 0.5 ** len(self.pushed.get(v, ()))
+        if q == 1 or not self._rows(v):
+            return sum(self._own_dist(v, parents, dict(zip(parents, c)))[1] for c in cfgs) / len(cfgs)
+        dom, cells = self.domain(v), defaultdict(Counter)
+        for st, val in self._rows(v):
+            if all(p in st for p in parents):
+                cells[tuple(st[p] for p in parents)][val] += 1
+        def var(c: Counter) -> float:
+            n = sum(c.values())
+            return sum((c[a] + 1) / (n + len(dom)) * (1 - (c[a] + 1) / (n + len(dom))) for a in dom) / (q * n + 3)
+        return sum(var(cells.get(c, Counter())) for c in cfgs) / len(cfgs)
 
     @staticmethod
     def _table(rows: list, parents: list[str]):

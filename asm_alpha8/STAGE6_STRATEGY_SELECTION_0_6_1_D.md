@@ -86,6 +86,18 @@ replication on covid1 (bnRep, never used before).**
 - **The two references must come from the same environment:** the fresh records are assumed to reflect the
   environment the experiments run in.
 - **Lab** is ASM's own family; the external evidence is one network (covid1).
+- **Distinct worlds:** covid1's 150 seeds give 134 distinct observed-variable sets; the intervals treat all 150 worlds
+  as independent.
+
+## Independent audit (2026-12-18, a separate agent, read-only)
+- **The pre-registration came first:** it was committed before any held-out record, and no covid1 or lab 17000-17149
+  record exists in an earlier commit.
+- **The selector:** its hash matches. It holds exactly the 770 development worlds × 4 conditions and no held-out
+  record, and it rebuilds byte-identically.
+- **The 22 criteria:** recomputed with independent code (numpy bootstrap), 22 of 22. The means are identical and the
+  interval ends are within .0004.
+- **The choice rule:** followed in all 1,200 world-conditions, using features only.
+- **Reproduction:** 4 re-run worlds (covid1 0 and 117, lab 17000 and 17123) are byte-identical.
 
 ## Next step (the owner's call)
 - 0.6.9 Meta-Learning Stage Closure, or another open milestone (0.4.9, 0.6.2, 0.6.4, 0.6.7, 0.6.8).
