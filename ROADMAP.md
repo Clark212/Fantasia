@@ -337,6 +337,11 @@ gate G61 not passed (16 of 22), so 0.6.1 is not reached.**
 
 **0.6.2 Adaptive Priorities (2026-12-02; `asm_alpha8/STAGE6_ADAPTIVE_PRIORITIES_0_6_2.md`): gate G62 not passed (19 of
 22), so 0.6.2 is not reached.**
+- **Second attempt (2026-12-18, development only; `results/priorities/development_v2/`): not reached, no gate run.**
+  - The method: experiment value weighted by evidence quality (`design_priority='quality'`, opt-in).
+  - At 100 experiment records no rule passes G62's criteria on used networks: at 5 rounds no rule can act; at 10x10
+    and 20x5 the best reaches 8 of 11.
+  - The owner's decision (2026-12-19): "1", accept as not reached. earthquake (bnRep) stays fresh.
 - **The method:** ASM chooses its next experiments by their value (`design_priority='value'`, opt-in).
 - **Lab:** it lowers error and regret, in every condition.
 - **andes (external):** never worse, but no gain. Its worlds leave little to learn.

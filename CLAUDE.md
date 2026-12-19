@@ -98,8 +98,11 @@ benchmark integrity, release governance, final reporting format): @MASTER_DEVELO
   byte-identically). **At the owner's 5-round budget no target rule can act** (every variable needs its own round);
   at 10x10 / 20x5 value and quality reach at most 8 of 11 (quality loses tv with off-target tools, hepar2 −.040); a
   competing VOI rule (worktree agent) also moves nothing. Held-out earthquake (bnRep, SHA-256 e846c6fe...) and lab
-  18000-18149 untouched. G61d independently audited (all checks pass). Suite 709 passed, 3 skipped. **Next: the
-  owner's call.**
+  18000-18149 untouched. G61d independently audited (all checks pass). Suite 709 passed, 3 skipped. **The owner's decision
+  (2026-12-19): "1"**: not reached, 0.6.2 stays open; 'quality' opt-in; earthquake stays fresh. **Next: the owner's
+  call** (0.6.9, or an open milestone: 0.4.9, 0.6.2, 0.6.4, 0.6.7, 0.6.8). Rattle (anthropics/rattle, a
+  verified Rust-like research preview) was discussed: not adopted; reconsider only if it matures, and then only for
+  proved statistics routines as an opt-in module, byte-identical to the Python reference.
 - **0.6.8 Learned Strategy Choice Across the Stage 6 Toolkit (the owner's scope "A", 2026-12-18): stopped in
   development, no gate run** (`benchmarks/results/strategy_choice/development/README.md`; battery
   `benchmarks/strategy_choice_battery.py`, `strategy_choice_analyze.py`). 12 strategies (memory all/consolidated/split

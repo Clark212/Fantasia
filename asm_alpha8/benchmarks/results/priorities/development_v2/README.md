@@ -34,3 +34,8 @@ All worlds below are used data (G62's development and held-out andes worlds).
   there (4/11, 2/11).
 - **Headroom:** halving the budget raises coverage's regret (lab .135 -> .145, andes .014 -> .029, hepar2 .023 ->
   .036) but not its tv, which is about the same or lower at 100 records (lab .155 -> .146, hepar2 .108 -> .101).
+
+## The owner's decision (2026-12-19): "1"
+The second attempt is recorded as not reached, with no gate run. 0.6.2 stays open (`progress.json` `open`).
+`design_priority='quality'` and the battery options stay opt-in. earthquake (bnRep) and lab 18000-18149 stay fresh
+for a later study.

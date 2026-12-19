@@ -7,7 +7,7 @@
     "open": {
       "0.3.5": "generalization to unseen data is not yet shown (ROADMAP.md)",
       "0.4.9": "not promoted: G49 passed; G49b failed on three-door two-step worlds; G49c (2026-11-30) fixed those (.968 of the oracle) but failed one-step replication (A3, 17 of 19); the owner decides",
-      "0.6.2": "not reached: G62 19 of 22 (2026-12-02); lab 11/11, andes never worse but no gain; the owner's decision (2026-12-02): accept and go to 0.6.3",
+      "0.6.2": "not reached: G62 19 of 22 (2026-12-02); lab 11/11, andes never worse but no gain; the owner's decision (2026-12-02): accept and go to 0.6.3; second attempt (2026-12-18, evidence-quality priority 'quality', development only): no rule passes on used networks at 100 design records; the owner's decision (2026-12-19): \"1\", recorded as not reached; 'quality' stays opt-in; earthquake (bnRep) stays fresh",
       "0.6.4": "not reached: G64 27 of 28 (2026-12-05; link 14/14, lab loose related tv interval reaches 0); a second attempt (ranked mappings) did not fix it in development; the owner's decision (2026-12-07): accept and go to 0.6.5",
       "0.6.7": "not reached: G67 28 of 32 (2026-12-10); planning gains in both settings, but changed worlds only level with unbounded memory (C4, C5). G67b and G67c (memory policies) did not beat it in development. The owner's decision (2026-12-14): keep 0.6.7 open; a different research approach before any held-out run. G67d (the owner's \"A\", direct plan evaluation): 11 of 12 (2026-12-14), D1 changed-world pooled better fails. The owner's decision (2026-12-17): \"a\", accepted as not reached in changed worlds; the direct-plan fallback stays opt-in",
       "0.6.8": "not reached, no gate run (2026-12-18): per-goal learned strategy choice across the Stage 6 toolkit does not beat the best fixed strategy in development (-.0018 [-.0031, -.0006]; also with true-regret labels). The owner's decision (2026-12-18): \"a\", recorded as not reached; CausalLayer.view stays opt-in"
@@ -16,7 +16,7 @@
       "0.4.9"
     ],
     "in_progress_note": "0.6.1, 0.6.3, 0.6.5 and 0.6.6 reached (0.6.1 by G61d, 2026-12-18); 0.6.2, 0.6.4, 0.6.7, 0.6.8 open (owner's decisions)",
-    "next": "the owner's call after 0.6.1 (0.6.9 or an open milestone)",
+    "next": "the owner's call after 0.6.2's second attempt (0.6.9 or an open milestone)",
     "promoted_in_progress": [
       "0.5.0",
       "0.5.1",
@@ -812,7 +812,7 @@
       "title": "0.6.2 second attempt: evidence-quality-weighted experiment value (development only, swarm of agents)",
       "gate": "none: stopped in development before pre-registration (no rule passes G62's criteria on used networks at 100 design records)",
       "kind": "not_run",
-      "result": "at 5x20 no target rule can act (P1/P2 differences exactly 0); at 10x10 and 20x5 value and quality reach at most 8/11, quality loses tv with off-target tools (hepar2 -.040); a VOI rule also moves nothing; earthquake (bnRep) and lab 18000+ untouched",
+      "result": "at 5x20 no target rule can act (P1/P2 differences exactly 0); at 10x10 and 20x5 value and quality reach at most 8/11, quality loses tv with off-target tools (hepar2 -.040); a VOI rule also moves nothing; earthquake (bnRep) and lab 18000+ untouched; the owner's decision (2026-12-19): \"1\", not reached",
       "promoted": false,
       "report": "asm_alpha8/benchmarks/results/priorities/development_v2/README.md"
     }
